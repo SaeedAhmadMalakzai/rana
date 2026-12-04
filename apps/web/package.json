@@ -1,0 +1,39 @@
+{
+  "name": "@relief-ledger/web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3600",
+    "dev:log": "sh -c 'umask 077; : > .dev.log; chmod 600 .dev.log; exec next dev -p 3600 >> .dev.log 2>&1'",
+    "build": "next build",
+    "start": "next start -p 3600",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "test:e2e:seeded": "E2E_SEEDED=1 playwright test",
+    "screenshots": "playwright test --config playwright.screens.config.ts"
+  },
+  "dependencies": {
+    "geist": "1.9.2",
+    "maplibre-gl": "6.19.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "typescript": "5.9.3",
+    "vitest": "5.1.1"
+  }
+}

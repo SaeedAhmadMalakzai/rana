@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kunar–Nangarhar earthquake · ReliefLedger</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2747D1;text-decoration:none}a:hover{color:#1A2F99;text-decoration:underline}
+</style>
+</helmet>
+<div style="font-family: Geist, system-ui, sans-serif; color: #0F1217; background: #FFFFFF; font-variant-numeric: tabular-nums;">
+  <dc-import name="PublicHeader" active="emergencies" hint-size="100%,64px"></dc-import>
+
+  <main style="max-width: 1360px; margin: 0 auto; padding: 28px 40px 80px; box-sizing: border-box; display: flex; flex-direction: column; gap: 44px;">
+
+    <section style="display: flex; flex-direction: column; gap: 18px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: #6B727C;">
+        <a href="W01-Home.dc.html" style="color: #4B525C;">Emergencies</a><span aria-hidden="true">/</span><span>Eastern region</span>
+        <span style="margin-left: 8px; display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 11px; background: #FCE1D4; color: #8F2709; font-weight: 600; font-size: 12px;"><span style="width: 6px; height: 6px; border-radius: 3px; background: #C2380F;"></span>Active response · day 12</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px;">
+        <div style="display: flex; flex-direction: column; gap: 10px; max-width: 860px;">
+          <h1 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 600; letter-spacing: -0.03em;">Kunar–Nangarhar earthquake</h1>
+          <p style="margin: 0; font-size: 14px; color: #4B525C; line-height: 1.6;">Magnitude 6.0 · 31 Aug 2025, 23:47 Kabul time · depth 8 km · epicentre near Noorgal, Kunar · <span style="font-family: 'Geist Mono', monospace; font-size: 13px;">EQ-2025-000153-AFG</span> · updated 12 Sep 2025, 14:20</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <a href="W06-OpenData.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border: 1px solid #D5D8DD; border-radius: 6px; color: #0F1217; font-size: 14px; font-weight: 500;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"></path></svg>Download CSV</a>
+          <button type="button" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid #D5D8DD; border-radius: 6px; background: #FFFFFF; color: #0F1217; font: inherit; font-size: 14px; font-weight: 500;">Follow updates</button>
+          <a href="W09-Pledge.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 6px; background: #0F1217; color: #FFFFFF; font-size: 14px; font-weight: 500;">Pledge to fill a gap</a>
+        </div>
+      </div>
+      <p style="margin: 6px 0 0; font-size: 20px; line-height: 1.5; max-width: 980px; color: #0F1217;">Twelve days in, <strong style="font-weight: 600; color: #B5320C;">3,833 families whose homes were destroyed have neither a tent nor a promise of one</strong>. Cash, shelter kits and tents are the largest gaps. Food is mostly covered. Noorgal and Khas Kunar are furthest behind.</p>
+    </section>
+
+    <section aria-label="Key figures" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border-top: 1px solid #0F1217; border-bottom: 1px solid #E4E6EA;">
+      <sc-for list="{{figures}}" as="f" hint-placeholder-count="6">
+        <div style="padding: 18px 20px 18px 0; display: flex; flex-direction: column; gap: 4px;">
+          <span style="font-size: 32px; font-weight: 600; letter-spacing: -0.02em;">{{f.value}}</span>
+          <span style="font-size: 13px; color: #4B525C;">{{f.label}}</span>
+          <span style="font-size: 12px; color: #6B727C;">{{f.source}}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 18px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px;">
+        <h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">What is still missing</h2>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 13px; color: #4B525C;">
+          <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 10px; background: #2747D1;"></span>Delivered</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 10px; background: repeating-linear-gradient(135deg,#2747D1 0 1.5px,#C9D2F7 1.5px 4px);"></span>Promised</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 10px; background: #E8471C;"></span>Missing</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column;">
+        <sc-for list="{{items}}" as="it" hint-placeholder-count="6">
+          <div style="display: grid; grid-template-columns: minmax(200px, 260px) minmax(240px, 1fr) minmax(220px, 300px); align-items: center; gap: 24px; padding: 14px 0; border-bottom: 1px solid #E4E6EA;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <dc-import name="ItemIcon" kind="{{it.icon}}" size="24" color="#0F1217" hint-size="24px,24px"></dc-import>
+              <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 15px; font-weight: 600;">{{it.name}}</span>
+                <span style="font-size: 12px; color: #6B727C;">{{it.rule}}</span>
+              </div>
+            </div>
+            <div style="display: flex; height: 14px; background: #E8471C;" role="img" aria-label="{{it.aria}}">
+              <span style="{{it.dStyle}}"></span><span style="{{it.pStyle}}"></span>
+            </div>
+            <div style="display: flex; justify-content: flex-end; align-items: baseline; gap: 14px; font-size: 13px; color: #4B525C;">
+              <span><strong style="font-size: 20px; font-weight: 600; color: #B5320C;">{{it.gap}}</strong> missing</span>
+              <span>of {{it.need}} {{it.unit}}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
+      <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px;">
+          <h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">Gaps by district</h2>
+          <span style="font-size: 13px; color: #4B525C;">Each cell: how many are still missing · darker orange = bigger share missing</span>
+        </div>
+        <div style="overflow-x: auto; border-top: 1px solid #0F1217;">
+          <div style="min-width: 820px; font-size: 13px;">
+            <div style="display: grid; grid-template-columns: 170px 84px repeat(6, minmax(88px, 1fr)); background: #F5F6F8; font-size: 12px; font-weight: 600; color: #4B525C;">
+              <span style="padding: 10px 12px;">District</span>
+              <span style="padding: 10px 12px; text-align: right;">Families hit</span>
+              <sc-for list="{{cols}}" as="c" hint-placeholder-count="6">
+                <span style="padding: 10px 10px; display: flex; align-items: center; gap: 6px;"><dc-import name="ItemIcon" kind="{{c.icon}}" size="16" color="#4B525C" hint-size="16px,16px"></dc-import>{{c.short}}</span>
+              </sc-for>
+            </div>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+              <div style="display: grid; grid-template-columns: 170px 84px repeat(6, minmax(88px, 1fr)); align-items: stretch;">
+                <span style="padding: 8px 12px; border-bottom: 1px solid #E4E6EA; white-space: nowrap;">
+                  <a href="W03-District.dc.html" style="color: #0F1217; font-weight: 500;">{{r.name}}</a>
+                  <span style="display: block; font-size: 12px; color: #6B727C;">{{r.province}} · <span style="font-family: 'Geist Mono', monospace;">{{r.pcode}}</span></span>
+                </span>
+                <span style="padding: 8px 12px; text-align: right; border-bottom: 1px solid #E4E6EA; align-self: stretch;">{{r.families}}</span>
+                <sc-for list="{{r.cells}}" as="c" hint-placeholder-count="6">
+                  <span style="{{c.bg}}">
+                    <span style="display: block; font-size: 14px; font-weight: 600;">{{c.top}}</span>
+                    <span style="display: block; font-size: 11px; opacity: 0.85;">{{c.sub}}</span>
+                  </span>
+                </sc-for>
+              </div>
+            </sc-for>
+            <div style="display: grid; grid-template-columns: 170px 84px repeat(6, minmax(88px, 1fr)); border-top: 1px solid #0F1217; font-weight: 600;">
+              <span style="padding: 10px 12px;">All 17 districts</span>
+              <span style="padding: 10px 12px; text-align: right;">8,573</span>
+              <sc-for list="{{totals}}" as="t" hint-placeholder-count="6">
+                <span style="padding: 10px 10px; color: #B5320C;">{{t}} missing</span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <button type="button" style="align-self: flex-start; height: 36px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500; color: #0F1217;">Show 7 more districts (under 25 families each)</button>
+      </div>
+
+      <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
+          <h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">Map</h2>
+          <a href="W01-Home.dc.html" style="font-size: 13px;">Open full map</a>
+        </div>
+        <div role="group" aria-label="Item shown on map" style="display: flex; flex-wrap: wrap; gap: 6px;">
+          <button type="button" aria-pressed="true" style="height: 30px; padding: 0 10px; border-radius: 15px; border: 1px solid #0F1217; background: #0F1217; color: #FFFFFF; font: inherit; font-size: 12px; font-weight: 500;">All items</button>
+          <button type="button" aria-pressed="false" style="height: 30px; padding: 0 10px; border-radius: 15px; border: 1px solid #D5D8DD; background: #FFFFFF; color: #0F1217; font: inherit; font-size: 12px;">Tents</button>
+          <button type="button" aria-pressed="false" style="height: 30px; padding: 0 10px; border-radius: 15px; border: 1px solid #D5D8DD; background: #FFFFFF; color: #0F1217; font: inherit; font-size: 12px;">Food</button>
+          <button type="button" aria-pressed="false" style="height: 30px; padding: 0 10px; border-radius: 15px; border: 1px solid #D5D8DD; background: #FFFFFF; color: #0F1217; font: inherit; font-size: 12px;">Cash</button>
+        </div>
+        <img src="/_blob/5442ee21e955e53889e6b74e5f2d4fb6" alt="Map of Kunar, Nangarhar and Laghman districts coloured by share of need still missing; Chapa Darah, Khas Kunar and Dawlat Shah are darkest" style="width: 100%; height: auto; display: block; border-top: 1px solid #E4E6EA; border-bottom: 1px solid #E4E6EA;">
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-size: 12px; color: #4B525C;">Share of need still missing</span>
+          <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); font-size: 11px; color: #4B525C; gap: 2px;">
+            <span style="display: flex; flex-direction: column; gap: 4px;"><span style="height: 10px; background: #C2380F;"></span>over 75%</span>
+            <span style="display: flex; flex-direction: column; gap: 4px;"><span style="height: 10px; background: #EE7246;"></span>50–75%</span>
+            <span style="display: flex; flex-direction: column; gap: 4px;"><span style="height: 10px; background: #F7B394;"></span>25–50%</span>
+            <span style="display: flex; flex-direction: column; gap: 4px;"><span style="height: 10px; background: #FCE1D4;"></span>10–25%</span>
+            <span style="display: flex; flex-direction: column; gap: 4px;"><span style="height: 10px; background: #DCE2FB;"></span>covered</span>
+          </div>
+          <span style="font-size: 12px; color: #6B727C;">Dot: epicentre (USGS). Grey: not affected. District lines: OCHA COD-AB 2026.</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px;">
+        <h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">Who is working here</h2>
+        <span style="font-size: 13px; color: #4B525C;">14 organisations reporting · sorted by families reached</span>
+      </div>
+      <div style="overflow-x: auto; border-top: 1px solid #0F1217;">
+        <div style="min-width: 900px; font-size: 14px;">
+          <div style="display: grid; grid-template-columns: minmax(220px, 1.6fr) minmax(150px, 1.2fr) minmax(150px, 1.1fr) 120px 90px 190px 100px; background: #F5F6F8; font-size: 12px; font-weight: 600; color: #4B525C;">
+            <span style="padding: 10px 12px;">Organisation</span>
+            <span style="padding: 10px 12px;">Items</span>
+            <span style="padding: 10px 12px;">Districts</span>
+            <span style="padding: 10px 12px; text-align: right;">Families reached</span>
+            <span style="padding: 10px 12px; text-align: right;">Promised</span>
+            <span style="padding: 10px 12px;">Evidence</span>
+            <span style="padding: 10px 12px;">Last report</span>
+          </div>
+          <sc-for list="{{orgs}}" as="o" hint-placeholder-count="6">
+            <div style="display: grid; grid-template-columns: minmax(220px, 1.6fr) minmax(150px, 1.2fr) minmax(150px, 1.1fr) 120px 90px 190px 100px; align-items: center; border-bottom: 1px solid #E4E6EA;">
+              <span style="padding: 12px;"><a href="W04-Organisation.dc.html" style="color: #0F1217; font-weight: 500;">{{o.name}}</a><span style="display: block; font-size: 12px; color: #6B727C;">{{o.type}}</span></span>
+              <span style="padding: 12px; color: #3A414A;">{{o.items}}</span>
+              <span style="padding: 12px; color: #3A414A;">{{o.districts}}</span>
+              <span style="padding: 12px; text-align: right; font-weight: 500;">{{o.reached}}</span>
+              <span style="padding: 12px; text-align: right; color: #3A414A;">{{o.promised}}</span>
+              <span style="padding: 12px; display: inline-flex; align-items: center; gap: 8px;">
+                <span style="display: inline-flex; gap: 2px;" aria-hidden="true"><sc-for list="{{o.pips}}" as="p" hint-placeholder-count="4"><span style="{{p}}"></span></sc-for></span>
+                <span style="font-size: 13px; color: #3A414A;">{{o.evidence}}</span>
+              </span>
+              <span style="padding: 12px; color: #4B525C; white-space: nowrap;">{{o.last}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <a href="W04-Organisation.dc.html" style="font-size: 14px; font-weight: 500;">See all 14 organisations</a>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px;">
+        <h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">Latest entries in the ledger</h2>
+        <a href="W06-OpenData.dc.html" style="font-size: 13px;">Every entry is public and downloadable</a>
+      </div>
+      <ol style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #0F1217;">
+        <sc-for list="{{feed}}" as="e" hint-placeholder-count="5">
+          <li style="display: grid; grid-template-columns: 120px 28px minmax(0, 1fr) minmax(160px, 220px); gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid #E4E6EA;">
+            <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #4B525C;">{{e.time}}</span>
+            <dc-import name="ItemIcon" kind="{{e.icon}}" size="22" color="#0F1217" hint-size="22px,22px"></dc-import>
+            <span style="font-size: 14px; line-height: 1.5;"><strong style="font-weight: 600;">{{e.org}}</strong> {{e.verb}} <strong style="font-weight: 600;">{{e.what}}</strong> in {{e.where}}</span>
+            <span style="{{e.tagStyle}}">{{e.tag}}</span>
+          </li>
+        </sc-for>
+      </ol>
+    </section>
+
+    <footer style="display: flex; flex-wrap: wrap; gap: 12px 40px; border-top: 1px solid #E4E6EA; padding-top: 20px; font-size: 12px; color: #6B727C; line-height: 1.6;">
+      <span>Baseline: OCHA COD-PS 2027 population estimates, COD-AB 2026 boundaries.</span>
+      <span>Damage: OCHA natural disaster incident data, 31 Aug – 1 Sep 2025. Quake: USGS us7000qsvj.</span>
+      <span>Need rules: ReliefLedger item catalogue v0.1 (Sphere-based).</span>
+      <span>Deliveries in this design are illustrative.</span>
+    </footer>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const fmt = (n) => n.toLocaleString('en-US');
+    const ITEMS = [
+      { key: 'tent', icon: 'tent', name: 'Family tents', short: 'Tents', unit: 'tents', rule: '1 per family whose home was destroyed', t: [6340, 2168, 339] },
+      { key: 'kit', icon: 'kit', name: 'Shelter repair kits', short: 'Repair kits', unit: 'kits', rule: '1 per family with a damaged home', t: [2227, 695, 164] },
+      { key: 'food', icon: 'food', name: 'Food baskets, 1 month', short: 'Food', unit: 'baskets', rule: '1 per affected family per month', t: [8573, 5615, 1066] },
+      { key: 'hygiene', icon: 'hygiene', name: 'Hygiene kits', short: 'Hygiene', unit: 'kits', rule: '1 per affected family per month', t: [8573, 4309, 626] },
+      { key: 'blanket', icon: 'blanket', name: 'Blankets', short: 'Blankets', unit: 'blankets', rule: '4 per affected family (cluster rule)', t: [34292, 20366, 2741] },
+      { key: 'cash', icon: 'cash', name: 'Multi-purpose cash', short: 'Cash', unit: 'families', rule: '1 transfer per affected family', t: [8573, 1090, 641] },
+    ];
+    const items = ITEMS.map((it) => {
+      const [need, del, pro] = it.t; const gap = need - del - pro;
+      const dp = (100 * del / need).toFixed(1), pp = (100 * pro / need).toFixed(1);
+      return { ...it, need: fmt(need), gap: fmt(gap), gapShare: gap / need,
+        dStyle: 'width:' + dp + '%;background:#2747D1;',
+        pStyle: 'width:' + pp + '%;background:repeating-linear-gradient(135deg,#2747D1 0 1.5px,#C9D2F7 1.5px 4px);',
+        aria: it.name + ': ' + Math.round(dp) + '% delivered, ' + Math.round(pp) + '% promised, ' + fmt(gap) + ' missing' };
+    }).sort((a, b) => b.gapShare - a.gapShare);
+
+    const D = [
+      ['AF1514','Noorgal','Kunar',4551,{tent:[4551,1373,171],food:[4551,2555,609],hygiene:[4551,1859,65],blanket:[18204,9669,170],cash:[4551,315,79]}],
+      ['AF1509','Chawkay','Kunar',1863,{tent:[1047,517,111],kit:[816,377,25],food:[1863,1519,292],hygiene:[1863,1363,268],blanket:[7452,5540,1818],cash:[1863,442,399]}],
+      ['AF0612','Dara-e-Nur','Nangarhar',998,{tent:[369,142,13],kit:[629,131,48],food:[998,769,45],hygiene:[998,531,159],blanket:[3992,2393,546],cash:[998,99,14]}],
+      ['AF1510','Khas Kunar','Kunar',509,{tent:[143,20,24],kit:[360,10,28],food:[509,256,57],hygiene:[509,131,101],blanket:[2036,858,124],cash:[509,0,66]}],
+      ['AF1504','Narang','Kunar',189,{tent:[35,25,6],kit:[154,74,37],food:[189,171,18],hygiene:[189,153,7],blanket:[756,656,7],cash:[189,84,36]}],
+      ['AF1505','Sarkani','Kunar',143,{tent:[70,58,12],kit:[73,47,12],food:[143,143,0],hygiene:[143,134,9],blanket:[572,572,0],cash:[143,93,16]}],
+      ['AF1513','Chapa Darah','Kunar',86,{tent:[61,5,0],kit:[25,0,4],food:[86,38,17],hygiene:[86,11,8],blanket:[344,102,1],cash:[86,0,3]}],
+      ['AF0704','Alingar','Laghman',73,{tent:[18,7,0],kit:[55,21,1],food:[73,55,7],hygiene:[73,48,1],blanket:[292,202,40],cash:[73,22,14]}],
+      ['AF0606','Kuz Kunar','Nangarhar',69,{tent:[33,10,2],kit:[36,3,3],food:[69,42,16],hygiene:[69,20,3],blanket:[276,115,16],cash:[69,0,10]}],
+      ['AF0705','Dawlat Shah','Laghman',30,{kit:[30,0,3],food:[30,6,4],hygiene:[30,3,5],blanket:[120,18,18],cash:[30,0,0]}],
+    ];
+    const base = 'padding:8px 10px;border-bottom:1px solid #FFFFFF;border-right:1px solid #FFFFFF;';
+    const cell = (v) => {
+      if (!v) return { top: '—', sub: 'no need', bg: base + 'background:#FFFFFF;color:#8A9099;' };
+      const [need, del, pro] = v; const gap = need - del - pro; const s = gap / need;
+      const sub = Math.round(100 * del / need) + '% delivered';
+      if (s <= 0.1) return { top: gap === 0 ? 'Covered' : fmt(gap), sub, bg: base + 'background:#DCE2FB;color:#1A2F99;' };
+      if (s <= 0.25) return { top: fmt(gap), sub, bg: base + 'background:#FCE1D4;color:#0F1217;' };
+      if (s <= 0.5) return { top: fmt(gap), sub, bg: base + 'background:#F7B394;color:#0F1217;' };
+      if (s <= 0.75) return { top: fmt(gap), sub, bg: base + 'background:#EE7246;color:#0F1217;' };
+      return { top: fmt(gap), sub, bg: base + 'background:#C2380F;color:#FFFFFF;' };
+    };
+    const order = ['tent','kit','food','hygiene','blanket','cash'];
+    const rows = D.map(([pcode, name, province, fam, v]) => ({ pcode, name, province, families: fmt(fam), cells: order.map((k) => cell(v[k])) }));
+    const cols = order.map((k) => ITEMS.find((i) => i.key === k));
+    const totals = order.map((k) => { const t = ITEMS.find((i) => i.key === k).t; return fmt(t[0] - t[1] - t[2]); });
+
+    const pip = (n) => [1,2,3,4].map((i) => 'width:7px;height:12px;' + (i <= n ? 'background:#2747D1;' : 'background:#E4E6EA;'));
+    const orgs = [
+      { name: 'Northlight Aid International', type: 'International NGO', items: 'Hygiene kits, blankets', districts: '6 districts', reached: '4,120', promised: '600', lvl: 2, evidence: 'Photo + GPS', last: '5 h ago' },
+      { name: 'Hindu Kush Relief Committee', type: 'National NGO', items: 'Tents, food', districts: 'Noorgal, Chawkay', reached: '2,940', promised: '450', lvl: 3, evidence: 'Signed lists', last: '2 h ago' },
+      { name: 'Kunar Valley Development Org.', type: 'National NGO', items: 'Food, blankets', districts: '4 districts', reached: '1,880', promised: '—', lvl: 3, evidence: 'Signed lists', last: 'Yesterday' },
+      { name: 'Pamir Health Trust', type: 'International NGO', items: 'Hygiene kits, health', districts: '3 districts', reached: '1,240', promised: '200', lvl: 2, evidence: 'Photo + GPS', last: '3 h ago' },
+      { name: 'Global Shelter Partners', type: 'International NGO', items: 'Tents', districts: 'Noorgal, Chawkay', reached: '820', promised: '100', lvl: 4, evidence: 'Third-party check', last: '2 days ago' },
+      { name: 'Spin Ghar Community Foundation', type: 'National NGO', items: 'Shelter repair kits', districts: 'Dara-e-Nur, Kuz Kunar', reached: '310', promised: '90', lvl: 1, evidence: 'Self-reported', last: 'Yesterday' },
+    ].map((o) => ({ ...o, pips: pip(o.lvl) }));
+
+    const tag = (bg, fg) => 'justify-self:start;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:12px;font-size:12px;font-weight:500;background:' + bg + ';color:' + fg + ';';
+    const feed = [
+      { time: '12 Sep 13:52', icon: 'tent', org: 'Hindu Kush Relief Committee', verb: 'delivered', what: '120 family tents', where: 'Mazar Dara, Noorgal', tag: 'Photo + GPS', tagStyle: tag('#DCE2FB', '#1A2F99') },
+      { time: '12 Sep 11:10', icon: 'hygiene', org: 'Northlight Aid International', verb: 'delivered', what: '400 hygiene kits', where: 'Diwagal, Chawkay', tag: 'Signed list', tagStyle: tag('#DCE2FB', '#1A2F99') },
+      { time: '12 Sep 09:30', icon: 'food', org: 'Kunar Valley Development Org.', verb: 'delivered', what: '650 food baskets', where: 'Aridesh, Chawkay', tag: 'Self-reported', tagStyle: tag('#F0F1F4', '#3A414A') },
+      { time: '11 Sep 17:05', icon: 'tent', org: 'Global Shelter Partners', verb: 'promised', what: '100 family tents by 15 Sep', where: 'Chawkay', tag: 'Promise', tagStyle: tag('#FFFFFF', '#1A2F99') + 'box-shadow:inset 0 0 0 1px #9AAAF0;' },
+      { time: '11 Sep 15:40', icon: 'cash', org: 'Spin Ghar Community Foundation', verb: 'delivered', what: 'cash to 90 families', where: 'Dara-e-Nur', tag: 'Disputed: count differs', tagStyle: tag('#FCE1D4', '#8F2709') },
+    ];
+
+    const figures = [
+      { value: '60,011', label: 'People affected', source: '8,573 families' },
+      { value: '6,340', label: 'Homes destroyed', source: '2,227 more damaged' },
+      { value: '1,986', label: 'People killed', source: '3,644 injured' },
+      { value: '17', label: 'Districts affected', source: 'in Kunar, Nangarhar, Laghman' },
+      { value: '2.56 m', label: 'People living in those districts', source: 'baseline, 2027 estimate' },
+      { value: '14', label: 'Organisations reporting', source: '312 ledger entries' },
+    ];
+    return { items, rows, cols, totals, orgs, feed, figures };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReliefLedger foundations</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2747D1}a:hover{color:#1A2F99}
+</style>
+</helmet>
+<div style="font-family: Geist, system-ui, sans-serif; color: #0F1217; background: #FFFFFF; font-variant-numeric: tabular-nums;">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 64px 40px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 72px;">
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B727C; letter-spacing: 0.04em;">FOUNDATIONS · DIRECTION B, COVERAGE GRID</span>
+      <h1 style="margin: 0; font-size: 48px; font-weight: 600; letter-spacing: -0.03em;">One rule, three colours, one typeface</h1>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4B525C; max-width: 820px;">Every screen answers the same question: what is still missing, and where. Colour is reserved for that answer. Everything else is black, grey and white, so the gaps are the first thing anyone sees.</p>
+    </div>
+
+    <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; border-top: 1px solid #0F1217; padding-top: 24px;">
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <h2 style="margin: 0; font-size: 22px; font-weight: 600;">The mark</h2>
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <svg width="96" height="96" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="9" width="12" height="10" fill="#2747D1"></rect><rect x="14" y="9" width="5" height="10" fill="#9AAAF0"></rect><rect x="19.75" y="9.75" width="6.5" height="8.5" fill="none" stroke="#E8471C" stroke-width="1.5"></rect></svg>
+          <span style="font-size: 40px; font-weight: 600; letter-spacing: -0.02em;">ReliefLedger</span>
+        </div>
+        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4B525C;">The mark is the product's own coverage bar: delivered (solid blue), promised (light blue) and still missing (the open orange box). In motion, the blue fills from the left and the orange box shrinks as a gap closes. Used as the loading indicator and on the sync screen.</p>
+        <div style="display: flex; align-items: center; gap: 32px;">
+          <div style="display: flex; align-items: center; gap: 8px; background: #0F1217; padding: 14px 18px;">
+            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="9" width="12" height="10" fill="#6F86F2"></rect><rect x="14" y="9" width="5" height="10" fill="#3A4C9E"></rect><rect x="19.75" y="9.75" width="6.5" height="8.5" fill="none" stroke="#FF7A4D" stroke-width="1.5"></rect></svg>
+            <span style="font-size: 17px; font-weight: 600; color: #FFFFFF;">ReliefLedger</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <svg width="16" height="16" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="9" width="12" height="10" fill="#2747D1"></rect><rect x="14" y="9" width="5" height="10" fill="#9AAAF0"></rect><rect x="19.75" y="9.75" width="6.5" height="8.5" fill="none" stroke="#E8471C" stroke-width="2"></rect></svg>
+            <span style="font-size: 13px; color: #4B525C;">Smallest size 16 px</span>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <h2 style="margin: 0; font-size: 22px; font-weight: 600;">Principles</h2>
+        <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.55; color: #3A414A;">
+          <li><strong style="color: #0F1217;">Lead with the gap.</strong> Headlines state what is missing in a full sentence; totals come second.</li>
+          <li><strong style="color: #0F1217;">Every number has a source.</strong> Each figure says where it came from and how it was checked.</li>
+          <li><strong style="color: #0F1217;">Same sum at every scale.</strong> Country, emergency, district and village pages all show need, delivered, promised and missing in the same order.</li>
+          <li><strong style="color: #0F1217;">Works on a slow phone.</strong> Field screens load offline, have large touch targets and keep typing to a minimum.</li>
+          <li><strong style="color: #0F1217;">No one is exposed.</strong> Recipients are counted, never named or shown.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 24px; border-top: 1px solid #0F1217; padding-top: 24px;">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 600;">Colour</h2>
+      <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px;">
+        <sc-for list="{{neutrals}}" as="c" hint-placeholder-count="6">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <span style="{{c.swatch}}"></span>
+            <span style="font-size: 14px; font-weight: 600;">{{c.name}}</span>
+            <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #4B525C;">{{c.hex}}</span>
+            <span style="font-size: 12px; color: #6B727C; line-height: 1.4;">{{c.use}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-size: 14px; font-weight: 600;">Data colours: the coverage scale</span>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));">
+          <sc-for list="{{scale}}" as="c" hint-placeholder-count="7">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <span style="{{c.swatch}}">{{c.sample}}</span>
+              <span style="font-size: 13px; font-weight: 600;">{{c.name}}</span>
+              <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #4B525C;">{{c.hex}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <p style="margin: 4px 0 0; font-size: 13px; line-height: 1.6; color: #4B525C; max-width: 900px;">Orange is only ever used for "missing", blue only for "delivered" or "covered". The steps differ in lightness, not just hue, so the grid still reads in greyscale and for colour-blind viewers. Text on the darkest orange is white (5.2 : 1); on every other step it is ink. Orange text uses #B5320C (5.6 : 1 on white).</p>
+      </div>
+    </section>
+
+    <section style="display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; border-top: 1px solid #0F1217; padding-top: 24px;">
+      <div style="display: flex; flex-direction: column; gap: 18px;">
+        <h2 style="margin: 0; font-size: 22px; font-weight: 600;">Type · Geist on the web</h2>
+        <sc-for list="{{type}}" as="t" hint-placeholder-count="7">
+          <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); align-items: baseline; gap: 16px; border-bottom: 1px solid #E4E6EA; padding-bottom: 12px;">
+            <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B727C;">{{t.spec}}</span>
+            <span style="{{t.style}}">{{t.sample}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <h2 style="margin: 0; font-size: 22px; font-weight: 600;">Phones use the platform</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4B525C;">iOS: SF Pro, large titles, grouped lists, sheets and the system tab bar.<br>Android: Roboto, Material 3 app bars, chips, outlined fields, navigation bar.<br>Both keep the same data colours, the same item icons and the same order: need, delivered, promised, missing.</p>
+        <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 8px;">
+          <span style="font-family: -apple-system, 'SF Pro Display', system-ui, sans-serif; font-size: 34px; font-weight: 700; letter-spacing: 0.01em;">Noorgal</span>
+          <span style="font-family: -apple-system, 'SF Pro Text', system-ui, sans-serif; font-size: 13px; color: #6B727C;">SF Pro · iOS large title</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <span style="font-family: Roboto, system-ui, sans-serif; font-size: 28px; font-weight: 400;">Noorgal</span>
+          <span style="font-family: Roboto, system-ui, sans-serif; font-size: 13px; color: #6B727C;">Roboto · M3 headline small</span>
+        </div>
+        <p style="margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: #6B727C;">Later, Pashto and Dari: Noto Naskh Arabic, right-to-left mirrored layouts. Every layout here uses start/end spacing so it can flip.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 20px; border-top: 1px solid #0F1217; padding-top: 24px;">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 600;">Item icons · drawn for this product</h2>
+      <div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 16px;">
+        <sc-for list="{{icons}}" as="i" hint-placeholder-count="10">
+          <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+            <dc-import name="ItemIcon" kind="{{i.kind}}" size="40" color="#0F1217" hint-size="40px,40px"></dc-import>
+            <span style="font-size: 13px; font-weight: 500;">{{i.label}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #6B727C;">24 px grid, 1.6 px stroke, square ends rounded. One icon per catalogue item family; never decorative.</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 28px; border-top: 1px solid #0F1217; padding-top: 24px;">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 600;">Components</h2>
+
+      <div style="display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; align-items: center;">
+        <span style="font-size: 14px; font-weight: 600;">Coverage bar</span>
+        <div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px;">
+          <div style="display: flex; height: 14px; background: #E8471C;" role="img" aria-label="34% delivered, 5% promised, 60% missing"><span style="width: 34.2%; background: #2747D1;"></span><span style="width: 5.3%; background: repeating-linear-gradient(135deg,#2747D1 0 1.5px,#C9D2F7 1.5px 4px);"></span></div>
+          <span style="font-size: 13px; color: #4B525C;">Family tents · 2,168 delivered · 339 promised · <strong style="color: #B5320C;">3,833 missing</strong> of 6,340</span>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; align-items: center;">
+        <span style="font-size: 14px; font-weight: 600;">Grid cells</span>
+        <div style="display: grid; grid-template-columns: repeat(5, 104px); gap: 2px;">
+          <span style="padding: 8px 10px; background: #C2380F; color: #FFFFFF;"><span style="display: block; font-size: 14px; font-weight: 600;">4,157</span><span style="display: block; font-size: 11px;">7% delivered</span></span>
+          <span style="padding: 8px 10px; background: #EE7246;"><span style="display: block; font-size: 14px; font-weight: 600;">3,007</span><span style="display: block; font-size: 11px;">30% delivered</span></span>
+          <span style="padding: 8px 10px; background: #F7B394;"><span style="display: block; font-size: 14px; font-weight: 600;">1,387</span><span style="display: block; font-size: 11px;">56% delivered</span></span>
+          <span style="padding: 8px 10px; background: #FCE1D4;"><span style="display: block; font-size: 14px; font-weight: 600;">232</span><span style="display: block; font-size: 11px;">73% delivered</span></span>
+          <span style="padding: 8px 10px; background: #DCE2FB; color: #1A2F99;"><span style="display: block; font-size: 14px; font-weight: 600;">Covered</span><span style="display: block; font-size: 11px;">100% delivered</span></span>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; align-items: center;">
+        <span style="font-size: 14px; font-weight: 600;">Evidence levels</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 28px;">
+          <sc-for list="{{levels}}" as="l" hint-placeholder-count="4">
+            <span style="display: inline-flex; align-items: center; gap: 8px;">
+              <span style="display: inline-flex; gap: 2px;" aria-hidden="true"><sc-for list="{{l.pips}}" as="p" hint-placeholder-count="4"><span style="{{p}}"></span></sc-for></span>
+              <span style="display: flex; flex-direction: column;"><span style="font-size: 13px; font-weight: 600;">{{l.name}}</span><span style="font-size: 12px; color: #6B727C;">{{l.how}}</span></span>
+            </span>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; align-items: center;">
+        <span style="font-size: 14px; font-weight: 600;">Status tags</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <sc-for list="{{tags}}" as="t" hint-placeholder-count="8"><span style="{{t.style}}">{{t.label}}</span></sc-for>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; align-items: center;">
+        <span style="font-size: 14px; font-weight: 600;">Buttons</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+          <button type="button" style="height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: #0F1217; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 500;">Pledge to fill a gap</button>
+          <button type="button" style="height: 40px; padding: 0 14px; border: 1px solid #D5D8DD; border-radius: 6px; background: #FFFFFF; color: #0F1217; font: inherit; font-size: 14px; font-weight: 500;">Download CSV</button>
+          <button type="button" style="height: 40px; padding: 0 10px; border: 0; background: transparent; color: #2747D1; font: inherit; font-size: 14px; font-weight: 500;">See all 14 organisations</button>
+          <button type="button" style="height: 40px; padding: 0 14px; border: 1px solid #E8B3A0; border-radius: 6px; background: #FFFFFF; color: #B5320C; font: inherit; font-size: 14px; font-weight: 500;">Dispute entry</button>
+          <button type="button" disabled style="height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: #E4E6EA; color: #6B727C; font: inherit; font-size: 14px; font-weight: 500;">Submit (fill required fields)</button>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; align-items: start;">
+        <span style="font-size: 14px; font-weight: 600; padding-top: 8px;">Fields</span>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 260px)); gap: 20px;">
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Village
+            <input value="Mazar Dara · AF1514-0231" style="height: 40px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 400;">
+            <span style="font-size: 12px; font-weight: 400; color: #6B727C;">Matched from GPS, 120 m away</span>
+          </label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Family tents delivered
+            <input value="520" style="height: 40px; padding: 0 12px; border: 1.5px solid #C2380F; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 400;">
+            <span style="font-size: 12px; font-weight: 400; color: #B5320C;">More than the 412 still missing here. Check the number.</span>
+          </label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Item
+            <select style="height: 40px; padding: 0 10px; border: 1px solid #D5D8DD; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 400; background: #FFFFFF;"><option>SHL-TENT-FAM · Family tent</option></select>
+            <span style="font-size: 12px; font-weight: 400; color: #6B727C;">From the shared item catalogue</span>
+          </label>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; align-items: center;">
+        <span style="font-size: 14px; font-weight: 600;">Sync states (apps)</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 13px;">
+          <span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 8px; height: 8px; border-radius: 4px; background: #2747D1;"></span>Synced 2 min ago</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 8px; height: 8px; border-radius: 4px; background: #E8471C;"></span>3 entries waiting to send</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 8px; height: 8px; border-radius: 4px; border: 1.5px solid #6B727C; box-sizing: border-box;"></span>Offline · saved on this phone</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px; color: #B5320C; font-weight: 500;"><span style="width: 8px; height: 8px; background: #B5320C;"></span>1 conflict to review</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sw = (hex, border) => 'display:block;height:64px;background:' + hex + ';' + (border ? 'box-shadow:inset 0 0 0 1px #E4E6EA;' : '');
+    const neutrals = [
+      { name: 'Ink', hex: '#0F1217', use: 'Text, primary buttons, section rules', swatch: sw('#0F1217') },
+      { name: 'Graphite', hex: '#4B525C', use: 'Secondary text (8 : 1)', swatch: sw('#4B525C') },
+      { name: 'Slate', hex: '#6B727C', use: 'Captions, sources (4.8 : 1)', swatch: sw('#6B727C') },
+      { name: 'Rule', hex: '#E4E6EA', use: 'Row lines, dividers', swatch: sw('#E4E6EA') },
+      { name: 'Wash', hex: '#F5F6F8', use: 'Table headers, side menu', swatch: sw('#F5F6F8', true) },
+      { name: 'Paper', hex: '#FFFFFF', use: 'Every page background', swatch: sw('#FFFFFF', true) },
+    ];
+    const cell = (hex, fg) => 'display:flex;align-items:flex-end;height:64px;padding:8px;box-sizing:border-box;font-size:12px;font-weight:600;background:' + hex + ';color:' + fg + ';';
+    const scale = [
+      { name: 'Delivered', hex: '#2747D1', sample: '', swatch: cell('#2747D1', '#FFFFFF') },
+      { name: 'Promised', hex: 'hatched', sample: '', swatch: cell('#2747D1', '#FFFFFF') + 'background:repeating-linear-gradient(135deg,#2747D1 0 1.5px,#C9D2F7 1.5px 4px);' },
+      { name: 'Covered', hex: '#DCE2FB', sample: '≤10% missing', swatch: cell('#DCE2FB', '#1A2F99') },
+      { name: 'Missing 10–25%', hex: '#FCE1D4', sample: '', swatch: cell('#FCE1D4', '#0F1217') },
+      { name: 'Missing 25–50%', hex: '#F7B394', sample: '', swatch: cell('#F7B394', '#0F1217') },
+      { name: 'Missing 50–75%', hex: '#EE7246', sample: '', swatch: cell('#EE7246', '#0F1217') },
+      { name: 'Missing over 75%', hex: '#C2380F', sample: '', swatch: cell('#C2380F', '#FFFFFF') },
+    ];
+    const type = [
+      { spec: 'Display 48/600', sample: 'Kunar–Nangarhar earthquake', style: 'font-size:48px;font-weight:600;letter-spacing:-0.03em;line-height:1.05;' },
+      { spec: 'Lead 20/400', sample: '3,833 families still have no tent or promise of one.', style: 'font-size:20px;line-height:1.5;' },
+      { spec: 'Figure 32/600', sample: '60,011', style: 'font-size:32px;font-weight:600;letter-spacing:-0.02em;' },
+      { spec: 'Heading 24/600', sample: 'What is still missing', style: 'font-size:24px;font-weight:600;letter-spacing:-0.02em;' },
+      { spec: 'Body 15/400', sample: 'Organisations report what they gave and what they promised.', style: 'font-size:15px;line-height:1.55;' },
+      { spec: 'Small 13/400', sample: 'Source: OCHA COD-PS 2027 estimate', style: 'font-size:13px;color:#4B525C;' },
+      { spec: 'Mono 13/400', sample: 'AF1514 · EQ-2025-000153-AFG · SHL-TENT-FAM', style: "font-family:'Geist Mono',monospace;font-size:13px;" },
+    ];
+    const icons = [['tent','Family tent'],['kit','Repair kit'],['food','Food basket'],['hygiene','Hygiene kit'],['blanket','Blanket'],['cash','Cash'],['winter','Winter boots'],['water','Water'],['health','Health'],['heat','Heating']].map(([kind,label]) => ({ kind, label }));
+    const pip = (n) => [1,2,3,4].map((i) => 'width:7px;height:12px;' + (i <= n ? 'background:#2747D1;' : 'background:#E4E6EA;'));
+    const levels = [
+      { name: 'Level 1 · Self-reported', how: 'Organisation entry only', pips: pip(1) },
+      { name: 'Level 2 · Photo + GPS', how: 'Geotagged, dated photos', pips: pip(2) },
+      { name: 'Level 3 · Signed list', how: 'Distribution list or partner check', pips: pip(3) },
+      { name: 'Level 4 · Third-party', how: 'Independent monitor visit', pips: pip(4) },
+    ];
+    const tag = (bg, fg, extra) => 'display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:12px;font-size:12px;font-weight:500;background:' + bg + ';color:' + fg + ';' + (extra || '');
+    const tags = [
+      { label: 'Delivered', style: tag('#DCE2FB', '#1A2F99') },
+      { label: 'Promise · due 15 Sep', style: tag('#FFFFFF', '#1A2F99', 'box-shadow:inset 0 0 0 1px #9AAAF0;') },
+      { label: 'Promise overdue', style: tag('#FCE1D4', '#8F2709') },
+      { label: 'Self-reported', style: tag('#F0F1F4', '#3A414A') },
+      { label: 'Disputed: count differs', style: tag('#FCE1D4', '#8F2709') },
+      { label: 'Corrected', style: tag('#F0F1F4', '#3A414A') },
+      { label: 'Draft', style: tag('#FFFFFF', '#4B525C', 'box-shadow:inset 0 0 0 1px #D5D8DD;') },
+      { label: 'Active response · day 12', style: tag('#FCE1D4', '#8F2709') },
+    ];
+    return { neutrals, scale, type, icons, levels, tags };
+  }
+}
+</script>
+</body>
+</html>

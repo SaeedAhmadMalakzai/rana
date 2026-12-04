@@ -1,0 +1,14 @@
+{
+  "name": "relief-ledger",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "pnpm@10.15.1",
+  "scripts": {
+    "db:up": "docker compose up -d db",
+    "dev:api": "pnpm --filter @relief-ledger/api dev",
+    "dev:web": "pnpm --filter @relief-ledger/web dev",
+    "test": "pnpm -r test",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck"
+  }
+}

@@ -1,0 +1,166 @@
+/* Text pages without a board of their own (privacy, account deletion). Type sizes, rules and the
+   table follow W06 Open data (design/canvas/W06-OpenData.dc.html) and the W22 state pages. */
+.page {
+  padding-top: 36px;
+  gap: 44px;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 760px;
+}
+.h1 {
+  font-size: 44px;
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.lead {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--graphite);
+}
+.stamp {
+  font-size: 13px;
+  color: var(--slate);
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 760px;
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-margin-top: 24px;
+}
+.text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+/* The first paragraph under a heading carries the same ink rule as the lists (W06 "Corrections"). */
+.section > h2 + .text {
+  border-top: 1px solid var(--ink);
+  padding-top: 14px;
+}
+.text a {
+  color: var(--cobalt);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.list {
+  margin: 0;
+  padding: 14px 0 0;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-2);
+  border-top: 1px solid var(--ink);
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.steps > li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+.stepN {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--slate);
+  padding-top: 2px;
+}
+.strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* What is kept, who sees it, for how long */
+.table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.5fr) minmax(170px, 1fr) minmax(170px, 1fr);
+  align-items: baseline;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.head {
+  background: var(--wash);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--graphite);
+}
+.row > th,
+.row > td {
+  padding: 11px 12px;
+  text-align: start;
+  font-weight: inherit;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+.head > th {
+  padding: 10px 12px;
+  color: var(--graphite);
+}
+.row > th[scope='row'] {
+  font-weight: 600;
+  color: var(--ink);
+}
+.desc {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+/* Account deletion form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 520px;
+}
+.who {
+  font-size: 14px;
+  color: var(--graphite);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding-top: 24px;
+    gap: 36px;
+  }
+  .h1 {
+    font-size: 32px;
+  }
+  .lead {
+    font-size: 16px;
+  }
+}

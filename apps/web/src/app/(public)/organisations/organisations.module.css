@@ -1,0 +1,244 @@
+/* W27 · Organisations. Values from design/canvas/W27-Organisations.dc.html. */
+.page {
+  padding-top: 40px;
+  gap: 40px;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 820px;
+}
+.h1 {
+  font-size: 44px;
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.lead {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--graphite);
+}
+.counts {
+  display: flex;
+  gap: 32px;
+}
+.counts > span {
+  display: flex;
+  flex-direction: column;
+}
+.countValue {
+  font-size: 28px;
+  font-weight: 600;
+}
+.countLabel {
+  font-size: 12px;
+  color: var(--slate);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  min-width: 300px;
+}
+.searchBox:focus-within {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 0;
+  border-color: var(--cobalt);
+}
+.searchBox input {
+  border: 0;
+  outline: 0;
+  font-size: 14px;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+}
+.s150 select {
+  min-width: 150px;
+}
+.s250 select {
+  min-width: 250px;
+}
+.s140 select {
+  min-width: 140px;
+}
+.s210 select {
+  min-width: 210px;
+}
+.sortWrap {
+  margin-inline-start: auto;
+}
+.block {
+  display: flex;
+  flex-direction: column;
+}
+.blockHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 10px;
+}
+.scroll {
+  /* Positioned, so visually hidden labels inside the table stay inside the scroll box and never
+     widen the page on a phone. */
+  position: relative;
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  text-align: start;
+  font-weight: inherit;
+}
+.table .num {
+  text-align: end;
+}
+.repGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) 140px minmax(0, 1.4fr) minmax(0, 1.3fr) 110px 110px 150px;
+  gap: 16px;
+}
+.listGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) 140px minmax(0, 2fr) minmax(0, 2fr) 200px;
+  gap: 16px;
+}
+.head {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--graphite);
+}
+.row {
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.listRow {
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.nameCell {
+  display: flex;
+  flex-direction: column;
+}
+.name {
+  font-weight: 500;
+  color: var(--ink);
+}
+.name:hover {
+  color: var(--ink);
+}
+.listName {
+  font-weight: 500;
+}
+.sub {
+  font-size: 12px;
+  color: var(--slate);
+}
+.acronym {
+  font-size: 11px;
+  color: var(--slate);
+}
+.small {
+  font-size: 13px;
+}
+.proof {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.strong {
+  font-weight: 600 !important;
+}
+.graphite {
+  color: var(--graphite);
+}
+.more {
+  padding-top: 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.explain {
+  margin: 14px 0 6px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--graphite);
+  max-width: 900px;
+}
+.listedTag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--tag-grey);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  font-size: 14px;
+}
+.pagerButtons {
+  display: flex;
+  gap: 8px;
+}
+.empty {
+  padding: 14px 0;
+  font-size: 14px;
+  color: var(--graphite);
+}
+@media (max-width: 760px) {
+  .page {
+    padding-top: 24px;
+  }
+  .h1 {
+    font-size: 30px;
+  }
+  .searchBox {
+    min-width: 0;
+    width: 100%;
+  }
+  .sortWrap {
+    margin-inline-start: 0;
+  }
+}

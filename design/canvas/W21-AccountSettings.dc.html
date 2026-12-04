@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings · ReliefLedger</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#2747D1;text-decoration:none}a:hover{color:#1A2F99;text-decoration:underline}input,select,textarea{font:inherit}</style>
+</helmet>
+<div style="font-family: Geist, system-ui, sans-serif; color: #0F1217; background: #FFFFFF; display: flex; flex-wrap: wrap; align-items: stretch; font-variant-numeric: tabular-nums; min-height: 1820px;">
+  <div style="flex: 1 1 248px; max-width: 248px; min-width: 248px;">
+    <dc-import name="WorkspaceNav" active="settings" mode="ngo" hint-size="248px,900px"></dc-import>
+  </div>
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px; max-width: 1192px;">
+
+<div style="display: flex; flex-direction: column; gap: 8px;"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B727C; letter-spacing: 0.04em;">ACCOUNT</span><h1 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.03em;">Settings</h1></div>
+<nav aria-label="Settings sections" style="display: flex; gap: 6px; margin-top: -12px;"><a href="#profile" aria-pressed="true" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 16px; font-size: 13px; font-weight: 500; text-decoration: none; background: #0F1217; color: #FFFFFF; border-color: #0F1217;">Profile</a><a href="#signin" aria-pressed="false" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 16px; font-size: 13px; font-weight: 500; text-decoration: none; background: #FFFFFF; color: #0F1217;">Password and sign-in</a><a href="#members" aria-pressed="false" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 16px; font-size: 13px; font-weight: 500; text-decoration: none; background: #FFFFFF; color: #0F1217;">Members · 6</a><a href="W19-Notifications.dc.html" aria-pressed="false" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 16px; font-size: 13px; font-weight: 500; text-decoration: none; background: #FFFFFF; color: #0F1217;">Notifications</a></nav>
+<div style="display: flex; flex-direction: column;">
+<section id="profile" aria-labelledby="profile-h" style="display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; padding: 28px 0; border-top: 1px solid #E4E6EA;">
+  <div style="display: flex; flex-direction: column; gap: 6px;"><h2 id="profile-h" style="margin: 0; font-size: 18px; font-weight: 600;">Your profile</h2><p style="margin: 0; font-size: 13px; line-height: 1.5; color: #4B525C;">Your name shows on entries you record, for coordinators only. The public sees the organisation, not you.</p></div>
+  <div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px;">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px;">
+  <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Full name<input value="Farida Noori" style="height: 44px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px; color: #0F1217; box-sizing: border-box; width: 100%; "></label><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Job title<input value="Data officer" style="height: 44px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px; color: #0F1217; box-sizing: border-box; width: 100%; "></label>
+  <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Work email<input value="farida.noori@hkrc.example" style="height: 44px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px; color: #0F1217; box-sizing: border-box; width: 100%; background: #F7F8FA; color: #4B525C;"><span style="font-weight: 400; font-size: 12px; color: #6B727C;">Ask an organisation admin to change it.</span></label><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Mobile number (optional)<input value="+93 70 000 0000" style="height: 44px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px; color: #0F1217; box-sizing: border-box; width: 100%; "><span style="font-weight: 400; font-size: 12px; color: #6B727C;">Coordinators may call about an entry. Never public.</span></label>
+</div>
+<div style="display: flex; gap: 8px;"><a href="W21-AccountSettings.dc.html" style="display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 18px; border-radius: 6px; background: #0F1217; color: #FFFFFF; font-size: 15px; font-weight: 500; text-decoration: none; height: 40px;">Save profile</a></div></div>
+</section>
+<section id="signin" aria-labelledby="signin-h" style="display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; padding: 28px 0; border-top: 1px solid #E4E6EA;">
+  <div style="display: flex; flex-direction: column; gap: 6px;"><h2 id="signin-h" style="margin: 0; font-size: 18px; font-weight: 600;">Password and sign-in</h2><p style="margin: 0; font-size: 13px; line-height: 1.5; color: #4B525C;">Every sign-in needs your password and a 6-digit code sent to your work email.</p></div>
+  <div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px;">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 20px; align-items: start;">
+  <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Current password<input type="password" value="••••••••••••" style="height: 44px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px; color: #0F1217; box-sizing: border-box; width: 100%;"></label><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">New password<input type="password" style="height: 44px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px; color: #0F1217; box-sizing: border-box; width: 100%;"><span style="font-weight: 400; font-size: 12px; color: #6B727C;">At least 12 characters.</span></label><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Type it again<input type="password" style="height: 44px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px; color: #0F1217; box-sizing: border-box; width: 100%;"></label>
+</div>
+<div><a href="W21-AccountSettings.dc.html" style="display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; border: 1px solid #D5D8DD; border-radius: 6px; color: #0F1217; font-size: 15px; font-weight: 500; text-decoration: none; box-sizing: border-box; height: 40px;">Change password</a></div>
+<div style="display: flex; flex-direction: column;"><span style="font-size: 14px; font-weight: 600; padding: 8px 0; border-bottom: 1px solid #0F1217;">Where you are signed in</span>
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #E4E6EA;"><span style="display: flex; flex-direction: column;"><span style="font-size: 14px; font-weight: 500;">Chrome on a Mac</span><span style="font-size: 12px; color: #6B727C;">Kabul · now</span></span><span style="font-size: 12px; color: #1A2F99; font-weight: 500;">This browser</span></div><div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #E4E6EA;"><span style="display: flex; flex-direction: column;"><span style="font-size: 14px; font-weight: 500;">ReliefLedger for Android 1.0</span><span style="font-size: 12px; color: #6B727C;">Samsung Galaxy A14 · last used 11 Sep, 16:40 · 0 entries waiting</span></span><a href="W21-AccountSettings.dc.html#signin" style="display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; color: #0F1217; font-size: 14px; font-weight: 500; text-decoration: none; box-sizing: border-box;">Sign out</a></div><div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #E4E6EA;"><span style="display: flex; flex-direction: column;"><span style="font-size: 14px; font-weight: 500;">Safari on an iPhone</span><span style="font-size: 12px; color: #6B727C;">Jalalabad · last used 3 Sep</span></span><a href="W21-AccountSettings.dc.html#signin" style="display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; color: #0F1217; font-size: 14px; font-weight: 500; text-decoration: none; box-sizing: border-box;">Sign out</a></div>
+</div>
+<div><a href="W07-SignIn.dc.html" style="display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; border: 1px solid #D5D8DD; border-radius: 6px; color: #0F1217; font-size: 15px; font-weight: 500; text-decoration: none; box-sizing: border-box; height: 40px; color: #B5320C;">Sign out everywhere else</a></div></div>
+</section>
+<section id="members" aria-labelledby="members-h" style="display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; padding: 28px 0; border-top: 1px solid #E4E6EA;">
+  <div style="display: flex; flex-direction: column; gap: 6px;"><h2 id="members-h" style="margin: 0; font-size: 18px; font-weight: 600;">Members of Hindu Kush Relief Committee</h2><p style="margin: 0; font-size: 13px; line-height: 1.5; color: #4B525C;">Members record distributions, promises and uploads. Organisation admins also invite people, change access and edit the organisation profile.</p></div>
+  <div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px;">
+<div role="note" style="padding: 12px 14px; background: #F0F1F4; font-size: 13px; line-height: 1.5;">You are a member. Only an organisation admin can invite people or change access. Ask Abdul Wahid Karimi.</div>
+<div role="table" aria-label="Members">
+  <div role="row" style="display: grid; grid-template-columns: 36px minmax(0, 1.6fr) minmax(0, 1fr) 170px 90px 36px; gap: 12px; padding: 8px 0; border-bottom: 1px solid #0F1217; font-size: 12px; font-weight: 500; color: #4B525C;"><span role="columnheader"></span><span role="columnheader">Name</span><span role="columnheader">Job title</span><span role="columnheader">Access</span><span role="columnheader">Status</span><span role="columnheader"></span></div>
+  <div role="row" style="display: grid; grid-template-columns: 36px minmax(0, 1.6fr) minmax(0, 1fr) 170px 90px 36px; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #E4E6EA; font-size: 14px;">
+  <span role="cell" style="width: 32px; height: 32px; border-radius: 16px; background: #0F1217; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600;">AK</span>
+  <span role="cell" style="display: flex; flex-direction: column;"><span style="font-weight: 500;">Abdul Wahid Karimi</span><span style="font-size: 12px; color: #6B727C;">a.karimi@hkrc.example</span></span>
+  <span role="cell" style="font-size: 13px; color: #3A414A;">Programme manager</span>
+  <span role="cell" style="font-size: 13px;">Organisation admin</span><span role="cell"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; background: #DCE2FB; color: #1A2F99; font-size: 12px; font-weight: 500; white-space: nowrap;">Active</span></span>
+  <span role="cell"></span>
+</div>
+  <div role="row" style="display: grid; grid-template-columns: 36px minmax(0, 1.6fr) minmax(0, 1fr) 170px 90px 36px; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #E4E6EA; font-size: 14px;">
+  <span role="cell" style="width: 32px; height: 32px; border-radius: 16px; background: #2747D1; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600;">FN</span>
+  <span role="cell" style="display: flex; flex-direction: column;"><span style="font-weight: 500;">Farida Noori <span style="font-size: 12px; color: #6B727C;">(you)</span></span><span style="font-size: 12px; color: #6B727C;">farida.noori@hkrc.example</span></span>
+  <span role="cell" style="font-size: 13px; color: #3A414A;">Data officer</span>
+  <span role="cell" style="font-size: 13px;">Member</span><span role="cell"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; background: #DCE2FB; color: #1A2F99; font-size: 12px; font-weight: 500; white-space: nowrap;">Active</span></span>
+  <span role="cell"></span>
+</div>
+  <div role="row" style="display: grid; grid-template-columns: 36px minmax(0, 1.6fr) minmax(0, 1fr) 170px 90px 36px; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #E4E6EA; font-size: 14px;">
+  <span role="cell" style="width: 32px; height: 32px; border-radius: 16px; background: #4B525C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600;">HS</span>
+  <span role="cell" style="display: flex; flex-direction: column;"><span style="font-weight: 500;">Hamid Safi</span><span style="font-size: 12px; color: #6B727C;">hamid.safi@hkrc.example</span></span>
+  <span role="cell" style="font-size: 13px; color: #3A414A;">Data officer</span>
+  <span role="cell" style="font-size: 13px;">Member</span><span role="cell"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; background: #DCE2FB; color: #1A2F99; font-size: 12px; font-weight: 500; white-space: nowrap;">Active</span></span>
+  <span role="cell"></span>
+</div>
+  <div role="row" style="display: grid; grid-template-columns: 36px minmax(0, 1.6fr) minmax(0, 1fr) 170px 90px 36px; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #E4E6EA; font-size: 14px;">
+  <span role="cell" style="width: 32px; height: 32px; border-radius: 16px; background: #4B525C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600;">ZW</span>
+  <span role="cell" style="display: flex; flex-direction: column;"><span style="font-weight: 500;">Zarghuna Wardak</span><span style="font-size: 12px; color: #6B727C;">z.wardak@hkrc.example</span></span>
+  <span role="cell" style="font-size: 13px; color: #3A414A;">Field staff</span>
+  <span role="cell" style="font-size: 13px;">Member</span><span role="cell"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; background: #DCE2FB; color: #1A2F99; font-size: 12px; font-weight: 500; white-space: nowrap;">Active</span></span>
+  <span role="cell"></span>
+</div>
+  <div role="row" style="display: grid; grid-template-columns: 36px minmax(0, 1.6fr) minmax(0, 1fr) 170px 90px 36px; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #E4E6EA; font-size: 14px;">
+  <span role="cell" style="width: 32px; height: 32px; border-radius: 16px; background: #4B525C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600;">MS</span>
+  <span role="cell" style="display: flex; flex-direction: column;"><span style="font-weight: 500;">Mirwais Sadat</span><span style="font-size: 12px; color: #6B727C;">m.sadat@hkrc.example</span></span>
+  <span role="cell" style="font-size: 13px; color: #3A414A;">Field staff</span>
+  <span role="cell" style="font-size: 13px;">Member</span><span role="cell"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; background: #DCE2FB; color: #1A2F99; font-size: 12px; font-weight: 500; white-space: nowrap;">Active</span></span>
+  <span role="cell"></span>
+</div>
+  <div role="row" style="display: grid; grid-template-columns: 36px minmax(0, 1.6fr) minmax(0, 1fr) 170px 90px 36px; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #E4E6EA; font-size: 14px;">
+  <span role="cell" style="width: 32px; height: 32px; border-radius: 16px; background: #B9BEC6; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600;">—</span>
+  <span role="cell" style="display: flex; flex-direction: column;"><span style="font-weight: 500;">Invitation sent</span><span style="font-size: 12px; color: #6B727C;">n.hotak@hkrc.example</span></span>
+  <span role="cell" style="font-size: 13px; color: #3A414A;">Field staff</span>
+  <span role="cell" style="font-size: 13px;">Member</span><span role="cell"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; background: #F0F1F4; color: #3A414A; font-size: 12px; font-weight: 500; white-space: nowrap;">Invited · 2 days</span></span>
+  <span role="cell"></span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; border: 1px dashed #D5D8DD;">
+  <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B727C;">STATE · ORGANISATION ADMIN VIEW: INVITE SOMEONE</span>
+  <div style="display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 200px; gap: 12px; align-items: end;">
+    <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Work email<input placeholder="name@hkrc.example" style="height: 44px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px; color: #0F1217; box-sizing: border-box; width: 100%;"></label><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Job title<input value="Field staff" style="height: 44px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px; color: #0F1217; box-sizing: border-box; width: 100%; "></label><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Access<select style="height: 44px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px; color: #0F1217; box-sizing: border-box; width: 100%; background: #FFFFFF;"><option>Member</option><option>Organisation admin</option></select></label>
+  </div>
+  <div style="display: flex; align-items: center; gap: 12px;"><a href="W21-AccountSettings.dc.html#members" style="display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 18px; border-radius: 6px; background: #0F1217; color: #FFFFFF; font-size: 15px; font-weight: 500; text-decoration: none; height: 40px;">Send invitation</a><span style="font-size: 12px; color: #6B727C;">The link works for 7 days. Only addresses at hkrc.example can be invited.</span></div>
+  <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #3A414A;"><span style="font-weight: 600; color: #0F1217;">Admins also get a menu on each member row</span><span>Make organisation admin · Make member · Resend invitation · Cancel invitation · Deactivate (their entries stay; they can no longer sign in)</span><span style="color: #6B727C;">The last organisation admin cannot be made a member or deactivated.</span></div>
+</div></div>
+</section>
+</div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

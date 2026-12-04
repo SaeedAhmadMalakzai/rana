@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or the site built from it, please credit it as below."
+title: "Rana: a public record of aid after disasters in Afghanistan"
+abstract: "Who delivered what, where, and what is still missing after a disaster in Afghanistan. Website and API. Formerly ReliefLedger Afghanistan."
+type: software
+authors:
+  - family-names: Malakzai
+    given-names: Saeed Ahmad
+url: "https://relief-ledger-afghanistan.vercel.app"
+repository-code: "https://github.com/SaeedAhmadMalakzai/rana"
+license: MIT
+date-released: "2026-12-04"
+keywords:
+  - Afghanistan
+  - humanitarian
+  - disaster response
+  - open data
+  - aid transparency

@@ -1,0 +1,33 @@
+name: A figure, place or record is wrong
+description: Report something on the site that does not match its public source.
+labels: ["data"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Link to the page
+      description: Copy the address from your browser.
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: What the site shows
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should be
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source for the correct value
+      description: A link to the publisher's own page or file. A correction without a source cannot be applied.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: Please do not put names, phone numbers or photos of people who received aid in an issue.

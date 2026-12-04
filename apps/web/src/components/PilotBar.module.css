@@ -1,0 +1,26 @@
+.bar {
+  background: var(--wash);
+}
+.inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 7px var(--page-pad);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.inner a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .inner {
+    padding: 6px 16px;
+    font-size: 12px;
+  }
+  .long {
+    display: none;
+  }
+}

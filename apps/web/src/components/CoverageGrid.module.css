@@ -1,0 +1,292 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.table caption {
+  caption-side: top;
+}
+.row {
+  display: grid;
+}
+.row > th,
+.row > td {
+  text-align: start;
+  font-weight: inherit;
+}
+.colHead {
+  padding: 10px !important;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.district {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+  font-weight: 400 !important;
+}
+.districtLink {
+  color: var(--ink);
+  font-weight: 500;
+}
+.districtLink:hover {
+  color: var(--ink);
+}
+.districtSub {
+  display: block;
+  font-size: 12px;
+  color: var(--slate);
+}
+.families {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+  text-align: end !important;
+}
+.cell {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--paper);
+  border-inline-end: 1px solid var(--paper);
+}
+.top {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+.sub {
+  display: block;
+  font-size: 11px;
+  opacity: 0.85;
+}
+/* Full strength where the faded line would drop below 4.5:1 (grey text, white on dark orange). */
+:global(.s-none) > .sub,
+:global(.s-m75) > .sub,
+:global(.n-3) > .sub,
+:global(.n-4) > .sub {
+  opacity: 1;
+}
+.totals {
+  border-top: 1px solid var(--ink);
+  font-weight: 600;
+}
+.totals > th,
+.totals > td {
+  padding: 10px 12px;
+  font-weight: 600;
+}
+.totals > td.totalMissing {
+  padding: 10px;
+  color: var(--orange-text);
+}
+/* With nothing recorded the total is the need: ink, never the orange of missing aid (accuracy pass). */
+.totals > td.totalNeed,
+.phoneTotal.totalNeed {
+  color: var(--ink);
+}
+.totals > td:nth-child(2) {
+  text-align: end;
+}
+
+/* W23 phone grid: one item at a time below 760 px. The wide table is hidden there (display: none,
+   so screen readers meet only one of the two). */
+.phone {
+  display: none;
+}
+@media (max-width: 759.98px) {
+  .wide {
+    display: none;
+  }
+  .phone {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+}
+.phoneNote {
+  font-size: 12px;
+  color: var(--graphite);
+}
+.chips {
+  display: flex;
+  gap: 6px;
+  padding: 12px 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.chips > :global(.pill) {
+  flex: none;
+  min-height: 44px;
+  height: 44px;
+}
+.phoneTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+.phoneHead,
+.phoneRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 116px;
+}
+.phoneHead {
+  font-size: 11px;
+  color: var(--graphite);
+  border-bottom: 1px solid var(--ink);
+}
+.phoneHead > th {
+  padding: 6px 0;
+  text-align: start;
+  font-weight: 500;
+}
+.phoneHead > .phoneFamilies {
+  text-align: end;
+  padding-inline-end: 10px;
+}
+.phoneHead > .phoneCellHead {
+  padding-inline-start: 10px;
+}
+.phoneRow {
+  align-items: stretch;
+  min-height: 52px;
+  border-bottom: 1px solid var(--paper);
+}
+.phoneDistrict {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6px 0;
+  text-align: start;
+  font-weight: 400;
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
+}
+.phoneLink {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+}
+.phoneProvince {
+  font-size: 12px;
+  color: var(--slate);
+}
+.phoneRow > .phoneFamilies {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline-end: 10px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--rule);
+}
+.phoneCell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 10px;
+}
+.phoneTop {
+  font-size: 15px;
+  font-weight: 600;
+}
+.phoneTotal {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-weight: 600;
+  color: var(--orange-text);
+  font-size: 13px;
+}
+tfoot .phoneRow {
+  border-top: 1px solid var(--ink);
+}
+tfoot .phoneDistrict {
+  font-weight: 600;
+}
+
+/* ---------- Interactive grid (22 Nov 2026, later) ----------
+   Column heads sort; the pointed or focused cell is outlined in ink, its row and column stay at
+   full strength and the other cells step back; cells fill in a wave on first view. */
+.colHead {
+  padding: 0 !important;
+}
+.sortBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sortBtn:hover {
+  background: var(--rule);
+  color: inherit;
+  text-decoration: none;
+}
+.sortNum {
+  justify-content: flex-end;
+  padding: 0;
+}
+.arrow {
+  margin-inline-start: auto;
+  color: var(--chart-mid);
+  font-weight: 400;
+}
+.arrowOn {
+  margin-inline-start: auto;
+  color: var(--ink);
+}
+.colHead[data-on] {
+  box-shadow: inset 0 -2px 0 var(--ink);
+}
+.row[data-on] > .district {
+  background: var(--wash);
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+.cell {
+  outline-offset: -2px;
+  cursor: default;
+}
+/* The other cells no longer fade while one is pointed at (accuracy pass, 22 Nov 2026): their figures
+   are text and would drop below 4.5:1. The pointed cell's outline and its district's mark show it. */
+.cell[data-on] {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.hint {
+  margin-top: 8px;
+}
+@media (max-width: 759.98px) {
+  .hint {
+    display: none;
+  }
+}
+.phoneCell {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cell,
+  .phoneCell {
+    transition:
+      background-color 320ms var(--ease-out),
+      color 320ms var(--ease-out),
+      opacity var(--motion-fast) var(--ease-out),
+      box-shadow var(--motion-fast) var(--ease-out);
+    animation: rl-fill 520ms var(--ease-out) backwards;
+    animation-delay: calc(var(--w, 0) * 24ms);
+  }
+  .row > .district {
+    transition:
+      background-color var(--motion-fast) var(--ease-out),
+      box-shadow var(--motion-fast) var(--ease-out);
+  }
+}

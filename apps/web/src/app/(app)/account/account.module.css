@@ -1,0 +1,333 @@
+/* W21 · Account settings. Values from design/canvas/W21-AccountSettings.dc.html. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--slate);
+  letter-spacing: 0.04em;
+}
+.h1 {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.titleBlock + nav {
+  margin-top: -12px;
+}
+.sections {
+  display: flex;
+  flex-direction: column;
+}
+.section {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 40px;
+  padding: 28px 0;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 16px;
+}
+.sectionIntro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.introText {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--graphite);
+}
+.sectionBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 760px;
+  min-width: 0;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  align-items: start;
+}
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 20px;
+  align-items: start;
+}
+.readOnly {
+  background: #f7f8fa;
+  color: var(--graphite);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.h40 {
+  height: 40px;
+}
+.saved {
+  font-size: 13px;
+  color: var(--graphite);
+}
+.saved:empty {
+  display: none;
+}
+.error {
+  font-size: 13px;
+  color: var(--alert-text);
+}
+.muted {
+  font-size: 13px;
+  color: var(--slate);
+}
+.hint {
+  font-size: 12px;
+  color: var(--slate);
+}
+.dangerText {
+  color: var(--orange-text);
+}
+.dangerText:hover {
+  color: var(--orange-text);
+}
+.sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.listTitle {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ink);
+}
+.sessionList {
+  list-style: none;
+  margin: -12px 0 0;
+  padding: 0;
+}
+.sessionRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.sessionText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sessionName {
+  font-size: 14px;
+  font-weight: 500;
+}
+.sessionMeta {
+  font-size: 12px;
+  color: var(--slate);
+}
+.thisBrowser {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cobalt-dark);
+  white-space: nowrap;
+}
+/* W21 draws a small outlined button per device. */
+.signOut {
+  height: 32px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.membersBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.note {
+  padding: 12px 14px;
+  background: var(--tag-grey);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.tableWrap {
+  /* No scroll container: the row menus must not be clipped. Narrow screens stack the rows instead. */
+  overflow: visible;
+}
+.members {
+  width: 100%;
+  border-collapse: collapse;
+}
+.memberGrid {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1.6fr) minmax(0, 1fr) 170px 90px 36px;
+  gap: 12px;
+}
+.memberGrid > th,
+.memberGrid > td {
+  text-align: start;
+  font-weight: inherit;
+  padding: 0;
+}
+.memberHead {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--graphite);
+}
+.memberRow {
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 600;
+}
+.avatarAdmin {
+  background: var(--ink);
+}
+.avatarYou {
+  background: var(--cobalt);
+}
+.avatarMember {
+  background: var(--graphite);
+}
+.avatarMuted {
+  background: #b9bec6;
+}
+.nameCell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.memberName {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.you,
+.memberEmail {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--slate);
+}
+.memberEmail {
+  overflow-wrap: anywhere;
+}
+.jobCell {
+  font-size: 13px;
+  color: var(--text-2);
+}
+.accessCell {
+  font-size: 13px;
+}
+.statusTag {
+  border-radius: 4px;
+}
+.invite {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 8px;
+}
+.inviteGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 180px;
+  gap: 12px;
+  align-items: start;
+}
+.inviteActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.devNote {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--slate);
+}
+@media (max-width: 1100px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .inviteGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .h1 {
+    font-size: 28px;
+  }
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .grid2,
+  .grid3,
+  .inviteGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .memberGrid {
+    grid-template-columns: 32px minmax(0, 1fr) 36px;
+    gap: 4px 12px;
+  }
+  .memberGrid > :nth-child(3),
+  .memberGrid > :nth-child(4),
+  .memberGrid > :nth-child(5) {
+    grid-column: 2;
+  }
+  .memberGrid > :nth-child(1) {
+    grid-row: 1 / span 4;
+    align-self: start;
+  }
+  .memberGrid > :nth-child(6) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .memberRow {
+    align-items: start;
+  }
+  /* Column headers stay for screen readers; the stacked rows read without them visually. */
+  .memberHead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    padding: 0;
+    border: 0;
+  }
+}

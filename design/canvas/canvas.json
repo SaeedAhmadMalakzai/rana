@@ -1,0 +1,429 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-19T17:45:00Z"
+  },
+  "title": "ReliefLedger Product Design",
+  "launch": {
+    "view": "canvas",
+    "page": "overview"
+  },
+  "pages": [
+    {
+      "id": "overview",
+      "name": "Overview"
+    },
+    {
+      "id": "directions",
+      "name": "Directions"
+    },
+    {
+      "id": "public",
+      "name": "Web \u00b7 Public site"
+    },
+    {
+      "id": "workspace",
+      "name": "Web \u00b7 NGO workspace"
+    },
+    {
+      "id": "coord",
+      "name": "Web \u00b7 Coordination"
+    },
+    {
+      "id": "parts",
+      "name": "Shared parts"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1680,
+      "page": "overview",
+      "title": "Start here",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Foundations.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 2760,
+      "page": "overview",
+      "title": "Foundations",
+      "expand": "fill"
+    },
+    "DirB-CoverageGrid.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "page": "directions",
+      "title": "B \u00b7 Coverage grid (recommended)"
+    },
+    "W01-Home.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2470,
+      "page": "public",
+      "title": "W01 \u00b7 Home",
+      "expand": "fill"
+    },
+    "W02-Emergency.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 2900,
+      "page": "public",
+      "title": "W02 \u00b7 Emergency page",
+      "expand": "fill"
+    },
+    "W03-District.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 2420,
+      "page": "public",
+      "title": "W03 \u00b7 District page",
+      "expand": "fill"
+    },
+    "W04-Organisation.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 1820,
+      "page": "public",
+      "title": "W04 \u00b7 Organisation profile",
+      "expand": "fill"
+    },
+    "W05-Funding.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 2030,
+      "page": "public",
+      "title": "W05 \u00b7 Funding and gaps",
+      "expand": "fill"
+    },
+    "W06-OpenData.dc.html": {
+      "x": 7600,
+      "y": 0,
+      "w": 1440,
+      "h": 2470,
+      "page": "public",
+      "title": "W06 \u00b7 Open data and API",
+      "expand": "fill"
+    },
+    "W07-SignIn.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "page": "workspace",
+      "title": "W07 \u00b7 Sign in and join",
+      "expand": "fill"
+    },
+    "W08-WorkspaceHome.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1350,
+      "page": "workspace",
+      "title": "W08 \u00b7 Workspace home",
+      "expand": "fill"
+    },
+    "W09-Pledge.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1300,
+      "page": "workspace",
+      "title": "W09 \u00b7 Pledge items",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "W10-ReportDistribution.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 1590,
+      "page": "workspace",
+      "title": "W10 \u00b7 Report a distribution",
+      "expand": "fill"
+    },
+    "W11-BulkUpload.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 1210,
+      "page": "workspace",
+      "title": "W11 \u00b7 Bulk upload",
+      "expand": "fill"
+    },
+    "W12-Ledger.dc.html": {
+      "x": 7600,
+      "y": 0,
+      "w": 1440,
+      "h": 1200,
+      "page": "workspace",
+      "title": "W12 \u00b7 Our ledger",
+      "expand": "fill"
+    },
+    "W13-DeclareEmergency.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2310,
+      "page": "coord",
+      "title": "W13 \u00b7 Declare an emergency",
+      "expand": "fill"
+    },
+    "W14-Assessment.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1450,
+      "page": "coord",
+      "title": "W14 \u00b7 Needs assessment",
+      "expand": "fill"
+    },
+    "W15-Verification.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1200,
+      "page": "coord",
+      "title": "W15 \u00b7 Verification queue",
+      "expand": "fill"
+    },
+    "W16-ItemCatalogue.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 1550,
+      "page": "coord",
+      "title": "W16 \u00b7 Items and standards",
+      "expand": "fill"
+    },
+    "W17-Organisations.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 1410,
+      "page": "coord",
+      "title": "W17 \u00b7 Organisation registry",
+      "expand": "fill"
+    },
+    "PublicHeader.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 64,
+      "page": "parts",
+      "title": "Public header"
+    },
+    "WorkspaceNav.dc.html": {
+      "x": 0,
+      "y": 184,
+      "w": 248,
+      "h": 900,
+      "page": "parts",
+      "title": "Workspace side menu"
+    },
+    "ItemIcon.dc.html": {
+      "x": 328,
+      "y": 184,
+      "w": 48,
+      "h": 48,
+      "page": "parts",
+      "title": "Item icon"
+    },
+    "W18-Search.dc.html": {
+      "x": 9120,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "page": "public",
+      "title": "W18 \u00b7 Search results",
+      "expand": "fill"
+    },
+    "W25-GapMap.dc.html": {
+      "x": 10640,
+      "y": 0,
+      "w": 1440,
+      "h": 1400,
+      "page": "public",
+      "title": "W25 \u00b7 Gap map",
+      "expand": "fill"
+    },
+    "W26-Emergencies.dc.html": {
+      "x": 12160,
+      "y": 0,
+      "w": 1440,
+      "h": 1700,
+      "page": "public",
+      "title": "W26 \u00b7 Emergencies list",
+      "expand": "fill"
+    },
+    "W27-Organisations.dc.html": {
+      "x": 13680,
+      "y": 0,
+      "w": 1440,
+      "h": 1700,
+      "page": "public",
+      "title": "W27 \u00b7 Organisations directory",
+      "expand": "fill"
+    },
+    "W23-PhoneWidth.dc.html": {
+      "x": 15200,
+      "y": 0,
+      "w": 1680,
+      "h": 1320,
+      "page": "public",
+      "title": "W23 \u00b7 Public site at phone width"
+    },
+    "W22-States.dc.html": {
+      "x": 16960,
+      "y": 0,
+      "w": 1440,
+      "h": 1700,
+      "page": "public",
+      "title": "W22 \u00b7 System states (all web)",
+      "expand": "fill"
+    },
+    "W20-Account-Access.dc.html": {
+      "x": 9120,
+      "y": 0,
+      "w": 1440,
+      "h": 1500,
+      "page": "workspace",
+      "title": "W20 \u00b7 Code, password reset, pending",
+      "expand": "fill"
+    },
+    "W19-Notifications.dc.html": {
+      "x": 10640,
+      "y": 0,
+      "w": 1440,
+      "h": 1300,
+      "page": "workspace",
+      "title": "W19 \u00b7 Notifications",
+      "expand": "fill"
+    },
+    "W21-AccountSettings.dc.html": {
+      "x": 12160,
+      "y": 0,
+      "w": 1440,
+      "h": 1840,
+      "page": "workspace",
+      "title": "W21 \u00b7 Settings and members",
+      "expand": "fill"
+    },
+    "W24-DistributionDetail.dc.html": {
+      "x": 13680,
+      "y": 0,
+      "w": 1440,
+      "h": 1300,
+      "page": "workspace",
+      "title": "W24 \u00b7 Distribution detail",
+      "expand": "fill"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Foundations.dc.html",
+    "DirB-CoverageGrid.dc.html",
+    "W01-Home.dc.html",
+    "W02-Emergency.dc.html",
+    "W03-District.dc.html",
+    "W04-Organisation.dc.html",
+    "W05-Funding.dc.html",
+    "W06-OpenData.dc.html",
+    "W07-SignIn.dc.html",
+    "W08-WorkspaceHome.dc.html",
+    "W09-Pledge.dc.html",
+    "W10-ReportDistribution.dc.html",
+    "W11-BulkUpload.dc.html",
+    "W12-Ledger.dc.html",
+    "W13-DeclareEmergency.dc.html",
+    "W14-Assessment.dc.html",
+    "W15-Verification.dc.html",
+    "W16-ItemCatalogue.dc.html",
+    "W17-Organisations.dc.html",
+    "PublicHeader.dc.html",
+    "WorkspaceNav.dc.html",
+    "ItemIcon.dc.html",
+    "W18-Search.dc.html",
+    "W25-GapMap.dc.html",
+    "W26-Emergencies.dc.html",
+    "W27-Organisations.dc.html",
+    "W23-PhoneWidth.dc.html",
+    "W22-States.dc.html",
+    "W20-Account-Access.dc.html",
+    "W19-Notifications.dc.html",
+    "W21-AccountSettings.dc.html",
+    "W24-DistributionDetail.dc.html"
+  ],
+  "notes": {
+    "t_overview": {
+      "x": 0,
+      "y": -300,
+      "text": "ReliefLedger \u00b7 product design",
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "overview"
+    },
+    "t_directions": {
+      "x": 0,
+      "y": -300,
+      "text": "Three directions for the same screen",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "directions"
+    },
+    "n_directions": {
+      "x": 4560,
+      "y": 0,
+      "w": 440,
+      "text": "All three show the same emergency page with the same data.\n\nA \u00b7 Field map: dark, the map fills the screen. Strong in a control room, weak for reading numbers or printing.\n\nB \u00b7 Coverage grid: districts as rows, items as columns, each cell shows how much of the need is covered. Answers the core question (what is still missing, where) at a glance. RECOMMENDED. Every other screen in this canvas is drawn in B.\n\nC \u00b7 Situation report: an editorial page for funders and the public. Its plain-language summary is reused at the top of B's emergency page.",
+      "fill": "yellow",
+      "size": "m",
+      "page": "directions"
+    },
+    "t_public": {
+      "x": 0,
+      "y": -300,
+      "text": "Web \u00b7 Public site (no sign-in)",
+      "kind": "title1",
+      "maxW": 18400,
+      "page": "public"
+    },
+    "t_workspace": {
+      "x": 0,
+      "y": -300,
+      "text": "Web \u00b7 NGO workspace (signed-in organisations)",
+      "kind": "title1",
+      "maxW": 15120,
+      "page": "workspace"
+    },
+    "t_coord": {
+      "x": 0,
+      "y": -300,
+      "text": "Web \u00b7 Coordination (cluster leads and data team)",
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "coord"
+    },
+    "t_parts": {
+      "x": 0,
+      "y": -300,
+      "text": "Shared parts used by the screens",
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "parts"
+    }
+  },
+  "designSystems": []
+}

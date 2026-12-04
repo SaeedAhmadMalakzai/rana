@@ -1,0 +1,107 @@
+/* History timelines: W12 aside ("rail") and W24 ("dots"). */
+.rail {
+  list-style: none;
+  padding: 0;
+  border-inline-start: 1px solid var(--field);
+}
+.rail .item {
+  position: relative;
+  padding: 0 0 16px 18px;
+  padding-inline-start: 18px;
+}
+.rail .dot {
+  position: absolute;
+  inset-inline-start: -5px;
+  top: 3px;
+}
+.dots {
+  list-style: none;
+  padding: 0;
+}
+.dots .item {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding-bottom: 18px;
+}
+.dots .dot {
+  margin-top: 5px;
+  position: relative;
+  z-index: 1;
+}
+.line {
+  position: absolute;
+  inset-inline-start: 4px;
+  top: 14px;
+  bottom: -2px;
+  width: 1px;
+  background: var(--field);
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  background: var(--ink);
+}
+.alert {
+  background: var(--m75);
+}
+.blue {
+  background: var(--cobalt);
+}
+.ink {
+  background: var(--ink);
+}
+.pending {
+  background: var(--field);
+}
+.body {
+  display: flex;
+  flex-direction: column;
+}
+.when {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--slate);
+}
+.text {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.text strong {
+  font-weight: 600;
+}
+.title {
+  font-size: 14px;
+  font-weight: 500;
+}
+.meta {
+  font-size: 12px;
+  color: var(--slate);
+}
+.note {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.diff {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.diff del {
+  color: var(--alert-text);
+}
+.diff ins {
+  color: var(--cobalt-dark);
+  text-decoration: none;
+}
+.empty {
+  font-size: 13px;
+  color: var(--graphite);
+}

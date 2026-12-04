@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Our ledger · ReliefLedger</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2747D1;text-decoration:none}a:hover{color:#1A2F99;text-decoration:underline}
+input,select{font:inherit}
+</style>
+</helmet>
+<div style="font-family: Geist, system-ui, sans-serif; color: #0F1217; background: #FFFFFF; display: flex; flex-wrap: wrap; align-items: stretch; font-variant-numeric: tabular-nums; min-height: 1200px;">
+  <div style="flex: 1 1 248px; max-width: 248px; min-width: 248px;">
+    <dc-import name="WorkspaceNav" active="ledger" mode="ngo" hint-size="248px,900px"></dc-import>
+  </div>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; max-width: 1192px;">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <h1 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.03em;">Our ledger</h1>
+        <p style="margin: 0; font-size: 15px; color: #4B525C;">Every promise and distribution Hindu Kush Relief Committee has entered. Entries are never deleted; a correction adds a new version.</p>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button type="button" style="height: 40px; padding: 0 14px; border: 1px solid #D5D8DD; border-radius: 6px; background: #FFFFFF; color: #0F1217; font-size: 14px; font-weight: 500;">Export CSV</button>
+        <button type="button" style="height: 40px; padding: 0 14px; border: 1px solid #D5D8DD; border-radius: 6px; background: #FFFFFF; color: #0F1217; font-size: 14px; font-weight: 500;">Export for donor report</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; border-top: 1px solid #0F1217; padding-top: 16px;">
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: #4B525C; flex: 2 1 220px;">Search
+        <input type="search" placeholder="Village, item or entry ID" style="height: 38px; padding: 0 10px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 14px;">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: #4B525C; flex: 1 1 160px;">Emergency
+        <select style="height: 38px; padding: 0 8px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 14px; background: #FFFFFF; color: #0F1217;"><option>Kunar–Nangarhar earthquake</option></select>
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: #4B525C; flex: 1 1 130px;">Type
+        <select style="height: 38px; padding: 0 8px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 14px; background: #FFFFFF; color: #0F1217;"><option>All</option><option>Distributions</option><option>Promises</option></select>
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: #4B525C; flex: 1 1 130px;">Item
+        <select style="height: 38px; padding: 0 8px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 14px; background: #FFFFFF; color: #0F1217;"><option>All items</option></select>
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: #4B525C; flex: 1 1 130px;">Dates
+        <select style="height: 38px; padding: 0 8px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 14px; background: #FFFFFF; color: #0F1217;"><option>Since 31 Aug</option></select>
+      </label>
+    </div>
+    <div role="group" aria-label="Status" style="display: flex; flex-wrap: wrap; gap: 6px;">
+      <sc-for list="{{statuses}}" as="s" hint-placeholder-count="7">
+        <button type="button" aria-pressed="{{s.on}}" style="{{s.style}}">{{s.label}} <span style="font-family: 'Geist Mono', monospace; opacity: 0.75;">{{s.n}}</span></button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
+      <div style="flex: 999 1 560px; min-width: 0; overflow-x: auto; border-top: 1px solid #0F1217;">
+        <div style="min-width: 700px; font-size: 13px;">
+          <div style="display: grid; grid-template-columns: 82px 74px minmax(170px, 1.5fr) minmax(130px, 1fr) 70px 130px; background: #F5F6F8; font-size: 12px; font-weight: 600; color: #4B525C;">
+            <span style="padding: 10px;">Entry</span><span style="padding: 10px;">Date</span><span style="padding: 10px;">What</span><span style="padding: 10px;">Where</span><span style="padding: 10px; text-align: right;">HH</span><span style="padding: 10px;">Status</span>
+          </div>
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+            <a href="W12-Ledger.dc.html" style="{{r.rowStyle}}">
+              <span style="padding: 10px; font-family: 'Geist Mono', monospace; color: #4B525C;">{{r.id}}</span>
+              <span style="padding: 10px;">{{r.date}}</span>
+              <span style="padding: 10px; display: flex; align-items: center; gap: 8px;"><dc-import name="ItemIcon" kind="{{r.icon}}" size="18" color="#0F1217" hint-size="18px,18px"></dc-import><span><span style="{{r.kindStyle}}">{{r.kind}}</span> {{r.what}}</span></span>
+              <span style="padding: 10px;">{{r.where}}</span>
+              <span style="padding: 10px; text-align: right;">{{r.hh}}</span>
+              <span style="padding: 10px;"><span style="{{r.tagStyle}}">{{r.status}}</span></span>
+            </a>
+          </sc-for>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; font-size: 13px; color: #4B525C;">
+          <span>Showing 10 of 41 entries</span>
+          <span style="display: flex; gap: 6px;"><button type="button" style="height: 32px; padding: 0 10px; border: 1px solid #D5D8DD; border-radius: 6px; background: #FFFFFF; font-size: 13px; color: #0F1217;">Previous</button><button type="button" style="height: 32px; padding: 0 10px; border: 1px solid #D5D8DD; border-radius: 6px; background: #FFFFFF; font-size: 13px; color: #0F1217;">Next</button></span>
+        </div>
+      </div>
+
+      <aside aria-label="Entry RL-25-001187" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 18px; border-top: 1px solid #0F1217; padding-top: 16px;">
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B727C;">RL-25-001187 · version 3</span>
+          <h2 style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.3;">90 food baskets, Aridesh, Chawkay</h2>
+          <span style="align-self: flex-start; display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 12px; font-size: 12px; font-weight: 500; background: #FCE1D4; color: #8F2709;">Disputed: possible double count</span>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A414A;">Kunar Valley Development Org. reported 90 food baskets for 90 households in Aridesh on the same day. Until this is settled the public page counts the 90 baskets once and shows the entry as disputed.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" style="height: 38px; padding: 0 14px; border: 0; border-radius: 6px; background: #0F1217; color: #FFFFFF; font-size: 13px; font-weight: 500;">Correct this entry</button>
+          <button type="button" style="height: 38px; padding: 0 14px; border: 1px solid #D5D8DD; border-radius: 6px; background: #FFFFFF; color: #0F1217; font-size: 13px; font-weight: 500;">Reply to the cluster</button>
+          <button type="button" style="height: 38px; padding: 0 14px; border: 1px solid #D5D8DD; border-radius: 6px; background: #FFFFFF; color: #B5320C; font-size: 13px; font-weight: 500;">Withdraw</button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <h3 style="margin: 0 0 6px; font-size: 14px; font-weight: 600;">History</h3>
+          <ol style="list-style: none; margin: 0; padding: 0; border-left: 1px solid #D5D8DD;">
+            <sc-for list="{{history}}" as="h" hint-placeholder-count="5">
+              <li style="position: relative; padding: 0 0 16px 18px;">
+                <span style="{{h.dot}}" aria-hidden="true"></span>
+                <span style="display: block; font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B727C;">{{h.when}}</span>
+                <span style="display: block; font-size: 13px; line-height: 1.5; color: #0F1217;"><strong style="font-weight: 600;">{{h.who}}</strong> {{h.what}}</span>
+                <sc-if value="{{h.hasDiff}}" hint-placeholder-val="{{false}}"><span style="display: block; margin-top: 4px; font-family: 'Geist Mono', monospace; font-size: 12px;"><span style="color: #8F2709; text-decoration: line-through;">{{h.from}}</span> → <span style="color: #1A2F99;">{{h.to}}</span></span></sc-if>
+              </li>
+            </sc-for>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pill = (on) => 'height:30px;padding:0 10px;border-radius:15px;font-size:12px;font-weight:500;' + (on ? 'border:1px solid #0F1217;background:#0F1217;color:#FFFFFF;' : 'border:1px solid #D5D8DD;background:#FFFFFF;color:#0F1217;');
+    const statuses = [['All', 41, true], ['Draft', 2], ['Submitted', 6], ['Verified L1–L2', 14], ['Verified L3–L4', 16], ['Disputed', 1], ['Corrected', 2]]
+      .map(([label, n, on]) => ({ label, n, on: String(!!on), style: pill(!!on) }));
+    const T = {
+      draft: ['Draft', '#F0F1F4', '#3A414A'], sub: ['Submitted', '#FFFFFF', '#3A414A', 'box-shadow:inset 0 0 0 1px #D5D8DD;'],
+      l1: ['Verified L1', '#EEF1FC', '#1A2F99'], l2: ['Verified L2', '#E3E8FB', '#1A2F99'], l3: ['Verified L3', '#DCE2FB', '#1A2F99'], l4: ['Verified L4', '#2747D1', '#FFFFFF'],
+      disp: ['Disputed', '#FCE1D4', '#8F2709'], corr: ['Corrected', '#F0F1F4', '#3A414A'], prom: ['Open promise', '#FFFFFF', '#1A2F99', 'box-shadow:inset 0 0 0 1px #9AAAF0;'],
+    };
+    const R = [
+      ['RL-25-001203', '12 Sep', 'tent', 'Delivered', '120 family tents', 'Mazar Dara, Noorgal', '120', 'l3'],
+      ['RL-25-001202', '12 Sep', 'blanket', 'Delivered', '480 blankets', 'Mazar Dara, Noorgal', '120', 'sub'],
+      ['PL-25-000418', '12 Sep', 'food', 'Promised', '150 food baskets by 18 Sep', 'Noorgal', '—', 'prom'],
+      ['RL-25-001199', '11 Sep', 'blanket', 'Delivered', '230 blankets', 'Diwagal, Chawkay', '58', 'l1'],
+      ['RL-25-001196', '11 Sep', 'tent', 'Delivered', '60 family tents', 'Wadir, Noorgal', '60', 'draft'],
+      ['RL-25-001187', '10 Sep', 'food', 'Delivered', '90 food baskets', 'Aridesh, Chawkay', '90', 'disp', true],
+      ['RL-25-001171', '9 Sep', 'tent', 'Delivered', '180 family tents', 'Kandi Bagh, Noorgal', '180', 'l4'],
+      ['RL-25-001160', '8 Sep', 'food', 'Delivered', '400 food baskets', 'Noorgal (3 villages)', '400', 'l3'],
+      ['RL-25-001144', '6 Sep', 'blanket', 'Delivered', '650 blankets', 'Chawkay', '160', 'corr'],
+      ['RL-25-001121', '4 Sep', 'food', 'Delivered', '300 food baskets', 'Shal, Noorgal', '300', 'l2'],
+    ];
+    const rows = R.map(([id, date, icon, kind, what, where, hh, st, sel]) => {
+      const t = T[st];
+      return { id, date, icon, kind, what, where, hh, status: t[0],
+        kindStyle: 'font-size:11px;font-weight:600;letter-spacing:0.03em;color:' + (kind === 'Promised' ? '#1A2F99' : '#6B727C') + ';text-transform:uppercase;',
+        tagStyle: 'display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;font-size:12px;font-weight:500;background:' + t[1] + ';color:' + t[2] + ';' + (t[3] || ''),
+        rowStyle: 'display:grid;grid-template-columns:82px 74px minmax(170px,1.5fr) minmax(130px,1fr) 70px 130px;align-items:center;border-bottom:1px solid #E4E6EA;color:#0F1217;text-decoration:none;' + (sel ? 'background:#F5F6F8;box-shadow:inset 3px 0 0 #0F1217;' : '') };
+    });
+    const dot = (c) => 'position:absolute;left:-5px;top:3px;width:9px;height:9px;border-radius:5px;background:' + c + ';';
+    const history = [
+      { when: '12 Sep 09:14', who: 'Shelter Cluster East', what: 'marked the entry disputed: Kunar Valley Development Org. entry RL-25-001185 has the same village, date and count.', c: '#C2380F' },
+      { when: '11 Sep 16:02', who: 'Farida Noori', what: 'corrected the number of households.', from: '95 households', to: '90 households', c: '#0F1217' },
+      { when: '10 Sep 18:40', who: 'System', what: 'verified at level 2: photo with GPS inside Aridesh.', c: '#2747D1' },
+      { when: '10 Sep 17:55', who: 'Hamid Safi (field app)', what: 'submitted the entry from Aridesh, offline; uploaded at 18:31.', c: '#0F1217' },
+    ].map((h) => ({ ...h, hasDiff: !!h.from, dot: dot(h.c) }));
+    return { statuses, rows, history };
+  }
+}
+</script>
+</body>
+</html>

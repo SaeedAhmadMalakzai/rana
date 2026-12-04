@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["fra1"],
+  "schedules": {
+    "tick": {
+      "schedule": "7,37 * * * *",
+      "path": "/v1/internal/tick",
+      "requestMethod": "GET"
+    }
+  }
+}

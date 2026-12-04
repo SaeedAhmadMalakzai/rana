@@ -1,0 +1,64 @@
+/* SEC-28 step-up dialog: W20's sign-in panel in a modal (no board). */
+.dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 28px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgb(15 18 23 / 0.18);
+}
+.dialog::backdrop {
+  background: rgb(15 18 23 / 0.45);
+}
+.title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.text {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--text-2);
+}
+.form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+.who {
+  margin: 0;
+  font-size: 14px;
+  color: var(--graphite);
+}
+.field {
+  display: grid;
+  gap: 6px;
+}
+.label {
+  font-size: 13px;
+  font-weight: 500;
+}
+.error {
+  margin: 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--orange-text);
+}
+.devNote {
+  margin: 0;
+  font-size: 13px;
+  color: var(--graphite);
+  border: 1px dashed var(--field);
+  padding: 8px 12px;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}

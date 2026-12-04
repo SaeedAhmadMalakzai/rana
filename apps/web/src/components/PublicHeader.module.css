@@ -1,0 +1,236 @@
+/* Direction B (3 Dec 2026): plain text menu, an underlined search field, "For organisations" as a link. */
+.header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 14px var(--page-pad);
+  min-height: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  flex: 1 1 auto;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--field);
+}
+.link[aria-current='page'] {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ink);
+}
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--ink);
+  flex: 0 1 300px;
+  min-width: 220px;
+  color: var(--ink);
+  margin: 0;
+}
+.search:focus-within {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 4px;
+}
+.searchInput {
+  border: 0;
+  outline: 0;
+  font-size: 15px;
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+}
+.searchInput::placeholder {
+  color: var(--slate);
+}
+.searchInput:focus-visible {
+  outline: 0;
+}
+/* W18 header dropdown: the one drawn shadow on the public site (a popover over content). */
+.suggest {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-start: -1px;
+  z-index: 30;
+  width: max(calc(100% + 2px), 340px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--paper);
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(15, 18, 23, 0.1);
+  overflow: hidden;
+}
+.suggest[hidden] {
+  display: none;
+}
+.option {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.option[aria-selected='true'],
+.optionAll[aria-selected='true'] {
+  background: var(--tag-grey);
+}
+.optionLabel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.optionLabel strong {
+  font-weight: 600;
+}
+.optionContext {
+  flex: none;
+  font-size: 12px;
+  color: var(--slate);
+}
+.optionNone {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--graphite);
+}
+.optionAll {
+  display: block;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--cobalt);
+  border-top: 1px solid var(--rule);
+  cursor: pointer;
+}
+.signIn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--cobalt);
+  white-space: nowrap;
+}
+.signIn:hover {
+  color: var(--cobalt-dark);
+}
+
+.phoneActions {
+  display: none;
+}
+.phoneIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.phoneIcon:hover {
+  background: var(--wash);
+  color: var(--ink);
+}
+.phoneMenu {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  z-index: 40;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+}
+.phoneMenu[hidden] {
+  display: none;
+}
+.phoneMenu ul {
+  list-style: none;
+  margin: 0;
+  padding: 4px 16px 12px;
+}
+.phoneMenu a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+}
+.phoneMenu a[aria-current='page'] {
+  font-weight: 600;
+}
+.phoneMenuSignIn a {
+  border-bottom: 0;
+  color: var(--cobalt);
+}
+
+/* W23: below 760 px the header shows the logo, a search link and a menu. */
+@media (max-width: 760px) {
+  .header {
+    position: relative;
+  }
+  .inner {
+    min-height: 56px;
+    padding: 0 16px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand > :global(svg:first-child) {
+    width: 24px;
+    height: 24px;
+  }
+  .nav,
+  .search,
+  .signIn {
+    display: none;
+  }
+  .phoneActions {
+    display: flex;
+    gap: 4px;
+  }
+}

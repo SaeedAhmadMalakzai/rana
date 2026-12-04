@@ -1,0 +1,315 @@
+/* W03 · District. Values from design/canvas/W03-District.dc.html. */
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.h1 {
+  font-size: 44px;
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.subtitle {
+  font-size: 14px;
+  color: var(--graphite);
+}
+.subtitle :global(.mono) {
+  font-size: 13px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lead {
+  margin-top: 4px;
+  font-size: 20px;
+  line-height: 1.5;
+  max-width: 980px;
+}
+.leadStrong {
+  font-weight: 600;
+  color: var(--orange-text);
+}
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: flex-start;
+}
+.col {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.colHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.colNote {
+  font-size: 12px;
+  color: var(--slate);
+}
+.baseline {
+  border-top: 1px solid var(--ink);
+}
+.baselineRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.baselineRow dt {
+  color: var(--text-2);
+}
+.baselineRow dd {
+  text-align: end;
+  font-weight: 600;
+}
+.baselineNote {
+  display: block;
+  font-size: 12px;
+  color: var(--slate);
+}
+.damage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+}
+.damage > div {
+  padding: 16px 16px 16px 0;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.damageValue {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.damageLabel {
+  font-size: 13px;
+  color: var(--graphite);
+}
+.locator {
+  width: 100%;
+  max-width: 520px;
+}
+.itemsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  text-align: start;
+  font-weight: inherit;
+}
+.table .num {
+  text-align: end;
+}
+.itemGrid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.3fr) 100px 100px 100px 110px minmax(220px, 1.5fr);
+  min-width: 900px;
+}
+/* Estimated need only, when nothing is recorded (accuracy pass, 22 Nov 2026): item and need. */
+.itemGrid.needGrid {
+  grid-template-columns: minmax(0, 1fr) 140px;
+  min-width: 0;
+}
+.itemRow {
+  font-size: 14px;
+}
+.itemRow > * {
+  padding: 12px;
+}
+.itemCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.itemCell > span {
+  display: flex;
+  flex-direction: column;
+}
+.itemTitle {
+  font-weight: 600;
+}
+.itemRule {
+  font-size: 12px;
+  color: var(--slate);
+}
+.del {
+  color: var(--cobalt-dark);
+}
+.pro {
+  color: var(--text-2);
+}
+.gap {
+  font-weight: 600 !important;
+  color: var(--orange-text);
+}
+.villageGrid {
+  display: grid;
+  grid-template-columns: minmax(160px, 1.4fr) 110px 120px 120px minmax(150px, 1.2fr);
+  min-width: 680px;
+}
+.villageRow {
+  font-size: 14px;
+}
+.villageRow > * {
+  padding: 11px 12px;
+}
+.villageName {
+  font-weight: 500 !important;
+}
+.villageNote {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--slate);
+}
+.villageCell {
+  text-align: end !important;
+  font-weight: 600 !important;
+}
+.last {
+  font-size: 13px;
+  color: var(--graphite);
+}
+.orgList {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.orgList > li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.orgName {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.orgName:hover {
+  color: var(--ink);
+}
+.orgWhat {
+  font-size: 13px;
+  color: var(--graphite);
+}
+.historyRow {
+  display: grid;
+  grid-template-columns: 120px 130px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  font-size: 14px;
+  align-items: baseline;
+}
+.historyDate {
+  font-size: 12px;
+  color: var(--graphite);
+}
+.historyHazard {
+  font-weight: 600;
+}
+.historyText {
+  color: var(--text-2);
+}
+.emList {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.emList > li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+@media (max-width: 760px) {
+  /* W23 district on a phone: the gap first (items, then villages); the baseline and damage pair last.
+     Neither moved section holds a link or control, so the keyboard order still follows the screen. */
+  .inEmergency > .head {
+    order: -2;
+  }
+  .inEmergency > .itemsSection {
+    order: -1;
+  }
+  .inEmergency > .pair {
+    order: 1;
+  }
+  /* W23: nothing scrolls sideways. Items become two-line rows (name and missing, then the bar; the
+     bar's label carries need, delivered and promised). Villages keep the board's four columns. */
+  .itemGrid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 8px;
+    min-width: 0;
+  }
+  .itemGrid > :nth-child(2),
+  .itemGrid > :nth-child(3),
+  .itemGrid > :nth-child(4) {
+    display: none;
+  }
+  .itemGrid > :nth-child(6) {
+    grid-column: 1 / -1;
+  }
+  :global(.thead).itemGrid > :nth-child(6) {
+    display: none;
+  }
+  .itemGrid.needGrid > :nth-child(2) {
+    display: block;
+  }
+  .villageGrid {
+    grid-template-columns: minmax(0, 1.4fr) 64px 76px 76px;
+    min-width: 0;
+  }
+  .villageGrid > :nth-child(5) {
+    display: none;
+  }
+  .h1 {
+    font-size: 32px;
+  }
+  .lead {
+    font-size: 17px;
+  }
+  .damage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .historyRow {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 4px 12px;
+  }
+  .historyText {
+    grid-column: 2;
+  }
+}

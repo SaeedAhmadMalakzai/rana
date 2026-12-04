@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Public header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<header style="font-family: Geist, system-ui, sans-serif; color: #0F1217; background: #FFFFFF; border-bottom: 1px solid #E4E6EA; width: 100%; box-sizing: border-box;">
+  <div style="max-width: 1360px; margin: 0 auto; padding: 0 40px; min-height: 64px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px;">
+    <a href="W01-Home.dc.html" style="display: flex; align-items: center; gap: 9px; color: #0F1217; text-decoration: none;">
+      <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="9" width="12" height="10" fill="#2747D1"></rect><rect x="14" y="9" width="5" height="10" fill="#9AAAF0"></rect><rect x="19.75" y="9.75" width="6.5" height="8.5" fill="none" stroke="#E8471C" stroke-width="1.5"></rect></svg>
+      <span style="font-size: 17px; font-weight: 600; letter-spacing: -0.015em;">ReliefLedger</span>
+    </a>
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 auto;">
+      <sc-for list="{{links}}" as="l" hint-placeholder-count="5">
+        <a href="{{l.href}}" style="{{l.style}}">{{l.label}}</a>
+      </sc-for>
+    </nav>
+    <label style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; width: 260px; box-sizing: border-box; color: #6B727C;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM15.5 15.5 20 20"></path></svg>
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Search</span>
+      <input type="search" aria-label="Search districts, villages and organisations" placeholder="District, village or organisation" style="border: 0; outline: 0; font: inherit; font-size: 14px; color: #0F1217; width: 100%; background: transparent;">
+    </label>
+    <a href="W07-SignIn.dc.html" style="display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 6px; background: #0F1217; color: #FFFFFF; font-size: 14px; font-weight: 500; text-decoration: none;">Organisation sign in</a>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","emergencies","map","organisations","funding","data"],"default":"emergencies"},"$preview":{"width":1440,"height":64}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'emergencies';
+    const base = 'display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:6px;font-size:14px;text-decoration:none;';
+    const items = [
+      ['emergencies', 'Emergencies', 'W26-Emergencies.dc.html'],
+      ['map', 'Gap map', 'W25-GapMap.dc.html'],
+      ['organisations', 'Organisations', 'W27-Organisations.dc.html'],
+      ['funding', 'Funding', 'W05-Funding.dc.html'],
+      ['data', 'Open data', 'W06-OpenData.dc.html'],
+    ];
+    const links = items.map(([id, label, href]) => ({
+      label, href,
+      style: base + (id === active ? 'color:#0F1217;font-weight:600;background:#F0F1F4;' : 'color:#4B525C;font-weight:500;'),
+    }));
+    return { links };
+  }
+}
+</script>
+</body>
+</html>

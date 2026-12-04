@@ -1,0 +1,32 @@
+# Local development database for ReliefLedger.
+# Postgres 17 + PostGIS 3.5. The imresamu image is used because the official
+# postgis/postgis:17-3.5 image is published for amd64 only; this one runs
+# natively on Apple Silicon (arm64) and on amd64.
+#
+# Start:  docker compose up -d db      (or: pnpm db:up)
+# psql:   docker exec -it relief-ledger-db psql -U relief_ledger -d relief_ledger
+#
+# The password below is a local development default only. The API reads its
+# connection string from apps/api/.env (never committed).
+services:
+  db:
+    image: imresamu/postgis:17-3.5
+    container_name: relief-ledger-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: relief_ledger
+      POSTGRES_PASSWORD: ${RELIEF_LEDGER_DB_PASSWORD:-relief_ledger_dev}
+      POSTGRES_DB: relief_ledger
+    ports:
+      - "127.0.0.1:5460:5432"
+    volumes:
+      - relief-ledger-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U relief_ledger -d relief_ledger"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  relief-ledger-pgdata:
+    name: relief-ledger-pgdata

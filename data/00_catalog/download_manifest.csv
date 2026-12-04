@@ -1,0 +1,67 @@
+priority,dataset_pattern,file_regex,target_folder,why
+1,cod-ab-afg,geojson|xlsx,01_admin_boundaries,Official province/district boundaries and P-codes: the geography spine
+1,cod-ps-afg,.,02_population,Official population estimates by province/district (latest) + gazetteer
+1,cod-ps-afg-2026,.,02_population,Official population estimates 2026
+2,legacy-cod-ps-afg-2021,.,02_population,Older official estimates for comparison
+2,afghanistan-district-level-population-estimates-urban-rural,.,02_population,Urban/rural split by district
+1,worldpop-population-counts-2015-2030-afg,afg_pop_202[56]_cn_(100m|1km),02_population,100 m population grid for people inside a disaster footprint
+1,kontur-population-afghanistan,20231101,02_population,Population on H3 hexagons (fast overlay with hazard areas)
+2,afg-ghsl,.,02_population,Built-up surface and population grid (Copernicus GHSL)
+1,hotosm_afg_populated_places,GeoPackage|Quality,03_settlements,Village and town points from OpenStreetMap
+1,afghanistan-displacement-data-baseline-assessment-iom-dtm,Round 16|Districts Round 15,03_settlements,IOM settlement-level baseline: population returnees IDPs per settlement
+1,hotosm_afg_buildings,GeoPackage|Quality,04_buildings,Building footprints from OpenStreetMap (house counts per village)
+1,hotosm_afg_roads,GeoPackage|Quality,05_infrastructure/roads,Roads for access and routing
+2,afghanistan-planet-road-surface-data,.,05_infrastructure/roads,Paved/unpaved road surface
+2,hotosm_afg_waterways,GeoPackage,05_infrastructure/water,Rivers and canals (flood exposure)
+1,hotosm_afg_health_facilities,GeoPackage,05_infrastructure/health,Health facilities from OpenStreetMap
+1,afghanistan-healthsites,.,05_infrastructure/health,Healthsites.io facilities
+1,afghanistan-health-facilities,.,05_infrastructure/health,OCHA health facilities list
+1,afghanistan-accessibility-indicators,csv,05_infrastructure/health,Travel time to hospitals/primary care/schools by district (HeiGIT)
+1,hotosm_afg_education_facilities,GeoPackage,05_infrastructure/education,Schools from OpenStreetMap (also used as shelters)
+1,afghanistan-schools,.,05_infrastructure/education,OCHA schools list
+1,hotosm_afg_airports,GeoPackage,05_infrastructure/airports,Airports and airstrips
+2,ourairports-afg,.,05_infrastructure/airports,Airport list with runways
+2,hotosm_afg_points_of_interest,GeoPackage,05_infrastructure,Mosques markets and other points of interest
+2,hotosm_afg_financial_services,GeoPackage,05_infrastructure/markets,Banks/hawala/money services (cash programming)
+1,wfp-food-prices-for-afghanistan,.,05_infrastructure/markets,Market food prices (cash transfer values)
+1,afghanistan-natural-disaster-incidents*,.,06_hazards/historical_events,OCHA natural disaster incident records by year with affected people
+1,natural-disaster-incidents-from-1-january-to-31-december-*,.,06_hazards/historical_events,OCHA natural disaster incidents 2012-2016
+1,afg-glide-events,.,06_hazards/historical_events,GLIDE disaster event numbers
+1,emdat-country-profiles-afg,.,06_hazards/historical_events,EM-DAT disaster profile
+1,idmc-idp-data-afg,.,06_hazards/historical_events,Disaster displacement figures (IDMC)
+1,afg-idmc-idu-events,.,06_hazards/historical_events,Recent displacement events (IDMC)
+1,afghanistan-level-1-exposure-data,.,06_hazards/earthquakes,Building exposure by type (Global Earthquake Model): drives damage estimates
+1,climada-earthquake-dataset,^afghanistan|admin1-summaries,06_hazards/earthquakes,Modelled earthquake exposure by province
+1,afg-earthquake-sm-*,.,06_hazards/earthquakes,WFP ADAM shakemap impact estimates for recent quakes
+1,afghanistan-earthquake-eq-*,.,06_hazards/earthquakes,WFP ADAM earthquake impact estimates 2023
+1,damage-assessment-in-*,.,06_hazards/earthquakes,UNOSAT satellite damage assessments (2022 Paktika/Khost and 2025 Nangarhar)
+1,mw-6-2-khost-province-earthquake-afghanistan-21-june-2022-unosat-live-we*,.,06_hazards/earthquakes,UNOSAT Khost 2022
+1,potential-affected-,.,06_hazards/earthquakes,UNOSAT potentially affected buildings
+1,climada-flood-dataset,^afghanistan|admin1-summaries,06_hazards/floods,Modelled flood exposure by province
+1,mudflow-impact-in-eshkmesh-district-takhar-province-and-burka-district-b*,.,06_hazards/floods,UNOSAT 2024 mudflow impact
+1,water-extent-in-baghlan-e-jadid-district-baghlan-province-afghanistan-as*,.,06_hazards/floods,UNOSAT 2024 flood extent Baghlan
+1,afghanistan-districts-affected-by-winter,.,06_hazards/hazard_zones,Districts hit by harsh winter
+1,afghanistan---risk-assessment-indicators,.,06_hazards/hazard_zones,District risk indicators (HeiGIT)
+1,afghanistan-nexus-risks-index,.,06_hazards/hazard_zones,Risk index by province
+1,hdx-hapi-national-risk,.,06_hazards/hazard_zones,INFORM national risk
+2,gar15-global-exposure-dataset-for-afghanistan,.,06_hazards/hazard_zones,UNDRR exposure dataset
+2,afghanistan-combined-drought-indicator-cdi,.,06_hazards/climate,Drought indicator
+1,afghanistan-who-does-what-where-*,.,07_humanitarian_response/who_does_what_where,OCHA 3W 2015-2024 quarterly: which organisation works where on what
+1,afghanistan-operational-presence,csv,07_humanitarian_response/who_does_what_where,OCHA 3W 2024-2026 (latest)
+2,afghanistan-ngo-presence-between-the-years-2000-and-2014,.,07_humanitarian_response/organisations,Historic NGO presence
+1,afg-requirements-and-funding-data,.,07_humanitarian_response/funding,FTS requirements and funding
+1,cerf-allocations-afg,.,07_humanitarian_response/funding,CERF allocations
+1,afghanistan-cbpf-allocations-and-contributions,.,07_humanitarian_response/funding,Afghanistan Humanitarian Fund allocations
+1,iati-afg,.,07_humanitarian_response/funding,IATI aid activities and locations
+1,ifrc-appeals-data-for-afghanistan,.,07_humanitarian_response/funding,IFRC appeals
+1,hrp-projects-afg,.,07_humanitarian_response/plans_and_appeals,Humanitarian response plan projects
+2,afghanistan-hrp-2022-response-monitoring-data,.,07_humanitarian_response/plans_and_appeals,Response monitoring 2022
+1,afg-jiaf-humanitarian-needs-pin-and-severity,xlsx,08_needs_and_vulnerability,People in need and severity by district 2025-2026
+1,whole-of-afghanistan-assessment-2026-*,.,08_needs_and_vulnerability,REACH Whole of Afghanistan Assessment 2026
+1,reach-afghanistan-humanitarian-situation-monitoring-hsm-round-13-forma*,.,08_needs_and_vulnerability,REACH situation monitoring latest round
+1,unhcr-population-data-for-afg,.,08_needs_and_vulnerability,Refugees and returnees
+1,afghanistan-flow-monitoring-counting-data-iom-dtm,.,08_needs_and_vulnerability,Border returns flow (IOM)
+1,afghanistan-displacement-data-climate-vulnerability-assessment-iom-dtm,.,08_needs_and_vulnerability,Climate vulnerability (IOM)
+2,dhs-subnational-data-for-afghanistan,.,08_needs_and_vulnerability,DHS health/demographic indicators by province
+1,aid-worker-security-database-afg,.,08_needs_and_vulnerability/access_and_security,Aid worker security incidents
+2,sind-aid-worker-kka-dataset,.,08_needs_and_vulnerability/access_and_security,Aid workers killed kidnapped arrested

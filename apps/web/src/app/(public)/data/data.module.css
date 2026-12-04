@@ -1,0 +1,348 @@
+/* W06 · Open data and API. Values from design/canvas/W06-OpenData.dc.html. */
+.page {
+  padding-top: 36px;
+  gap: 48px;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 960px;
+}
+.h1 {
+  font-size: 44px;
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.lead {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--graphite);
+}
+.licence {
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+/* Downloads table */
+.sets,
+.sources {
+  width: 100%;
+  border-collapse: collapse;
+}
+.sets {
+  min-width: 900px;
+}
+.sources {
+  min-width: 1120px;
+}
+.setGrid {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.6fr) 110px minmax(170px, 1fr) 150px 190px;
+  align-items: center;
+}
+.setGrid > th,
+.setGrid > td {
+  padding: 12px;
+  text-align: start;
+  font-weight: inherit;
+}
+.head {
+  background: var(--wash);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--graphite);
+}
+.head > th {
+  padding: 10px 12px;
+}
+.row {
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.setGrid > .num {
+  text-align: end;
+}
+.setName {
+  display: flex;
+  flex-direction: column;
+}
+.strong {
+  font-weight: 600;
+}
+.desc {
+  display: block;
+  font-size: 12px;
+  color: var(--slate);
+}
+.text2 {
+  color: var(--text-2);
+}
+.formats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.format {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  min-width: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.format:hover {
+  border-color: var(--ink);
+}
+
+/* Downloads filter and sortable heads (22 Nov 2026) */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 13px;
+  color: var(--graphite);
+}
+.filter input {
+  width: min(280px, 100%);
+}
+.filterStatus {
+  color: var(--slate);
+}
+.sortHead {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  margin: -4px -6px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sortHead:hover {
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+.arrow {
+  color: var(--chart-mid);
+  font-size: 11px;
+}
+.arrowOn {
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+.empty {
+  padding: 16px 12px;
+  color: var(--graphite);
+  font-size: 14px;
+}
+
+/* API */
+.col,
+.exampleCol {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.col {
+  gap: 14px;
+}
+.exampleCol {
+  gap: 10px;
+}
+.body {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--graphite);
+}
+.endpoints {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.endpoint {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+}
+.verb {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--cobalt-dark);
+}
+.endpointText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.path {
+  font-size: 13px;
+  word-break: break-all;
+}
+.what {
+  font-size: 13px;
+  color: var(--graphite);
+}
+.exampleLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--graphite);
+}
+.pre {
+  margin: 0;
+  padding: 16px 18px;
+  background: var(--wash);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  overflow-x: auto;
+  white-space: pre;
+}
+.pre:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+.link {
+  color: inherit;
+}
+
+/* How often / never published / corrections */
+.method {
+  scroll-margin-top: 24px;
+}
+.third {
+  flex: 1 1 400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.schedule {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.schedule > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.graphite {
+  color: var(--graphite);
+}
+.never {
+  margin: 0;
+  padding: 14px 0 0;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-2);
+  border-top: 1px solid var(--ink);
+}
+.corrections {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-2);
+  border-top: 1px solid var(--ink);
+  padding-top: 14px;
+}
+
+/* Sources */
+.sourceGrid {
+  display: grid;
+  grid-template-columns: minmax(170px, 1.1fr) minmax(130px, 0.8fr) minmax(220px, 1.5fr) minmax(190px, 1.2fr) minmax(150px, 0.9fr) 130px;
+  align-items: baseline;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.sourceGrid > th,
+.sourceGrid > td {
+  padding: 11px 12px;
+  text-align: start;
+  color: var(--text-2);
+}
+.sourceGrid > th {
+  padding-inline-start: 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+.sourceHead > th,
+.sourceHead > th:first-child {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--graphite);
+}
+.sourceMode {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--slate);
+}
+.sourceGrid > .sourceLicence {
+  font-size: 13px;
+  color: var(--graphite);
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding-top: 24px;
+    gap: 40px;
+  }
+  .h1 {
+    font-size: 32px;
+  }
+  .lead {
+    font-size: 16px;
+  }
+}
+
+/* Context pages from public data (2026-11-21): link, then what it holds */
+.contextPages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.contextPages > li {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.contextPages a {
+  font-weight: 600;
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .contextPages > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

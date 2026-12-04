@@ -1,0 +1,259 @@
+/* W04 · Organisation. Values from design/canvas/W04-Organisation.dc.html. */
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.identity {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.mono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.h1 {
+  font-size: 40px;
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.subtitle {
+  font-size: 14px;
+  color: var(--graphite);
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+.checked {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  background: var(--covered);
+  color: var(--cobalt-dark);
+  font-size: 12px;
+  font-weight: 600;
+}
+.cluster {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  background: var(--tag-grey);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 500;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.figures {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.chartBox {
+  border-top: 1px solid var(--ink);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ruledEmpty {
+  border-top: 1px solid var(--ink);
+  padding-top: 14px;
+}
+.places {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.places > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.placeName {
+  font-weight: 500;
+}
+.placeNote {
+  display: block;
+  font-size: 12px;
+  color: var(--slate);
+}
+.strong {
+  font-weight: 600;
+}
+.table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  text-align: start;
+  font-weight: inherit;
+}
+.promiseGrid {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.4fr) minmax(140px, 1fr) 110px 150px;
+}
+.promiseRow {
+  font-size: 14px;
+}
+.promiseRow > td {
+  padding: 12px;
+}
+.what {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.text2 {
+  color: var(--text-2);
+}
+.due {
+  font-size: 12px;
+}
+.evidence {
+  border-top: 1px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+.evRow {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 40px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.evLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+.evTrack {
+  display: block;
+  height: 6px;
+  background: var(--tag-grey);
+}
+.evTrack > span {
+  display: block;
+  height: 6px;
+  background: var(--cobalt);
+}
+.evCount {
+  text-align: end;
+  font-weight: 600;
+  font-size: 14px;
+}
+.ledgerRow {
+  display: grid;
+  grid-template-columns: 120px 26px minmax(0, 1fr) minmax(150px, 210px);
+  gap: 16px;
+  align-items: center;
+  padding: 13px 0;
+}
+.ledgerEmpty {
+  padding: 13px 0;
+  font-size: 14px;
+  color: var(--graphite);
+}
+.time {
+  font-size: 12px;
+  color: var(--graphite);
+}
+.ledgerText {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ledgerText strong {
+  font-weight: 600;
+}
+.struck {
+  text-decoration: line-through;
+}
+.ledgerNote {
+  display: block;
+  font-size: 12px;
+  color: var(--alert-text);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  border-top: 1px solid var(--ink);
+  padding-top: 20px;
+}
+.facts > div {
+  flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.factTitle {
+  font-size: 18px;
+  font-weight: 600;
+}
+.factText {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+@media (max-width: 760px) {
+  .identity {
+    gap: 14px;
+  }
+  .mono {
+    width: 52px;
+    height: 52px;
+    font-size: 19px;
+  }
+  .h1 {
+    font-size: 28px;
+  }
+  .ledgerRow {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 4px 12px;
+  }
+  .time {
+    grid-column: 1 / -1;
+  }
+  .ledgerRow > :global(.tag) {
+    grid-column: 2;
+  }
+}

@@ -1,0 +1,292 @@
+/* W11 · Bulk upload. Values from design/canvas/W11-BulkUpload.dc.html. */
+.steps {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 0 0;
+  border-top: 3px solid var(--rule);
+  margin-top: -2px;
+  color: var(--slate);
+}
+.step[data-state='done'] {
+  border-top-color: var(--cobalt);
+  color: var(--ink);
+}
+.step[data-state='now'] {
+  border-top-color: var(--ink);
+  color: var(--ink);
+}
+.stepN {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.stepLabel {
+  font-size: 14px;
+  font-weight: 500;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: stretch;
+}
+.template {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.h2s {
+  font-size: 18px;
+  font-weight: 600;
+}
+.h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--graphite);
+}
+.small {
+  font-size: 12px;
+  color: var(--slate);
+}
+.emergency {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 360px;
+}
+.emergencyLabel {
+  font-size: 13px;
+  font-weight: 500;
+}
+.file {
+  position: relative;
+  flex: 2 1 420px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1.5px solid var(--cobalt);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.fileEmpty {
+  border-style: dashed;
+  border-color: #9aa1ab;
+}
+.file:focus-within {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+.file input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.badge {
+  width: 44px;
+  height: 52px;
+  background: var(--covered);
+  color: var(--cobalt-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.fileText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+.fileName {
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.fileMeta {
+  font-size: 13px;
+  color: var(--graphite);
+}
+.replace {
+  font-size: 13px;
+  color: var(--cobalt);
+  font-weight: 500;
+}
+.check {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.checkHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.filter {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--field);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.filter[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.table {
+  min-width: 940px;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 50px 170px 90px 150px 90px minmax(260px, 1fr) 140px;
+  align-items: center;
+}
+.grid > th,
+.grid > td {
+  padding: 10px;
+  text-align: start;
+  font-weight: inherit;
+}
+.grid > .num {
+  text-align: end;
+}
+.rowError {
+  background: var(--m10);
+}
+.n {
+  font-family: var(--font-mono);
+  color: var(--graphite);
+}
+.code {
+  font-family: var(--font-mono);
+}
+.bad {
+  color: var(--orange-text);
+  text-decoration: underline wavy var(--m75);
+}
+.qty {
+  font-weight: 600;
+}
+.itemCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.problem {
+  line-height: 1.45;
+}
+.kindError {
+  font-weight: 600;
+  color: var(--orange-text);
+}
+.kindReady {
+  font-weight: 600;
+  color: var(--cobalt-dark);
+}
+.fix {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  gap: 32px;
+  align-items: start;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+.edit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.editFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+.h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.totals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  font-size: 14px;
+}
+.totals dt {
+  padding: 6px 0;
+  color: var(--graphite);
+}
+.totals dd {
+  margin: 0;
+  padding: 6px 0;
+  text-align: end;
+  font-weight: 600;
+}
+.totals .sep {
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+}
+.blue {
+  color: var(--cobalt-dark);
+}
+.red {
+  color: var(--orange-text);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+@media (max-width: 760px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 12px;
+  }
+  .bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.failedRows {
+  margin: 8px 0 0;
+  padding-inline-start: 20px;
+  font-size: 13px;
+  line-height: 20px;
+}

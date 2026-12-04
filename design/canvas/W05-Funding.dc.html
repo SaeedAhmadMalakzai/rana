@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Funding and gaps · ReliefLedger</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2747D1;text-decoration:none}a:hover{color:#1A2F99;text-decoration:underline}
+</style>
+</helmet>
+<div style="font-family: Geist, system-ui, sans-serif; color: #0F1217; background: #FFFFFF; font-variant-numeric: tabular-nums;">
+  <dc-import name="PublicHeader" active="funding" hint-size="100%,64px"></dc-import>
+
+  <main style="max-width: 1360px; margin: 0 auto; padding: 28px 40px 80px; box-sizing: border-box; display: flex; flex-direction: column; gap: 44px;">
+
+    <section style="display: flex; flex-direction: column; gap: 16px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: #6B727C;">FOR FUNDERS · KUNAR–NANGARHAR EARTHQUAKE · DAY 12</span>
+        <label style="display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: #4B525C;">Emergency
+          <select style="height: 36px; padding: 0 10px; border: 1px solid #D5D8DD; border-radius: 6px; font: inherit; font-size: 14px; color: #0F1217; background: #FFFFFF;">
+            <option>Kunar–Nangarhar earthquake</option>
+            <option>Eastern flash floods</option>
+          </select>
+        </label>
+      </div>
+      <h1 style="margin: 0; font-size: 44px; line-height: 1.06; font-weight: 600; letter-spacing: -0.03em; max-width: 1000px;">Where money would close a gap today, and who is already there to spend it.</h1>
+      <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #4B525C; max-width: 920px;">Cost to close = missing quantity × the cluster's agreed unit cost. Funding already given but not yet turned into deliveries is shown separately, so nothing is counted twice.</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px;">
+        <h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">Cost to close each gap</h2>
+        <span style="font-size: 13px; color: #4B525C;">unit costs come from the cluster leads and are not set yet</span>
+      </div>
+      <div style="overflow-x: auto; border-top: 1px solid #0F1217;">
+        <div style="min-width: 940px;">
+          <div style="display: grid; grid-template-columns: minmax(220px, 1.4fr) 120px 150px 190px 170px minmax(150px, 1fr); background: #F5F6F8; font-size: 12px; font-weight: 600; color: #4B525C;">
+            <span style="padding: 10px 12px;">Item</span>
+            <span style="padding: 10px 12px; text-align: right;">Missing</span>
+            <span style="padding: 10px 12px; text-align: right;">Unit cost</span>
+            <span style="padding: 10px 12px; text-align: right;">Cost to close</span>
+            <span style="padding: 10px 12px; text-align: right;">Funded, not delivered</span>
+            <span style="padding: 10px 12px;">Ready to deliver</span>
+          </div>
+          <sc-for list="{{costs}}" as="c" hint-placeholder-count="6">
+            <div style="display: grid; grid-template-columns: minmax(220px, 1.4fr) 120px 150px 190px 170px minmax(150px, 1fr); align-items: center; border-bottom: 1px solid #E4E6EA; font-size: 14px;">
+              <span style="padding: 12px; display: flex; align-items: center; gap: 10px;"><dc-import name="ItemIcon" kind="{{c.icon}}" size="22" color="#0F1217" hint-size="22px,22px"></dc-import><span style="font-weight: 600;">{{c.name}}</span></span>
+              <span style="padding: 12px; text-align: right; font-weight: 600; color: #B5320C;">{{c.missing}}</span>
+              <span style="padding: 12px; text-align: right; font-family: 'Geist Mono', monospace; font-size: 12px; color: #4B525C;">{{c.unit}}</span>
+              <span style="padding: 12px; text-align: right; font-family: 'Geist Mono', monospace; font-size: 12px;">{{c.cost}}</span>
+              <span style="padding: 12px; text-align: right;">{{c.funded}}</span>
+              <span style="padding: 12px; font-size: 13px; color: #3A414A;">{{c.ready}}</span>
+            </div>
+          </sc-for>
+          <div style="display: grid; grid-template-columns: minmax(220px, 1.4fr) 120px 150px 190px 170px minmax(150px, 1fr); border-top: 1px solid #0F1217; font-size: 14px; font-weight: 600;">
+            <span style="padding: 12px;">Total to close every gap</span><span></span><span></span>
+            <span style="padding: 12px; text-align: right; font-family: 'Geist Mono', monospace; font-size: 12px;">USD 1,203,967 + cash</span>
+            <span style="padding: 12px; text-align: right;">USD 1,090,000</span><span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start;">
+      <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px;">
+          <h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">Districts money is not reaching</h2>
+          <span style="font-size: 13px; color: #4B525C;">share of need still missing, all items</span>
+        </div>
+        <ol style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #0F1217;">
+          <sc-for list="{{districts}}" as="d" hint-placeholder-count="6">
+            <li style="display: grid; grid-template-columns: minmax(150px, 200px) minmax(0, 1fr) 70px; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid #E4E6EA;">
+              <span><a href="W03-District.dc.html" style="color: #0F1217; font-weight: 500;">{{d.name}}</a><span style="display: block; font-size: 12px; color: #6B727C;">{{d.who}}</span></span>
+              <span style="display: flex; height: 12px; background: #E8471C;"><span style="{{d.d}}"></span><span style="{{d.p}}"></span></span>
+              <span style="text-align: right; font-weight: 600; color: #B5320C;">{{d.share}}</span>
+            </li>
+          </sc-for>
+        </ol>
+      </div>
+
+      <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+        <h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">Funded for this emergency</h2>
+        <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #0F1217;">
+          <sc-for list="{{grants}}" as="g" hint-placeholder-count="5">
+            <li style="padding: 12px 0; border-bottom: 1px solid #E4E6EA; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px;">
+              <span style="font-size: 14px; font-weight: 500;">{{g.donor}} → {{g.to}}</span>
+              <span style="font-size: 14px; font-weight: 600; text-align: right;">{{g.amount}}</span>
+              <span style="font-size: 12px; color: #6B727C;">{{g.for}}</span>
+              <span style="font-size: 12px; color: #6B727C; text-align: right;">{{g.spent}}</span>
+            </li>
+          </sc-for>
+        </ul>
+        <p style="margin: 0; font-size: 12px; line-height: 1.55; color: #6B727C;">Grants are entered by the receiving organisation and matched to OCHA FTS where a flow exists. "Turned into deliveries" uses the cluster unit costs once they are set.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px;">
+        <h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">All humanitarian funding to Afghanistan</h2>
+        <span style="font-size: 13px; color: #4B525C;">reported to OCHA FTS · incoming flows, all statuses · USD</span>
+      </div>
+      <div style="border-top: 1px solid #0F1217; padding-top: 18px; display: flex; flex-direction: column; gap: 10px;">
+        <sc-for list="{{fts}}" as="f" hint-placeholder-count="6">
+          <div style="display: grid; grid-template-columns: 70px minmax(0, 1fr) 170px; gap: 16px; align-items: center;">
+            <span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #4B525C;">{{f.year}}</span>
+            <span style="display: block; height: 22px; background: #F5F6F8;"><span style="{{f.bar}}"></span></span>
+            <span style="text-align: right; font-size: 14px; font-weight: 600;">{{f.amount}}</span>
+          </div>
+        </sc-for>
+        <p style="margin: 6px 0 0; font-size: 13px; line-height: 1.6; color: #4B525C; max-width: 920px;">5,540 flows from the FTS public API, 2021 to 19 Nov 2026 (2026 is partial). FTS shows money by country, plan and organisation. It does not show which district or item the money reached; linking money to deliveries on the ground is what this page adds.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid #0F1217; padding-top: 24px;">
+      <div style="display: flex; flex-direction: column; gap: 6px; max-width: 760px;">
+        <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em;">Fund an organisation already on the ground</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4B525C;">Five organisations have stock or staff in the districts with the largest gaps and a record of keeping their promises here. Their profiles show every delivery and correction.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <a href="W04-Organisation.dc.html" style="display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border: 1px solid #D5D8DD; border-radius: 6px; color: #0F1217; font-size: 14px; font-weight: 500;">See the organisations</a>
+        <a href="W06-OpenData.dc.html" style="display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 6px; background: #0F1217; color: #FFFFFF; font-size: 14px; font-weight: 500;">Download the gap table</a>
+      </div>
+    </section>
+
+    <footer style="display: flex; flex-wrap: wrap; gap: 12px 40px; border-top: 1px solid #E4E6EA; padding-top: 20px; font-size: 12px; color: #6B727C; line-height: 1.6;">
+      <span>Country funding totals: OCHA Financial Tracking Service, real figures.</span>
+      <span>Grants, donors and the funded-not-delivered column in this design are illustrative. Square brackets mark values the clusters still have to set.</span>
+    </footer>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const fmt = (n) => n.toLocaleString('en-US');
+    const C = [
+      ['cash', 'Multi-purpose cash', 6842, 0, 'USD 410,000', '2 organisations, 1 bank partner'],
+      ['tent', 'Family tents', 3833, 190, 'USD 360,000', '3 organisations, stock in Jalalabad'],
+      ['hygiene', 'Hygiene kits', 3638, 32, 'USD 95,000', '2 organisations'],
+      ['blanket', 'Blankets', 11185, 9, 'USD 60,000', '2 organisations'],
+      ['food', 'Food baskets, 1 month', 1892, 68, 'USD 120,000', '3 organisations'],
+      ['kit', 'Shelter repair kits', 1368, 95, 'USD 45,000', '1 organisation'],
+    ];
+    const costs = C.map(([icon, name, missing, unit, funded, ready]) => ({
+      icon, name, missing: fmt(missing), unit: unit ? 'USD ' + fmt(unit) + ' · draft' : 'Not set yet', cost: unit ? 'USD ' + fmt(missing * unit) : 'Waiting for CVWG value', funded, ready,
+    }));
+    const hatch = 'repeating-linear-gradient(135deg,#2747D1 0 1.5px,#C9D2F7 1.5px 4px)';
+    const D = [
+      ['Dawlat Shah, Laghman', 'no organisation present', 9, 7],
+      ['Chapa Darah, Kunar', '1 organisation, no funding', 16, 5],
+      ['Khas Kunar, Kunar', '2 organisations, cash unfunded', 22, 9],
+      ['Kuz Kunar, Nangarhar', '1 organisation', 28, 8],
+      ['Noorgal, Kunar', '5 organisations', 37, 4],
+      ['Dara-e-Nur, Nangarhar', '3 organisations', 43, 8],
+    ];
+    const districts = D.map(([name, who, del, pro]) => ({
+      name, who, share: (100 - del - pro) + '%',
+      d: 'width:' + del + '%;background:#2747D1;', p: 'width:' + pro + '%;background:' + hatch + ';',
+    }));
+    const grants = [
+      { donor: 'Nordic Humanitarian Fund', to: 'Northlight Aid International', amount: 'USD 1,200,000', for: 'Hygiene kits, blankets, cash · 6 districts', spent: '71% turned into deliveries' },
+      { donor: 'Pooled emergency fund', to: 'Hindu Kush Relief Committee', amount: 'USD 640,000', for: 'Tents, food · Noorgal, Chawkay', spent: '64% turned into deliveries' },
+      { donor: 'Gulf Relief Foundation', to: 'Global Shelter Partners', amount: 'USD 580,000', for: 'Tents · Noorgal, Khas Kunar', spent: '38% turned into deliveries' },
+      { donor: 'Pooled emergency fund', to: 'Kunar Valley Development Org.', amount: 'USD 310,000', for: 'Food, blankets · 4 districts', spent: '82% turned into deliveries' },
+      { donor: 'Private donations', to: 'Spin Ghar Community Foundation', amount: 'USD 85,000', for: 'Shelter repair kits · Dara-e-Nur, Kuz Kunar', spent: '40% turned into deliveries' },
+    ];
+    const F = [[2021, 2969666385], [2022, 3522863440], [2023, 1456574225], [2024, 1435507250], [2025, 1213968745], [2026, 1054030940]];
+    const max = 3522863440;
+    const fts = F.map(([year, amt]) => ({
+      year: year === 2026 ? '2026*' : String(year), amount: 'USD ' + fmt(amt),
+      bar: 'display:block;height:22px;width:' + (100 * amt / max).toFixed(1) + '%;background:#0F1217;',
+    }));
+    return { costs, districts, grants, fts };
+  }
+}
+</script>
+</body>
+</html>

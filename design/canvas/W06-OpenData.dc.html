@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open data and API · ReliefLedger</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2747D1;text-decoration:none}a:hover{color:#1A2F99;text-decoration:underline}
+</style>
+</helmet>
+<div style="font-family: Geist, system-ui, sans-serif; color: #0F1217; background: #FFFFFF; font-variant-numeric: tabular-nums;">
+  <dc-import name="PublicHeader" active="data" hint-size="100%,64px"></dc-import>
+
+  <main style="max-width: 1360px; margin: 0 auto; padding: 36px 40px 80px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px;">
+
+    <section style="display: flex; flex-direction: column; gap: 14px; max-width: 960px;">
+      <h1 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 600; letter-spacing: -0.03em;">Open data</h1>
+      <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #4B525C;">Everything on the public site can be downloaded or read from the API, free, without an account. Files carry HXL hashtags and OCHA P-codes, so they join cleanly with HDX datasets and your own.</p>
+      <p style="margin: 0; font-size: 14px; color: #3A414A;">Ledger data: Creative Commons Attribution 4.0 · source datasets keep their own licences, listed below.</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px;">
+      <h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">Downloads</h2>
+      <div style="overflow-x: auto; border-top: 1px solid #0F1217;">
+        <div style="min-width: 900px;">
+          <div style="display: grid; grid-template-columns: minmax(260px, 1.6fr) 110px minmax(170px, 1fr) 150px 190px; background: #F5F6F8; font-size: 12px; font-weight: 600; color: #4B525C;">
+            <span style="padding: 10px 12px;">Dataset</span>
+            <span style="padding: 10px 12px; text-align: right;">Rows</span>
+            <span style="padding: 10px 12px;">Updated</span>
+            <span style="padding: 10px 12px;">Source</span>
+            <span style="padding: 10px 12px;">Download</span>
+          </div>
+          <sc-for list="{{sets}}" as="s" hint-placeholder-count="9">
+            <div style="display: grid; grid-template-columns: minmax(260px, 1.6fr) 110px minmax(170px, 1fr) 150px 190px; align-items: center; border-bottom: 1px solid #E4E6EA; font-size: 14px;">
+              <span style="padding: 12px;"><span style="font-weight: 600;">{{s.name}}</span><span style="display: block; font-size: 12px; color: #6B727C;">{{s.desc}}</span></span>
+              <span style="padding: 12px; text-align: right;">{{s.rows}}</span>
+              <span style="padding: 12px; color: #3A414A;">{{s.updated}}</span>
+              <span style="padding: 12px; color: #3A414A;">{{s.source}}</span>
+              <span style="padding: 12px; display: flex; flex-wrap: wrap; gap: 6px;">
+                <sc-for list="{{s.formats}}" as="f" hint-placeholder-count="2">
+                  <a href="W06-OpenData.dc.html" style="display: inline-flex; align-items: center; height: 28px; padding: 0 9px; border: 1px solid #D5D8DD; border-radius: 6px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #0F1217;">{{f}}</a>
+                </sc-for>
+              </span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start;">
+      <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+        <h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">API</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4B525C;">Read-only JSON over HTTPS. No key for up to 1,000 requests a day; a free key raises the limit. Lists are paged and every response says when its data last changed, so you can sync only what is new.</p>
+        <div style="display: flex; flex-direction: column; gap: 0; border-top: 1px solid #0F1217;">
+          <sc-for list="{{endpoints}}" as="e" hint-placeholder-count="6">
+            <div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid #E4E6EA; align-items: baseline;">
+              <span style="font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 500; color: #1A2F99;">GET</span>
+              <span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-family: 'Geist Mono', monospace; font-size: 13px; word-break: break-all;">{{e.path}}</span><span style="font-size: 13px; color: #4B525C;">{{e.what}}</span></span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-size: 13px; font-weight: 600; color: #4B525C;">Example: what is missing in Noorgal</span>
+        <pre style="margin: 0; padding: 16px 18px; background: #F5F6F8; font-family: 'Geist Mono', monospace; font-size: 12.5px; line-height: 1.6; color: #0F1217; overflow-x: auto; white-space: pre;">GET /v1/emergencies/kunar-nangarhar-earthquake-2025/districts/AF1514
+
+{
+  "emergency": { "slug": "kunar-nangarhar-earthquake-2025",
+                 "title": "Kunar–Nangarhar earthquake" },
+  "district": { "pcode": "AF1514", "name": "Noorgal",
+                "provinceName": "Kunar", "population": 56209 },
+  "cells": [
+    { "itemCode": "SHL-TENT-FAM", "need": 4551,
+      "delivered": 1373, "promised": 171, "missing": 3007,
+      "deliveredPct": 30, "missingPct": 66 },
+    { "itemCode": "FOOD-BASKET-1M", "need": 4551,
+      "delivered": 2555, "promised": 609, "missing": 1387,
+      "deliveredPct": 56, "missingPct": 30 },
+    { "itemCode": "CASH-MPC", "need": 4551,
+      "delivered": 315, "promised": 79, "missing": 4157,
+      "deliveredPct": 6, "missingPct": 91 }
+  ]
+}</pre>
+        <span style="font-size: 12px; color: #6B727C;">Base address: /v1 on this site · full reference in the OpenAPI file at /v1/openapi.json</span>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start;">
+      <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 12px;">
+        <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em;">How often it changes</h2>
+        <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #0F1217;">
+          <sc-for list="{{schedule}}" as="s" hint-placeholder-count="5">
+            <li style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 11px 0; border-bottom: 1px solid #E4E6EA; font-size: 14px;">
+              <span>{{s.what}}</span><span style="color: #4B525C;">{{s.when}}</span>
+            </li>
+          </sc-for>
+        </ul>
+      </div>
+      <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 12px;">
+        <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em;">What is never published</h2>
+        <ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.55; color: #3A414A; border-top: 1px solid #0F1217; padding-top: 14px;">
+          <li>Names, phone numbers, ID numbers or photos of people who received aid</li>
+          <li>Exact GPS points: locations are rounded to the village centre</li>
+          <li>Signed distribution lists: only their existence and the count</li>
+          <li>Villages of fewer than 5 families: merged into "other places"</li>
+          <li>Staff names of organisations: only role contacts</li>
+        </ul>
+      </div>
+      <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 12px;">
+        <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em;">Corrections</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3A414A; border-top: 1px solid #0F1217; padding-top: 14px;">Entries are never deleted. A correction adds a new version with a reason, and both versions stay in the data with their timestamps. Daily snapshots keep stable links, so a report can cite the figures it used.</p>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px;">
+      <h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">Where the baseline comes from</h2>
+      <div style="overflow-x: auto; border-top: 1px solid #0F1217;">
+        <div style="min-width: 820px;">
+          <sc-for list="{{sources}}" as="s" hint-placeholder-count="8">
+            <div style="display: grid; grid-template-columns: minmax(200px, 1.2fr) minmax(160px, 1fr) minmax(240px, 1.6fr) 150px; align-items: baseline; border-bottom: 1px solid #E4E6EA; font-size: 14px;">
+              <span style="padding: 11px 12px 11px 0; font-weight: 600;">{{s.name}}</span>
+              <span style="padding: 11px 12px; color: #3A414A;">{{s.publisher}}</span>
+              <span style="padding: 11px 12px; color: #3A414A;">{{s.what}}</span>
+              <span style="padding: 11px 12px; font-size: 13px; color: #4B525C;">{{s.licence}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <footer style="border-top: 1px solid #E4E6EA; padding-top: 20px; font-size: 12px; color: #6B727C; line-height: 1.6;">Row counts for baseline, boundaries, incidents, earthquakes and funding are the real files collected for ReliefLedger. Ledger rows and the API address are illustrative.</footer>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sets = [
+      { name: 'Ledger entries', desc: 'every delivery and promise, with evidence level and corrections', rows: '312', updated: 'live, every 5 min', source: 'Organisations', formats: ['CSV', 'JSON'] },
+      { name: 'Gaps by district and item', desc: 'need, delivered, promised, missing', rows: '102', updated: 'live, every 5 min', source: 'ReliefLedger', formats: ['CSV', 'JSON'] },
+      { name: 'Organisations', desc: 'registered members, type, sectors, provinces', rows: '14', updated: 'daily', source: 'Members, OCHA 3W', formats: ['CSV'] },
+      { name: 'District baseline', desc: 'population by age and sex, households, vulnerable groups', rows: '457', updated: 'yearly', source: 'OCHA COD-PS', formats: ['CSV'] },
+      { name: 'Boundaries', desc: '34 provinces, 457 districts, 2026 edition', rows: '491', updated: 'when OCHA updates', source: 'OCHA COD-AB', formats: ['GeoJSON'] },
+      { name: 'Disaster incidents since 2012', desc: 'district-level records, deaths, families, homes', rows: '7,156', updated: 'monthly', source: 'OCHA', formats: ['CSV'] },
+      { name: 'Earthquakes, M3 and above', desc: 'location, depth, magnitude, since 1900', rows: '10,365', updated: 'hourly', source: 'USGS', formats: ['CSV', 'GeoJSON'] },
+      { name: 'Funding flows', desc: 'humanitarian funding to Afghanistan since 2021', rows: '5,540', updated: 'daily', source: 'OCHA FTS', formats: ['CSV'] },
+      { name: 'Item catalogue and need rules', desc: 'items, units and how need is calculated', rows: '13', updated: 'when clusters agree changes', source: 'Clusters, Sphere', formats: ['CSV'] },
+    ];
+    const endpoints = [
+      { path: '/v1/emergencies?status=active', what: 'Active and past emergencies, with headline gaps' },
+      { path: '/v1/emergencies/{slug}/grid', what: 'Need, delivered, promised, missing, by district and item' },
+      { path: '/v1/emergencies/{slug}/activity', what: 'Latest deliveries, promises and checks, newest first' },
+      { path: '/v1/emergencies/{slug}/districts/{pcode}', what: 'One district: items, villages, organisations, entries' },
+      { path: '/v1/districts/{pcode}', what: 'Baseline and disaster history for one district' },
+      { path: '/v1/organisations/{slug}', what: 'Public profile, deliveries and promises' },
+      { path: '/v1/exports/{dataset}.csv', what: 'Any table on this page as CSV or JSON' },
+      { path: '/v1/items', what: 'Item catalogue and need rules' },
+    ];
+    const schedule = [
+      { what: 'Ledger entries and gaps', when: 'every 5 minutes' },
+      { what: 'Earthquake feed', when: 'hourly' },
+      { what: 'Disaster alerts (GDACS)', when: 'hourly' },
+      { what: 'Funding flows', when: 'daily' },
+      { what: 'Population baseline', when: 'yearly' },
+    ];
+    const sources = [
+      { name: 'Administrative boundaries', publisher: 'OCHA (COD-AB)', what: 'Province and district shapes and P-codes', licence: 'Humanitarian use' },
+      { name: 'Population statistics', publisher: 'OCHA (COD-PS)', what: 'District population, households, vulnerable groups', licence: 'CC BY-IGO' },
+      { name: 'Natural disaster incidents', publisher: 'OCHA Afghanistan', what: 'Deaths, families affected, homes, 2012 on', licence: 'CC BY-IGO' },
+      { name: 'Earthquake catalogue', publisher: 'USGS', what: 'Events M3+ inside Afghanistan', licence: 'Public domain' },
+      { name: 'Disaster alerts', publisher: 'GDACS', what: 'Early alerts and impact estimates', licence: 'Terms of GDACS' },
+      { name: 'Who does what where', publisher: 'OCHA (3W)', what: 'Organisations present by province and sector', licence: 'CC BY-IGO' },
+      { name: 'Funding flows', publisher: 'OCHA FTS', what: 'Donors, recipients, amounts', licence: 'FTS terms' },
+      { name: 'Settlements and roads', publisher: 'OpenStreetMap via HOT', what: 'Villages, roads, health and school sites', licence: 'ODbL' },
+    ];
+    return { sets, endpoints, schedule, sources };
+  }
+}
+</script>
+</body>
+</html>

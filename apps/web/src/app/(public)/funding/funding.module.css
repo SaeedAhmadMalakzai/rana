@@ -1,0 +1,256 @@
+/* W05 · Funding. Values from design/canvas/W05-Funding.dc.html. */
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--graphite);
+}
+.pick select {
+  min-width: 240px;
+}
+.h1 {
+  font-size: 44px;
+  line-height: 1.06;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  max-width: 1000px;
+}
+.lead {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--graphite);
+  max-width: 920px;
+}
+.table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  text-align: start;
+  font-weight: inherit;
+}
+.table .num {
+  text-align: end;
+}
+.costGrid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) 120px 150px 190px minmax(150px, 1fr);
+}
+/* Fewer columns when the clusters have set no unit costs (accuracy pass, 22 Nov 2026). */
+.table.fewColumns {
+  min-width: 0;
+}
+.costGrid.cols2 {
+  grid-template-columns: minmax(0, 1.4fr) minmax(120px, 1fr);
+}
+.costGrid.cols4 {
+  grid-template-columns: minmax(220px, 1.4fr) 150px 150px minmax(150px, 1fr);
+}
+.needCell {
+  font-weight: 600 !important;
+}
+.oneDay {
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 760px;
+}
+.costRow {
+  font-size: 14px;
+}
+.costRow > * {
+  padding: 12px;
+}
+.itemCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.itemName {
+  font-weight: 600;
+}
+.missing {
+  font-weight: 600 !important;
+  color: var(--orange-text);
+}
+.unit {
+  font-size: 12px;
+  color: var(--graphite);
+}
+.costRow :global(.mono) {
+  font-size: 12px;
+}
+.totalRow {
+  border-top: 1px solid var(--ink);
+  font-size: 14px;
+}
+.totalRow > * {
+  padding: 12px;
+  font-weight: 600 !important;
+}
+.totalRow :global(.mono) {
+  font-size: 12px;
+}
+.districtRow {
+  display: grid;
+  grid-template-columns: minmax(150px, 200px) minmax(0, 1fr) 70px;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+}
+.inkLink {
+  color: var(--ink);
+  font-weight: 500;
+}
+.inkLink:hover {
+  color: var(--ink);
+}
+.who {
+  display: block;
+  font-size: 12px;
+  color: var(--slate);
+}
+.bar {
+  display: flex;
+  height: 12px;
+  background: var(--missing);
+}
+.share {
+  text-align: end;
+  font-weight: 600;
+  color: var(--orange-text);
+}
+.grants {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.grants > li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+}
+.grantWho {
+  font-size: 14px;
+  font-weight: 500;
+}
+.grantAmount {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: end;
+}
+.grantFor {
+  font-size: 12px;
+  color: var(--slate);
+}
+.emptyRuled {
+  border-top: 1px solid var(--ink);
+  padding-top: 12px;
+}
+.fts {
+  border-top: 1px solid var(--ink);
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ftsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ftsRow {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr) 170px;
+  gap: 16px;
+  align-items: center;
+}
+.ftsRow dt {
+  font-size: 13px;
+  color: var(--graphite);
+}
+.ftsTrack {
+  display: block;
+  height: 22px;
+  background: var(--wash);
+}
+.ftsTrack > span {
+  display: block;
+  height: 22px;
+  background: var(--ink);
+}
+.ftsAmount {
+  text-align: end;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ftsNote {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--graphite);
+  max-width: 920px;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--ink);
+  padding-top: 24px;
+}
+.ctaText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 760px;
+}
+.ctaText p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--graphite);
+}
+.ctaButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 760px) {
+  .h1 {
+    font-size: 30px;
+  }
+  .lead {
+    font-size: 16px;
+  }
+  .districtRow {
+    grid-template-columns: minmax(0, 1fr) 56px;
+  }
+  .districtRow > .bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .ftsRow {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+  .ftsAmount {
+    grid-column: 2;
+    text-align: start;
+  }
+}

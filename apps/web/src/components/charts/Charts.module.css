@@ -1,0 +1,479 @@
+/* Hand-drawn charts (22 Nov 2026): HTML and CSS only, figures in ink, bars in the scale colours. */
+.figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend .hint {
+  color: var(--slate);
+}
+.key {
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgb(15 18 23 / 0.12);
+}
+
+/* Column chart */
+.plot {
+  position: relative;
+  height: 200px;
+  margin-inline-start: 38px;
+  margin-bottom: 22px;
+}
+.grid {
+  position: absolute;
+  inset: 0;
+}
+.grid > span {
+  position: absolute;
+  inset-inline: 0;
+  height: 0;
+  border-top: 1px solid var(--rule);
+}
+.grid em {
+  position: absolute;
+  inset-inline-end: calc(100% + 6px);
+  transform: translateY(-50%);
+  font-size: 11px;
+  font-style: normal;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.columns {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 3px;
+  align-items: end;
+}
+.column {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 2px;
+  cursor: default;
+  outline-offset: 2px;
+}
+.column:hover,
+.column:focus-visible {
+  background: rgb(15 18 23 / 0.04);
+}
+.stack {
+  display: flex;
+  flex-direction: column-reverse;
+  width: 100%;
+  min-height: 0;
+}
+.stack > span {
+  display: block;
+  width: 100%;
+}
+/* A white line between stacked parts, so neighbouring shades never rely on their contrast alone. */
+.stack > span + span {
+  border-top: 1px solid var(--paper);
+}
+.stack > span:last-child {
+  border-radius: 2px 2px 0 0;
+}
+.colLabels {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 3px;
+  font-size: 10px;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+.colLabels > span {
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+}
+.tipLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.tipLine .key {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.6);
+}
+.tipNote {
+  color: #c9cdd3;
+}
+@media (max-width: 560px) {
+  .colLabels > span:nth-child(even) {
+    visibility: hidden;
+  }
+}
+
+/* Ranked bars */
+.barList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.barList > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px 16px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule);
+}
+/* Wider columns: the name beside its bars. */
+@media (min-width: 560px) {
+  .barList > li {
+    grid-template-columns: minmax(7em, 0.75fr) minmax(0, 1.6fr);
+    align-items: center;
+  }
+  .barName {
+    grid-row: span 2;
+  }
+}
+.barName {
+  font-size: 14px;
+  font-weight: 500;
+}
+.barSub {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--slate);
+}
+.barLine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5em;
+  align-items: center;
+  gap: 10px;
+  grid-column: -2;
+}
+.barTrack {
+  height: 9px;
+  background: var(--tag-grey);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.barTrack > span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+}
+.barValue {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ---------- Interactive charts (22 Nov 2026, later) ----------
+   One tip for every chart (useTip.tsx), legends that switch series on and off, the pointed or
+   focused mark highlighted and the rest dimmed, and values that move to their new size instead of
+   being redrawn. Same ink tip as the country map. */
+.box {
+  position: relative;
+  min-width: 0;
+}
+.tipBox {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: max-content;
+  max-width: min(260px, calc(100% - 8px));
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: start;
+  white-space: normal;
+  box-shadow: 0 6px 18px rgb(15 18 23 / 0.2);
+}
+.tipBox strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.tipBox .tipLine {
+  display: flex;
+}
+.tipTotal {
+  margin-top: 2px;
+  padding-top: 4px;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.tipValue {
+  margin-inline-start: auto;
+  padding-inline-start: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.tipMuted {
+  color: #c9cdd3;
+}
+
+/* Legend that switches series: a button per series once the page is interactive. */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 8px 0 6px;
+  margin-inline-start: -6px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 12px;
+  cursor: pointer;
+}
+.toggle:hover {
+  border-color: var(--field);
+  background: var(--paper);
+}
+.toggle[aria-pressed='false'] {
+  color: var(--slate);
+  text-decoration: line-through;
+}
+.toggle[aria-pressed='false'] .key {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1.5px var(--chart-mid);
+}
+
+/* Highlight the pointed or focused mark; the others step back. Only bars fade, never their text,
+   so names and figures keep their contrast (WCAG 1.4.3; accuracy pass, 22 Nov 2026). */
+.columns[data-active] > .column:not([data-on]) .stack,
+.barList[data-active] > li:not([data-on]) .barTrack {
+  opacity: 0.38;
+}
+.column[data-on] {
+  background: rgb(15 18 23 / 0.05);
+}
+.barList > li {
+  outline-offset: -2px;
+  cursor: default;
+}
+.barList > li[data-on] {
+  background: var(--wash);
+}
+.barLine[data-off] .barTrack > span {
+  width: 0 !important;
+}
+.barLine[data-off] .barValue {
+  color: var(--slate);
+  font-weight: 400;
+}
+/* A guide across the plot at the height of the pointed column. */
+.guide {
+  position: absolute;
+  inset-inline: 0;
+  height: 0;
+  border-top: 1px dashed var(--ink);
+  pointer-events: none;
+}
+
+/* Line chart */
+.linePlot {
+  position: relative;
+  height: 200px;
+  margin-inline-start: 46px;
+  margin-bottom: 22px;
+  touch-action: pan-y;
+  cursor: crosshair;
+  outline-offset: 4px;
+}
+.lineSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lineArea {
+  opacity: 0.12;
+}
+.cross {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-inline-start: 1px dashed var(--ink);
+  pointer-events: none;
+}
+.dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--ink);
+  pointer-events: none;
+}
+.xLabels {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline: 0;
+  height: 14px;
+  font-size: 10px;
+  color: var(--slate);
+  font-variant-numeric: tabular-nums;
+}
+.xLabels > span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* Rings: one share drawn as an arc, the figure written in the middle. */
+.rings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ring {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.ring svg {
+  display: block;
+  width: 64px;
+  height: 64px;
+  transform: rotate(-90deg);
+}
+.ringText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--graphite);
+}
+.ringValue {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ringArc {
+  fill: none;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .column,
+  .barList > li {
+    transition: background-color var(--motion-fast) var(--ease-out);
+  }
+  .stack,
+  .barList > li {
+    transition:
+      height 420ms var(--ease-out),
+      opacity var(--motion-fast) var(--ease-out),
+      background-color var(--motion-fast) var(--ease-out);
+  }
+  .stack > span {
+    transition: height 420ms var(--ease-out);
+  }
+  .barTrack {
+    transition: opacity var(--motion-fast) var(--ease-out);
+  }
+  .grid > span {
+    transition: bottom 420ms var(--ease-out);
+  }
+  .barTrack > span {
+    transition: width 420ms var(--ease-out);
+  }
+  .barValue {
+    transition: color var(--motion-fast) ease;
+  }
+  .guide {
+    transition: bottom 160ms var(--ease-out);
+  }
+  .tipBox {
+    animation: rl-tip-in 120ms var(--ease-out);
+  }
+  .lineDraw {
+    animation: rl-wipe 1000ms var(--ease-out) backwards;
+  }
+  .lineArea {
+    animation: rl-fade-in 700ms 300ms var(--ease-out) backwards;
+  }
+  .ringArc {
+    animation: rl-ring 900ms var(--ease-out) backwards;
+  }
+}
+@keyframes rl-tip-in {
+  from {
+    opacity: 0;
+  }
+}
+/* The line is revealed from its start (a wipe, not a dash): dashes on a stretched SVG with a
+   non-scaling stroke leave gaps in Chrome. */
+@keyframes rl-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes rl-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rl-ring {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+
+/* Column chart without an axis (home): totals written above the columns instead. */
+.noAxis {
+  margin-inline-start: 0;
+}
+.colTotal {
+  font-size: 10px;
+  color: var(--graphite);
+  text-align: center;
+  padding-bottom: 3px;
+  font-variant-numeric: tabular-nums;
+}

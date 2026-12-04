@@ -1,0 +1,35 @@
+province_pcode,province_name_en,province_name_local,region_code,region_name_en,area_sqkm,version,valid_on
+AF01,Kabul,کابل,CR,Central,4698.00935834,v04,2026-06-23
+AF02,Kapisa,کاپیسا,CR,Central,1881.23820793,v04,2026-06-23
+AF03,Parwan,پروان,CR,Central,5554.75364401,v04,2026-06-23
+AF04,Maidan Wardak,میدان وردگ,CR,Central,10810.83760191,v04,2026-06-23
+AF05,Logar,لوگر,CR,Central,4387.26377327,v04,2026-06-23
+AF06,Nangarhar,ننگرهار,ER,Eastern,7369.80129299,v04,2026-06-23
+AF07,Laghman,لغمان,ER,Eastern,3911.03230997,v04,2026-06-23
+AF08,Panjsher,پنجشیر,CR,Central,3747.59197834,v04,2026-06-23
+AF09,Baghlan,بغلان,NE,Northeastern,17193.44495583,v04,2026-06-23
+AF10,Bamyan,بامیان,CH,Central Highlands,18011.160855,v04,2026-06-23
+AF11,Ghazni,غزنی,SE,Southeastern,21542.4978319,v04,2026-06-23
+AF12,Paktika,پکتیکا,SE,Southeastern,18859.08256783,v04,2026-06-23
+AF13,Paktya,پکتیا,SE,Southeastern,5465.8677345,v04,2026-06-23
+AF14,Khost,خوست,SE,Southeastern,4120.66056055,v04,2026-06-23
+AF15,Kunar,کونړ,ER,Eastern,4078.94200079,v04,2026-06-23
+AF16,Nuristan,نورستان,ER,Eastern,9710.72328975,v04,2026-06-23
+AF17,Badakhshan,بدخشان,NE,Northeastern,43330.8140297,v04,2026-06-23
+AF18,Takhar,تخار,NE,Northeastern,12457.72885894,v04,2026-06-23
+AF19,Kunduz,کندز,NE,Northeastern,7819.86187024,v04,2026-06-23
+AF20,Samangan,سمنگان,NR,Northern,16579.00288663,v04,2026-06-23
+AF21,Balkh,بلخ,NR,Northern,14334.07997997,v04,2026-06-23
+AF22,Sar-e-Pul,سرپل,NR,Northern,14969.6124734,v04,2026-06-23
+AF23,Ghor,غور,WR,Western,39844.50254516,v04,2026-06-23
+AF24,Daykundi,دایکندی,CH,Central Highlands,13508.61610676,v04,2026-06-23
+AF25,Uruzgan,ارزگان,SR,Southern,13230.5415946,v04,2026-06-23
+AF26,Zabul,زابل,SR,Southern,17022.44367375,v04,2026-06-23
+AF27,Kandahar,کندهار,SR,Southern,54344.84518331,v04,2026-06-23
+AF28,Jawzjan,جوزجان,NR,Northern,10589.5488844,v04,2026-06-23
+AF29,Faryab,فاریاب,NR,Northern,21116.37406329,v04,2026-06-23
+AF30,Helmand,هلمند,SR,Southern,60793.74801449,v04,2026-06-23
+AF31,Badghis,بادغیس,WR,Western,18062.03404423,v04,2026-06-23
+AF32,Herat,هرات,WR,Western,61397.88822599,v04,2026-06-23
+AF33,Farah,فراه,WR,Western,40960.41016201,v04,2026-06-23
+AF34,Nimroz,نیمروز,SR,Southern,40221.20230459,v04,2026-06-23

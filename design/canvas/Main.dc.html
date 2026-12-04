@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReliefLedger: start here</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2747D1;text-decoration:none}a:hover{color:#1A2F99;text-decoration:underline}
+</style>
+</helmet>
+<div style="font-family: Geist, system-ui, sans-serif; color: #0F1217; background: #FFFFFF; min-height: 1180px;">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 72px 40px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 64px;">
+
+    <div style="display: flex; flex-direction: column; gap: 28px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <svg width="44" height="44" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="9" width="12" height="10" fill="#2747D1"></rect><rect x="14" y="9" width="5" height="10" fill="#9AAAF0"></rect><rect x="19.75" y="9.75" width="6.5" height="8.5" fill="none" stroke="#E8471C" stroke-width="1.5"></rect></svg>
+        <span style="font-size: 28px; font-weight: 600; letter-spacing: -0.02em;">ReliefLedger</span>
+      </div>
+      <h1 style="margin: 0; font-size: 56px; line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; max-width: 920px;">Who delivered what, where, and what is still missing after a disaster in Afghanistan.</h1>
+      <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #4B525C; max-width: 760px;">A public record of aid deliveries set against the baseline of every district. Organisations report what they gave and what they have promised. Everyone sees the remaining gap, item by item and district by district, so the next organisation or funder covers what is missing instead of repeating what is already there.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; border-top: 1px solid #0F1217; padding-top: 24px;">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B727C; letter-spacing: 0.04em;">THE CORE RULE</span>
+        <p style="margin: 0; font-size: 22px; line-height: 1.35; font-weight: 500;">Gap = Need − Delivered − Promised</p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4B525C;">Need comes from the baseline and the damage figures, using one shared item catalogue. Delivered and promised come from the organisations. Everything else on every screen is that sum, shown at a different scale.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B727C; letter-spacing: 0.04em;">WHO USES IT</span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #0F1217;">The public and journalists: public site, no sign-in<br>Funders: public site, funding view<br>NGO staff in offices: web workspace<br>NGO staff in the field: iOS and Android apps, work offline<br>Cluster leads and the data team: coordination tools</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B727C; letter-spacing: 0.04em;">ABOUT THE SAMPLE DATA</span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4B525C;">The worked example is the real 31 August 2025 earthquake in Kunar and Nangarhar (GLIDE EQ-2025-000153-AFG). Population, deaths, families affected and homes destroyed are real figures from OCHA and USGS data in the project folder. Organisation names, deliveries, promises and funding amounts are illustrative only.</p>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      <h2 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em;">Every screen</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; border-top: 1px solid #E4E6EA; padding-top: 20px;">
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 13px; font-weight: 600; color: #6B727C;">Web · Public site</span>
+          <a href="W01-Home.dc.html" style="font-size: 15px;">W01 Home</a>
+          <a href="W02-Emergency.dc.html" style="font-size: 15px;">W02 Emergency page</a>
+          <a href="W03-District.dc.html" style="font-size: 15px;">W03 District page</a>
+          <a href="W04-Organisation.dc.html" style="font-size: 15px;">W04 Organisation profile</a>
+          <a href="W05-Funding.dc.html" style="font-size: 15px;">W05 Funding and gaps</a>
+          <a href="W06-OpenData.dc.html" style="font-size: 15px;">W06 Open data and API</a>
+          <a href="W18-Search.dc.html" style="font-size: 15px;">W18 Search results</a>
+          <a href="W25-GapMap.dc.html" style="font-size: 15px;">W25 Gap map</a>
+          <a href="W26-Emergencies.dc.html" style="font-size: 15px;">W26 Emergencies list</a>
+          <a href="W27-Organisations.dc.html" style="font-size: 15px;">W27 Organisations directory</a>
+          <a href="W23-PhoneWidth.dc.html" style="font-size: 15px;">W23 Public site at phone width</a>
+          <a href="W22-States.dc.html" style="font-size: 15px;">W22 System states (all web)</a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 13px; font-weight: 600; color: #6B727C;">Web · NGO workspace</span>
+          <a href="W07-SignIn.dc.html" style="font-size: 15px;">W07 Sign in and join</a>
+          <a href="W08-WorkspaceHome.dc.html" style="font-size: 15px;">W08 Workspace home</a>
+          <a href="W09-Pledge.dc.html" style="font-size: 15px;">W09 Pledge items</a>
+          <a href="W10-ReportDistribution.dc.html" style="font-size: 15px;">W10 Report a distribution</a>
+          <a href="W11-BulkUpload.dc.html" style="font-size: 15px;">W11 Bulk upload</a>
+          <a href="W12-Ledger.dc.html" style="font-size: 15px;">W12 Our ledger</a>
+          <a href="W20-Account-Access.dc.html" style="font-size: 15px;">W20 Code, password reset, pending</a>
+          <a href="W19-Notifications.dc.html" style="font-size: 15px;">W19 Notifications</a>
+          <a href="W21-AccountSettings.dc.html" style="font-size: 15px;">W21 Settings and members</a>
+          <a href="W24-DistributionDetail.dc.html" style="font-size: 15px;">W24 Distribution detail</a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 13px; font-weight: 600; color: #6B727C;">Web · Coordination</span>
+          <a href="W13-DeclareEmergency.dc.html" style="font-size: 15px;">W13 Declare an emergency</a>
+          <a href="W14-Assessment.dc.html" style="font-size: 15px;">W14 Needs assessment</a>
+          <a href="W15-Verification.dc.html" style="font-size: 15px;">W15 Verification queue</a>
+          <a href="W16-ItemCatalogue.dc.html" style="font-size: 15px;">W16 Items and standards</a>
+          <a href="W17-Organisations.dc.html" style="font-size: 15px;">W17 Organisation registry</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; border-top: 1px solid #E4E6EA; padding-top: 24px;">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600;">Design choices</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4B525C;">Direction B, the coverage grid, is used throughout (see the Directions page). Orange always means missing, blue always means covered, hatched blue means promised but not yet delivered. The colours also differ in lightness, so the grid still reads for colour-blind people and in black-and-white print. One typeface, Geist, on the web; the phone apps use each platform's own type and controls (SF Pro and iOS patterns, Roboto and Material 3). English only for now; every layout leaves room for Pashto and Dari, which run right to left, later.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600;">What is public and what is not</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4B525C;">Public: quantities, items, districts and villages, organisation names, dates and verification level. Never public: names, phone numbers, ID numbers or photos of the people who received aid. Field photos are checked for faces before they can be shown, and GPS points are rounded to the village.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+dataset,measure,value,reference_from,reference_to
+inform,risk_class,5,2025-01-01,2025-12-31
+inform,global_rank,7,2025-01-01,2025-12-31
+inform,overall_risk,7.8,2025-01-01,2025-12-31
+inform,hazard_exposure_risk,7.6,2025-01-01,2025-12-31
+inform,vulnerability_risk,8.3,2025-01-01,2025-12-31
+inform,coping_capacity_risk,7.4,2025-01-01,2025-12-31

@@ -1,0 +1,328 @@
+/* W08 · Workspace home. Values from design/canvas/W08-WorkspaceHome.dc.html. */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.headText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.date {
+  font-size: 13px;
+  color: var(--slate);
+}
+.h1 {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.stats > div {
+  padding: 16px 20px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.statValue {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.statRed {
+  color: var(--orange-text);
+}
+.statLabel {
+  font-size: 13px;
+  color: var(--graphite);
+}
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.blockHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.count {
+  font-size: 13px;
+  color: var(--graphite);
+}
+.todo {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.todo > li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+}
+.todoText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.todoTitle {
+  font-size: 14px;
+  font-weight: 600;
+}
+.todoDetail {
+  font-size: 13px;
+  color: var(--graphite);
+  line-height: 1.5;
+}
+.todoAction {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+.empty {
+  padding: 14px 0;
+  font-size: 14px;
+  color: var(--graphite);
+  border-bottom: 1px solid var(--rule);
+}
+.table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.promiseGrid {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.4fr) minmax(150px, 1fr) 110px minmax(160px, 1.2fr) 120px;
+  align-items: center;
+}
+.promiseGrid > th,
+.promiseGrid > td {
+  padding: 12px;
+  text-align: start;
+  font-weight: inherit;
+}
+.promiseGrid > .num {
+  text-align: end;
+}
+.thead > th {
+  padding: 10px 12px;
+}
+.itemCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.where {
+  color: var(--text-2);
+}
+.qty {
+  font-weight: 500;
+}
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.track {
+  flex: 1;
+  height: 8px;
+  background: var(--hatch);
+  display: flex;
+}
+.track > span {
+  background: var(--cobalt);
+}
+.pct {
+  font-size: 12px;
+  color: var(--graphite);
+  width: 36px;
+  text-align: end;
+}
+.due {
+  font-size: 13px;
+  color: var(--text-2);
+}
+.late {
+  font-size: 13px;
+  color: var(--orange-text);
+  font-weight: 600;
+}
+.twoCol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+.col {
+  flex: 1 1 380px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sub {
+  font-size: 13px;
+  color: var(--graphite);
+}
+.gaps {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.gaps > li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 80px 120px;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.gaps strong {
+  font-weight: 600;
+}
+.gapNum {
+  text-align: end;
+  font-weight: 600;
+  color: var(--orange-text);
+}
+.gapBar {
+  display: flex;
+  height: 8px;
+  background: var(--missing);
+}
+.gapBar > span:first-child {
+  background: var(--cobalt);
+}
+.gapBar > span:last-child {
+  background: var(--hatch);
+}
+.link {
+  font-size: 14px;
+  font-weight: 500;
+}
+.responses {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.responses > li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.respHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.respName {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.respName:hover {
+  color: var(--ink);
+}
+.respDay {
+  font-size: 12px;
+  color: var(--slate);
+}
+.respDetail {
+  font-size: 13px;
+  color: var(--graphite);
+}
+.h3 {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.feedback {
+  list-style: none;
+  padding: 0;
+}
+.feedback > li {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.fbTag {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.fbVerified {
+  background: var(--covered);
+  color: var(--cobalt-dark);
+}
+.fbFlagged {
+  background: var(--m10);
+  color: var(--alert-text);
+}
+.fbQuestion {
+  background: var(--tag-grey);
+  color: var(--text-2);
+}
+.fbText {
+  color: var(--text-2);
+}
+.fbText a {
+  color: inherit;
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .h1 {
+    font-size: 26px;
+  }
+  .todo > li {
+    grid-template-columns: 10px minmax(0, 1fr);
+  }
+  .todo > li > a {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .gaps > li {
+    grid-template-columns: 24px minmax(0, 1fr) 70px;
+  }
+  .gapBar {
+    grid-column: 2 / -1;
+  }
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Emergencies · ReliefLedger</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#2747D1;text-decoration:none}a:hover{color:#1A2F99;text-decoration:underline}input,select,textarea{font:inherit}</style>
+</helmet>
+<div style="font-family: Geist, system-ui, sans-serif; color: #0F1217; background: #FFFFFF; font-variant-numeric: tabular-nums; min-height: 900px;">
+<dc-import name="PublicHeader" active="emergencies" hint-size="100%,64px"></dc-import><main style="max-width: 1360px; margin: 0 auto; padding: 40px 40px 80px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px;">
+
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 860px;">
+  <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B727C; letter-spacing: 0.04em;">EMERGENCIES · 12 SEP 2025</span>
+  <h1 style="margin: 0; font-size: 44px; line-height: 1.08; font-weight: 600; letter-spacing: -0.03em;">2 active responses, <span style="color: #B5320C;">3,880 families</span> still without shelter or a promise of it</h1>
+  <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4B525C;">A cluster coordinator opens an emergency when a disaster needs a joint response and closes it when the gaps are filled or handed over. Closed emergencies stay here with their final figures.</p>
+</div>
+<div role="search" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 0; border-top: 1px solid #E4E6EA; border-bottom: 1px solid #E4E6EA;">
+  <span style="font-size: 13px; color: #4B525C; margin-right: 4px;">Status</span><a href="#" aria-pressed="true" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 16px; font-size: 13px; font-weight: 500; text-decoration: none; background: #0F1217; color: #FFFFFF; border-color: #0F1217;">All · 5</a><a href="#" aria-pressed="false" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 16px; font-size: 13px; font-weight: 500; text-decoration: none; background: #FFFFFF; color: #0F1217;">Active · 2</a><a href="#" aria-pressed="false" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 16px; font-size: 13px; font-weight: 500; text-decoration: none; background: #FFFFFF; color: #0F1217;">Closed · 3</a>
+  <span style="width: 1px; height: 24px; background: #E4E6EA; margin: 0 8px;"></span>
+  <span style="display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; height: 36px; padding: 0 10px 0 12px; min-width: 160px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 14px; box-sizing: border-box;">Hazard: all<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="#4B525C" stroke-width="1.5"></path></svg></span><span style="display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; height: 36px; padding: 0 10px 0 12px; min-width: 130px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 14px; box-sizing: border-box;">Year: all<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="#4B525C" stroke-width="1.5"></path></svg></span><span style="display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; height: 36px; padding: 0 10px 0 12px; min-width: 170px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 14px; box-sizing: border-box;">Province: all<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="#4B525C" stroke-width="1.5"></path></svg></span>
+  <a href="W06-OpenData.dc.html" style="margin-left: auto; font-size: 14px;">Download list (CSV)</a>
+</div>
+<section aria-labelledby="act-h" style="display: flex; flex-direction: column;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #0F1217; padding-bottom: 10px;"><h2 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em;"><span id="act-h">Active</span></h2><span style="font-size: 13px; color: #4B525C;">sorted by families still without shelter</span></div>
+  <article style="display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; padding: 28px 0; border-bottom: 1px solid #E4E6EA;">
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <span style="display: flex; gap: 8px; align-items: center;"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; background: #FCE1D4; color: #8A2A0B; font-size: 12px; font-weight: 500; white-space: nowrap;">Active · day 12</span><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; background: #F0F1F4; color: #3A414A; font-size: 12px; font-weight: 500; white-space: nowrap;">Earthquake M6.0</span></span>
+    <h3 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em;"><a href="W02-Emergency.dc.html" style="color: #0F1217;">Kunar–Nangarhar earthquake</a></h3>
+    <span style="font-size: 13px; color: #4B525C;">31 Aug 2025 · Kunar, Nangarhar, Laghman · EQ-2025-000153-AFG</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; padding-top: 6px;"><span style="display: flex; flex-direction: column;"><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">8,573</span><span style="font-size: 12px; color: #6B727C;">families affected</span></span><span style="display: flex; flex-direction: column;"><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">6,340</span><span style="font-size: 12px; color: #6B727C;">homes destroyed</span></span><span style="display: flex; flex-direction: column;"><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">1,986</span><span style="font-size: 12px; color: #6B727C;">people killed</span></span><span style="display: flex; flex-direction: column;"><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">17</span><span style="font-size: 12px; color: #6B727C;">districts</span></span><span style="display: flex; flex-direction: column;"><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">14</span><span style="font-size: 12px; color: #6B727C;">organisations reporting</span></span></div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <p style="margin: 0; font-size: 15px; line-height: 1.5;"><strong style="font-weight: 600; color: #B5320C;">3,833 families</strong> whose homes were destroyed have neither a tent nor a promise of one. Cash and shelter kits are the largest gaps.</p>
+    <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 120px; gap: 14px; align-items: center; font-size: 13px;"><span>Multi-purpose cash</span><div role="img" aria-label="12.7% delivered, 7.5% promised, 79.8% missing" style="display: flex; height: 8px; width: 100%;"><span style="width: 12.7%; background: #2747D1;"></span><span style="width: 7.5%; background: repeating-linear-gradient(135deg,#2747D1 0 1.5px,#C9D2F7 1.5px 4px);"></span><span style="width: 79.8%; background: #E8471C;"></span></div><span style="text-align: right; color: #B5320C; font-weight: 600;">6,842 missing</span></div><div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 120px; gap: 14px; align-items: center; font-size: 13px;"><span>Shelter repair kits</span><div role="img" aria-label="31.2% delivered, 7.4% promised, 61.4% missing" style="display: flex; height: 8px; width: 100%;"><span style="width: 31.2%; background: #2747D1;"></span><span style="width: 7.4%; background: repeating-linear-gradient(135deg,#2747D1 0 1.5px,#C9D2F7 1.5px 4px);"></span><span style="width: 61.4%; background: #E8471C;"></span></div><span style="text-align: right; color: #B5320C; font-weight: 600;">1,368 missing</span></div><div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 120px; gap: 14px; align-items: center; font-size: 13px;"><span>Family tents</span><div role="img" aria-label="34.2% delivered, 5.3% promised, 60.5% missing" style="display: flex; height: 8px; width: 100%;"><span style="width: 34.2%; background: #2747D1;"></span><span style="width: 5.3%; background: repeating-linear-gradient(135deg,#2747D1 0 1.5px,#C9D2F7 1.5px 4px);"></span><span style="width: 60.5%; background: #E8471C;"></span></div><span style="text-align: right; color: #B5320C; font-weight: 600;">3,833 missing</span></div>
+    <a href="W02-Emergency.dc.html" style="font-size: 14px; font-weight: 500;">Open emergency page</a>
+  </div>
+</article>
+  <article style="display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; padding: 28px 0; border-bottom: 1px solid #E4E6EA;">
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <span style="display: flex; gap: 8px; align-items: center;"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; background: #FCE1D4; color: #8A2A0B; font-size: 12px; font-weight: 500; white-space: nowrap;">Active · day 26</span><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; background: #F0F1F4; color: #3A414A; font-size: 12px; font-weight: 500; white-space: nowrap;">Flood</span></span>
+    <h3 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em;"><a href="W02-Emergency.dc.html" style="color: #0F1217;">Eastern flash floods</a></h3>
+    <span style="font-size: 13px; color: #4B525C;">Since 17 Aug 2025 · 8 provinces, worst in Nangarhar and Laghman</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; padding-top: 6px;"><span style="display: flex; flex-direction: column;"><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">622</span><span style="font-size: 12px; color: #6B727C;">families affected</span></span><span style="display: flex; flex-direction: column;"><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">112</span><span style="font-size: 12px; color: #6B727C;">homes destroyed</span></span><span style="display: flex; flex-direction: column;"><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">7</span><span style="font-size: 12px; color: #6B727C;">people killed</span></span><span style="display: flex; flex-direction: column;"><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">8</span><span style="font-size: 12px; color: #6B727C;">provinces</span></span><span style="display: flex; flex-direction: column;"><span style="font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">5</span><span style="font-size: 12px; color: #6B727C;">organisations reporting</span></span></div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <p style="margin: 0; font-size: 15px; line-height: 1.5;">Most food needs are met. Hygiene kits and tents for Nangarhar and Laghman are still short.</p>
+    <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 120px; gap: 14px; align-items: center; font-size: 13px;"><span>Hygiene kits</span><div role="img" aria-label="38.6% delivered, 15.3% promised, 46.1% missing" style="display: flex; height: 8px; width: 100%;"><span style="width: 38.6%; background: #2747D1;"></span><span style="width: 15.3%; background: repeating-linear-gradient(135deg,#2747D1 0 1.5px,#C9D2F7 1.5px 4px);"></span><span style="width: 46.1%; background: #E8471C;"></span></div><span style="text-align: right; color: #B5320C; font-weight: 600;">287 missing</span></div><div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 120px; gap: 14px; align-items: center; font-size: 13px;"><span>Family tents</span><div role="img" aria-label="36.6% delivered, 21.4% promised, 42.0% missing" style="display: flex; height: 8px; width: 100%;"><span style="width: 36.6%; background: #2747D1;"></span><span style="width: 21.4%; background: repeating-linear-gradient(135deg,#2747D1 0 1.5px,#C9D2F7 1.5px 4px);"></span><span style="width: 42.0%; background: #E8471C;"></span></div><span style="text-align: right; color: #B5320C; font-weight: 600;">47 missing</span></div><div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 120px; gap: 14px; align-items: center; font-size: 13px;"><span>Food baskets</span><div role="img" aria-label="75.6% delivered, 9.6% promised, 14.8% missing" style="display: flex; height: 8px; width: 100%;"><span style="width: 75.6%; background: #2747D1;"></span><span style="width: 9.6%; background: repeating-linear-gradient(135deg,#2747D1 0 1.5px,#C9D2F7 1.5px 4px);"></span><span style="width: 14.8%; background: #E8471C;"></span></div><span style="text-align: right; color: #B5320C; font-weight: 600;">92 missing</span></div>
+    <a href="W02-Emergency.dc.html" style="font-size: 14px; font-weight: 500;">Open emergency page</a>
+  </div>
+</article>
+</section>
+<section aria-labelledby="cl-h" style="display: flex; flex-direction: column; gap: 8px;">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #0F1217; padding-bottom: 10px;"><h2 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em;"><span id="cl-h">Closed and past disasters</span></h2><span style="font-size: 13px; color: #4B525C;">final figures; damage from OCHA incident reports</span></div>
+  <div role="table" aria-label="Closed and past disasters" style="display: flex; flex-direction: column;">
+  <div role="row" style="display: grid; grid-template-columns: minmax(0, 2.2fr) 110px 150px repeat(3, minmax(0, 1fr)) minmax(0, 2fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid #0F1217; font-size: 12px; color: #4B525C; font-weight: 500;"><span role="columnheader">Disaster</span><span role="columnheader">Hazard</span><span role="columnheader">Dates</span><span role="columnheader" style="text-align: right;">Families</span><span role="columnheader" style="text-align: right;">Homes destroyed</span><span role="columnheader" style="text-align: right;">Killed</span><span role="columnheader">What happened in the ledger</span></div>
+  <div role="row" style="display: grid; grid-template-columns: minmax(0, 2.2fr) 110px 150px repeat(3, minmax(0, 1fr)) minmax(0, 2fr); gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid #E4E6EA; font-size: 14px;">
+  <span role="cell" style="display: flex; flex-direction: column;"><span style="font-weight: 500;">Laghman flash flood</span><span style="font-size: 12px; color: #6B727C;">Alishang, Laghman</span></span>
+  <span role="cell">Flood</span><span role="cell">10 Aug – 10 Sep 2025</span>
+  <span role="cell" style="text-align: right;">74</span><span role="cell" style="text-align: right;">12</span><span role="cell" style="text-align: right;">0</span>
+  <span role="cell" style="font-size: 13px; color: #4B525C;">Closed by Shelter Cluster East. All 6 items covered; last entry 60 hygiene kits in Alishang.</span>
+</div>
+  <div role="row" style="display: grid; grid-template-columns: minmax(0, 2.2fr) 110px 150px repeat(3, minmax(0, 1fr)) minmax(0, 2fr); gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid #E4E6EA; font-size: 14px;">
+  <span role="cell" style="display: flex; flex-direction: column;"><span style="font-weight: 500;">North and north-east floods</span><span style="font-size: 12px; color: #6B727C;">Baghlan worst: 2,381 families, 121 killed</span></span>
+  <span role="cell">Flood</span><span role="cell">9 – 25 May 2024</span>
+  <span role="cell" style="text-align: right;">9,824</span><span role="cell" style="text-align: right;">3,680</span><span role="cell" style="text-align: right;">291</span>
+  <span role="cell" style="font-size: 13px; color: #4B525C;">Before ReliefLedger. Damage figures only; no deliveries recorded here.</span>
+</div>
+  <div role="row" style="display: grid; grid-template-columns: minmax(0, 2.2fr) 110px 150px repeat(3, minmax(0, 1fr)) minmax(0, 2fr); gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid #E4E6EA; font-size: 14px;">
+  <span role="cell" style="display: flex; flex-direction: column;"><span style="font-weight: 500;">Herat earthquakes</span><span style="font-size: 12px; color: #6B727C;">9 districts of Hirat</span></span>
+  <span role="cell">Earthquake M6.3</span><span role="cell">7 – 15 Oct 2023</span>
+  <span role="cell" style="text-align: right;">52,156</span><span role="cell" style="text-align: right;">31,771</span><span role="cell" style="text-align: right;">1,377</span>
+  <span role="cell" style="font-size: 13px; color: #4B525C;">Before ReliefLedger. Damage figures only; 19,902 more homes damaged.</span>
+</div>
+  </div>
+  <p style="margin: 8px 0 0; font-size: 13px; color: #6B727C;">Disasters before September 2025 are listed for context. Figures are OCHA incident counts for the listed places and can differ from other totals.</p>
+</section>
+<section aria-labelledby="empty-h" style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px dashed #D5D8DD;">
+  <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B727C;">STATE · NO RESULTS FOR A FILTER</span>
+  <h3 id="empty-h" style="margin: 0; font-size: 17px; font-weight: 600;">No closed landslides in 2025</h3>
+  <p style="margin: 0; font-size: 14px; color: #4B525C;">Try another year, or <a href="W26-Emergencies.dc.html">clear the filters</a>.</p>
+</section>
+</main><footer style="border-top: 1px solid #E4E6EA;"><div style="max-width: 1360px; margin: 0 auto; padding: 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #6B727C;"><span>Population, damage and funding figures: OCHA, IOM DTM, USGS, FTS. Deliveries and promises: reported by organisations.</span><span><a href="W06-OpenData.dc.html">Open data</a> · <a href="W06-OpenData.dc.html">Method</a></span></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+/* Direction B, the yearly question (3 Dec 2026). Flat: hairlines and one wash, no boxes. */
+.block {
+  margin-top: 22px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 32px;
+  border-bottom: 1px solid var(--rule);
+}
+.tabsWrap {
+  position: relative;
+}
+.tabs {
+  display: flex;
+  gap: 24px;
+}
+/* One underline that slides to the chosen tab, placed by the component once the tabs are measured. */
+.tabBar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: var(--tab-w, 0);
+  transform: translateX(var(--tab-x, 0));
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+.tabsWrap[data-measured='yes'] .tabBar {
+  opacity: 1;
+}
+.tabsWrap[data-measured='yes'] .tab[aria-selected='true'] {
+  border-bottom-color: transparent;
+}
+.tab {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 8px 2px;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.tab[aria-selected='true'] {
+  border-bottom-color: var(--ink);
+  font-weight: 700;
+}
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.toggle {
+  appearance: none;
+  background: none;
+  border: 0;
+  font-size: 14px;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.toggle[aria-pressed='false'] {
+  color: var(--graphite);
+}
+.swatch {
+  width: 14px;
+  height: 14px;
+  border: 2px solid;
+  transition: background-color 150ms ease;
+}
+.muted {
+  color: var(--graphite);
+}
+.below {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--graphite);
+}
+.segs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.seg {
+  appearance: none;
+  background: none;
+  border: 0;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 2px;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--ink);
+  text-underline-offset: 5px;
+}
+.seg[aria-pressed='true'] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.scroll {
+  position: relative;
+  margin-top: 10px;
+  overflow-x: auto;
+}
+.columns {
+  position: relative;
+  min-width: 640px;
+  display: flex;
+  gap: 6px;
+}
+/* The light on the chosen year: one band, one column wide, moved along the row. --i is the year's place,
+   --n the number of years; the 6px is the gap between columns. */
+.light {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc((100% - (var(--n) - 1) * 6px) / var(--n));
+  transform: translateX(calc(var(--i) * (100% + 6px)));
+  background: #eaefff;
+  pointer-events: none;
+}
+.col {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+}
+.col:hover .year {
+  text-decoration: underline;
+}
+.up {
+  height: 196px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 0 5px;
+}
+.down {
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0 5px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+.seg1 {
+  display: block;
+  flex: none;
+  transition: height 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.label {
+  font-size: 12px;
+  text-align: center;
+  color: var(--graphite);
+  padding: 3px 0;
+  white-space: nowrap;
+}
+.unreported {
+  color: var(--graphite);
+  font-style: italic;
+}
+.year {
+  display: block;
+  border-top: 2px solid var(--ink);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 0 4px;
+}
+.col[aria-pressed='true'] .year {
+  font-weight: 700;
+}
+/* Motion. The first time the chart is reached (data-draw, components/motion/useDrawOnView.ts) the years
+   rise from the line in order, then their reflections grow down and the light settles on the chosen year.
+   Off screen the bars wait at zero; figures and words are never held back except their fade. */
+@media (prefers-reduced-motion: no-preference) {
+  .light {
+    transition: transform 460ms cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+  .tabBar {
+    transition:
+      transform 320ms cubic-bezier(0.22, 0.8, 0.3, 1),
+      width 320ms cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+  .scroll[data-draw='wait'] .stack {
+    transform: scaleY(0);
+  }
+  .scroll[data-draw='wait'] .label,
+  .scroll[data-draw='wait'] .light {
+    opacity: 0;
+  }
+  .scroll[data-draw='go'] .up .stack {
+    transform-origin: bottom;
+    animation: rise 560ms calc(var(--i) * 40ms) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .scroll[data-draw='go'] .down .stack {
+    transform-origin: top;
+    animation: rise 520ms calc(260ms + var(--i) * 40ms) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .scroll[data-draw='go'] .label {
+    animation: fade-in 300ms calc(320ms + var(--i) * 40ms) ease both;
+  }
+  .scroll[data-draw='go'] .light {
+    animation: fade-in 420ms calc(480ms + var(--n) * 40ms) ease both;
+  }
+  .detailText {
+    animation: fade-in 260ms ease;
+  }
+  /* The map's sunrise: each province takes its colour after --sun, the farthest east first. */
+  .province {
+    transition: fill 420ms ease var(--sun, 0ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seg1,
+  .swatch {
+    transition: none;
+  }
+}
+/* Paper shows the whole chart, reached or not. */
+@media print {
+  .scroll .stack,
+  .scroll .label {
+    transform: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .scroll .light {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.detail {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 900px;
+}
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 680px;
+  font-size: 15px;
+}
+.table caption {
+  text-align: start;
+  font-size: 14px;
+  color: var(--graphite);
+  padding: 8px 0;
+}
+.table thead tr {
+  border-bottom: 2px solid var(--ink);
+}
+.table tbody tr {
+  border-top: 1px solid var(--rule);
+}
+.table th,
+.table td {
+  padding: 8px 12px;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.table th:first-child {
+  text-align: start;
+  padding-inline-start: 0;
+}
+.table tbody th {
+  font-weight: 600;
+}
+.mapRow {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  align-items: flex-start;
+}
+.mapCol {
+  flex: 999 1 520px;
+  min-width: 0;
+}
+.map {
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  display: block;
+  margin-top: 8px;
+}
+.province {
+  cursor: pointer;
+}
+.province:hover {
+  opacity: 0.85;
+}
+.legendText {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--graphite);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: var(--graphite);
+  margin-top: 6px;
+}
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legendSwatch {
+  width: 14px;
+  height: 14px;
+}
+.side {
+  flex: 1 1 280px;
+  border-top: 2px solid var(--ink);
+  padding-top: 14px;
+}
+.selectLabel {
+  display: block;
+  font-size: 13px;
+  color: var(--graphite);
+}
+.select {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  padding: 8px 6px;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--field);
+  background: var(--paper);
+  color: var(--ink);
+}
+.provName {
+  margin-top: 18px;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.facts {
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+}
+.facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+.facts dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.open {
+  display: inline-block;
+  margin-top: 16px;
+  font-weight: 600;
+}
+.foot {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 13px;
+  color: var(--graphite);
+}
+.footLinks {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.footLinks a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.linkButton {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--cobalt);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  min-height: 24px;
+}
+.linkButton:hover {
+  color: var(--cobalt-dark);
+}
+@media (max-width: 760px) {
+  .toggles {
+    gap: 0 12px;
+  }
+  .toggle {
+    font-size: 13px;
+  }
+}

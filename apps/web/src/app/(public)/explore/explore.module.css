@@ -1,0 +1,57 @@
+/* Explore (3 Dec 2026): a ruled list of questions, no cards. */
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 48px var(--page-pad) 0;
+  line-height: 1.5;
+}
+.h1 {
+  font-size: clamp(32px, 3.6vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.lead {
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--graphite);
+  max-width: 760px;
+}
+.list {
+  list-style: none;
+  padding: 0;
+  margin-top: 32px;
+  border-bottom: 1px solid var(--rule);
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px 48px;
+  border-top: 1px solid var(--rule);
+  padding: 22px 0;
+}
+.q {
+  font-size: 20px;
+  line-height: 1.3;
+}
+.q a {
+  color: var(--ink);
+}
+.q a:hover {
+  color: var(--cobalt-dark);
+}
+.a {
+  color: var(--graphite);
+}
+@media (max-width: 760px) {
+  .page {
+    padding: 28px 16px 0;
+  }
+  .row {
+    grid-template-columns: 1fr;
+    padding: 16px 0;
+  }
+  .q {
+    font-size: 17px;
+  }
+}

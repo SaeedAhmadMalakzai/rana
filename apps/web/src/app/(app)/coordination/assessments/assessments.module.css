@@ -1,0 +1,367 @@
+/* W14 · Needs assessments. Values from design/canvas/W14-Assessment.dc.html. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: -4px;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.crumbs {
+  font-size: 13px;
+  color: var(--slate);
+}
+.crumbs a {
+  /* Underlined: colour alone does not set a link apart from the grey text around it (WCAG 1.4.1). */
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.h1 {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.lead {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--graphite);
+  max-width: 700px;
+}
+.listSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tableWrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--ink);
+}
+.table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(160px, 1.2fr) minmax(180px, 1.4fr) 110px 110px 130px 120px;
+  align-items: center;
+}
+.grid > th,
+.grid > td {
+  padding: 11px 12px;
+  text-align: start;
+  font-weight: inherit;
+}
+.thead {
+  background: var(--wash);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--graphite);
+}
+.thead > th {
+  padding: 9px 12px;
+}
+.row {
+  border-bottom: 1px solid var(--rule);
+}
+.rowOpen {
+  background: var(--wash);
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+.grid > .num,
+.num {
+  text-align: end;
+}
+.area {
+  font-weight: 500 !important;
+}
+.areaLink {
+  color: var(--ink);
+}
+.areaLink:hover {
+  color: var(--ink);
+}
+.areaLevel {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--slate);
+}
+.text2 {
+  color: var(--text-2);
+}
+.graphite {
+  color: var(--graphite);
+}
+.strong {
+  font-weight: 500;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.stInReview {
+  background: var(--m10);
+  color: var(--alert-text);
+}
+.stAccepted {
+  background: var(--covered);
+  color: var(--cobalt-dark);
+}
+.stSentBack {
+  background: var(--tag-grey);
+  color: var(--text-2);
+}
+.stNeeded {
+  background: var(--paper);
+  color: var(--orange-text);
+  box-shadow: inset 0 0 0 1px var(--m25);
+}
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  border-top: 1px solid var(--ink);
+  padding-top: 22px;
+}
+.review:focus {
+  outline: none;
+}
+.reviewHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.reviewTitle {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--slate);
+}
+.h2 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.reviewMeta {
+  font-size: 13px;
+  color: var(--graphite);
+}
+.reviewMeta :global(.mono) {
+  font-size: 12px;
+}
+.decision {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btn40 {
+  height: 40px;
+  font-size: 14px;
+}
+.sendBack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(420px, 100%);
+}
+.smallLabel {
+  font-size: 13px;
+  font-weight: 500;
+}
+.error {
+  font-size: 13px;
+  color: var(--alert-text);
+}
+.done {
+  font-size: 13px;
+  color: var(--cobalt-dark);
+}
+.done:empty {
+  display: none;
+}
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: flex-start;
+}
+.colMain {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.colSide {
+  flex: 1 1 380px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px 20px;
+  margin: 0;
+}
+.facts dt {
+  font-size: 13px;
+  font-weight: 500;
+}
+.facts dd {
+  margin: 6px 0 0;
+  font-size: 15px;
+  padding: 10px 12px;
+  background: var(--wash);
+}
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.blockTitle {
+  font-size: 13px;
+  font-weight: 600;
+}
+.villages {
+  width: 100%;
+  min-width: 400px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.vGrid {
+  display: grid;
+  grid-template-columns: minmax(120px, 1.4fr) 90px 90px 90px;
+  align-items: center;
+}
+.vGrid > th,
+.vGrid > td {
+  padding: 9px 10px;
+  text-align: start;
+}
+.vGrid > .num {
+  text-align: end;
+}
+.vHead {
+  background: var(--wash);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--graphite);
+}
+.vRow {
+  border-bottom: 1px solid var(--rule);
+}
+.vRow > th {
+  font-weight: 500;
+}
+.vTotal {
+  font-weight: 600;
+  border-top: 1px solid var(--ink);
+}
+.note {
+  font-size: 12px;
+  color: var(--slate);
+}
+.text {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.priorities {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+.priority {
+  display: grid;
+  grid-template-columns: 28px 26px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.rank {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--slate);
+}
+.priorityName {
+  font-size: 14px;
+  font-weight: 500;
+}
+.diffHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.diff {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--ink);
+  font-size: 13px;
+}
+.diffRow {
+  border-bottom: 1px solid var(--rule);
+}
+.diffRow > td,
+.diffRow > th {
+  padding: 9px 4px;
+  text-align: start;
+  font-weight: 400;
+}
+.diffRow > td:first-child {
+  width: 26px;
+}
+.diffRow > .num {
+  text-align: end;
+  width: 70px;
+}
+.up {
+  font-weight: 600;
+  color: var(--orange-text);
+}
+.down {
+  font-weight: 600;
+  color: var(--cobalt-dark);
+}
+@media (max-width: 760px) {
+  .h1 {
+    font-size: 28px;
+  }
+  .decision {
+    align-items: stretch;
+  }
+}

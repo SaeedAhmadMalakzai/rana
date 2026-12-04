@@ -1,0 +1,336 @@
+/* Context from public data (design/NEW_SCREENS.md "Context from public data"): W03/W04 language,
+   ink rule on top, grey row rules, no cards. */
+.col {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.colHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.colNote {
+  font-size: 12px;
+  color: var(--slate);
+}
+.rows {
+  border-top: 1px solid var(--ink);
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.row dt {
+  color: var(--text-2);
+}
+.row dd {
+  text-align: end;
+  font-weight: 600;
+}
+.rowLead {
+  padding: 14px 0;
+}
+.rowLead dt {
+  color: var(--ink);
+  font-weight: 600;
+}
+.rowLead dd {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.rowNote {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--slate);
+}
+.severe {
+  color: var(--orange-text);
+}
+.subhead {
+  padding: 12px 0 6px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--graphite);
+}
+
+/* Organisations active here (3W) */
+.orgList {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.orgRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr) 140px;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+  align-items: baseline;
+}
+.orgName {
+  font-weight: 500;
+  color: var(--ink);
+}
+.orgName:hover {
+  color: var(--ink);
+}
+.orgSectors {
+  color: var(--text-2);
+}
+.orgWhen {
+  text-align: end;
+  font-size: 13px;
+  color: var(--graphite);
+}
+.more summary {
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cobalt);
+  cursor: pointer;
+  list-style: none;
+}
+.more summary::-webkit-details-marker {
+  display: none;
+}
+.more summary::before {
+  content: '+ ';
+}
+.more[open] summary::before {
+  content: '− ';
+}
+
+/* Where OCHA 3W lists them (organisation) */
+.provRow {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 140px;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+  align-items: baseline;
+}
+.provName {
+  font-weight: 600;
+}
+.provDistricts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.provDistricts a {
+  color: var(--ink);
+}
+.provSectors {
+  font-size: 13px;
+  color: var(--graphite);
+}
+
+/* Satellite damage (UNOSAT): a table drawn as a grid, like W26's closed list */
+.damageTable {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+}
+.damageGrid {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 2fr) 110px repeat(5, minmax(0, 0.8fr));
+  gap: 16px;
+}
+.damageGrid > th,
+.damageGrid > td {
+  text-align: start;
+  font-weight: inherit;
+}
+.damageGrid > :global(.num) {
+  text-align: end;
+}
+.damageHead {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--graphite);
+}
+.damageRow {
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.damageArea {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 500 !important;
+}
+.damageSub {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--slate);
+}
+/* The "source" link sits in running text (WCAG 1.4.1), like links in .note (globals.css). */
+.damageSub a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.zero {
+  color: var(--slate);
+}
+
+/* Model estimates (villages, 2026-11-21): same ruled table, labelled in ink, never in the gap colours */
+.modelNote {
+  max-width: 880px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+.modelNote strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.villageTable {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+}
+.villageGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 0.9fr));
+  gap: 16px;
+}
+.villageTableDamage {
+  min-width: 760px;
+}
+.villageTableDamage .villageGrid {
+  grid-template-columns: minmax(0, 2fr) repeat(5, minmax(0, 0.9fr));
+}
+.villageGrid > th,
+.villageGrid > td {
+  text-align: start;
+  font-weight: inherit;
+}
+.villageGrid > :global(.num) {
+  text-align: end;
+}
+.moreBtn {
+  align-self: flex-start;
+}
+.sources {
+  list-style: none;
+  padding: 0;
+  margin-top: 4px;
+}
+.sources li {
+  margin-top: 2px;
+}
+.sources a {
+  color: var(--graphite);
+}
+/* A link on its own line under the sources list: at least 24 px tall (WCAG 2.5.8). */
+.pageLink a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+/* Displacement and risk (2026-11-21): plain ruled tables in ink, never the gap colours */
+.figTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.figTable th,
+.figTable td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule);
+  text-align: start;
+  vertical-align: baseline;
+}
+.figTable th:first-child,
+.figTable td:first-child {
+  padding-inline-start: 0;
+}
+.figTable thead th {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--graphite);
+  border-bottom: 1px solid var(--ink);
+}
+.figTable tbody th {
+  font-weight: 500;
+}
+/* A district link sits next to its province in the same cell: underline it (WCAG 1.4.1). */
+.figTable tbody th a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.figTable :global(.num) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.figTable .totalCol {
+  font-weight: 600;
+}
+.placeSub {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--slate);
+}
+.roundHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.roundTitle {
+  font-size: 16px;
+  font-weight: 600;
+}
+/* A table kept under its chart (22 Nov 2026): closed by default, readable without JavaScript. */
+.tableDetails {
+  font-size: 14px;
+}
+.tableDetails > summary {
+  cursor: pointer;
+  min-height: 24px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.tableDetails[open] > summary {
+  margin-bottom: 8px;
+}
+.sortLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+@media (max-width: 760px) {
+  .orgRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .orgWhen {
+    text-align: start;
+  }
+  .provRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

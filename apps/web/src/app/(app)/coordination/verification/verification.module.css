@@ -1,0 +1,363 @@
+/* W15 · Verification queue. Values from design/canvas/W15-Verification.dc.html. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: -4px;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.crumbs {
+  font-size: 13px;
+  color: var(--slate);
+}
+.crumbs a {
+  /* Underlined: colour alone does not set a link apart from the grey text around it (WCAG 1.4.1). */
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.h1 {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.lead {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--graphite);
+  max-width: 700px;
+}
+.headTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--ink);
+  align-items: stretch;
+}
+.queue {
+  flex: 1 1 340px;
+  min-width: 0;
+  max-width: 400px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-inline-end: 1px solid var(--rule);
+}
+.row {
+  border-bottom: 1px solid var(--rule);
+}
+.rowSelected {
+  background: var(--wash);
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+.rowLink {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  padding: 14px 16px 14px 3px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.rowSelected .rowLink {
+  padding-inline-start: 14px;
+}
+.rowLink:hover {
+  color: var(--ink);
+  background: var(--wash);
+}
+.rowText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.rowWhat {
+  font-size: 14px;
+  font-weight: 600;
+}
+.rowWho {
+  font-size: 13px;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rowMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--slate);
+}
+.ok {
+  color: var(--cobalt-dark);
+}
+.warn {
+  color: var(--orange-text);
+  font-weight: 500;
+}
+.none {
+  color: var(--slate);
+}
+.emptyRow {
+  padding: 16px 16px 16px 3px;
+  font-size: 14px;
+  color: var(--graphite);
+}
+.detail {
+  flex: 999 1 460px;
+  min-width: 0;
+  padding: 22px 0 0 32px;
+  padding-inline: 32px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.detail:focus {
+  outline: none;
+}
+.detailHead {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--slate);
+}
+.h2 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.detailMeta {
+  font-size: 14px;
+  color: var(--graphite);
+  line-height: 1.5;
+}
+.flagReason {
+  font-size: 14px;
+  color: var(--alert-text);
+}
+.orgNote {
+  font-size: 14px;
+  color: var(--text-2);
+}
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.blockTitle {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 0 8px;
+}
+.block > .blockTitle {
+  padding: 0;
+}
+.evidence {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.thumb,
+.docThumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 108px;
+  background: var(--rule);
+  color: var(--graphite);
+  overflow: hidden;
+}
+.thumb img {
+  width: 100%;
+  height: 108px;
+  object-fit: cover;
+}
+.caption {
+  font-size: 12px;
+  color: var(--graphite);
+  line-height: 1.4;
+}
+.captionMeta {
+  display: block;
+  color: var(--slate);
+}
+.checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+.check {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+.checkText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.checkName {
+  font-size: 14px;
+  font-weight: 500;
+}
+.checkDetail {
+  font-size: 13px;
+  color: var(--graphite);
+  line-height: 1.5;
+}
+.decision {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  border-top: 1px solid var(--ink);
+  padding-top: 18px;
+}
+.levels {
+  flex: 1 1 260px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.level {
+  display: grid;
+  grid-template-columns: 20px 36px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  cursor: pointer;
+  min-height: 24px;
+}
+.level input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--cobalt);
+}
+.levelOff {
+  color: var(--slate);
+  cursor: not-allowed;
+}
+.levelNeeds {
+  display: block;
+  font-size: 12px;
+  color: var(--slate);
+}
+.noteCol {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.noteLabel {
+  font-size: 13px;
+  font-weight: 600;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btn40 {
+  height: 40px;
+  font-size: 14px;
+}
+.disputeBtn {
+  border-color: var(--m25);
+  color: var(--orange-text);
+}
+.disputeBtn:hover {
+  color: var(--orange-text);
+}
+.reasonsHint {
+  font-size: 12px;
+  color: var(--slate);
+}
+.subPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--wash);
+}
+.subHint {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--graphite);
+}
+.correctToggle {
+  align-self: flex-start;
+  padding: 0;
+  height: 28px;
+  font-size: 13px;
+}
+.correctGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.error {
+  font-size: 13px;
+  color: var(--alert-text);
+}
+.done {
+  font-size: 13px;
+  color: var(--cobalt-dark);
+}
+.done:empty {
+  display: none;
+}
+@media (max-width: 760px) {
+  .h1 {
+    font-size: 28px;
+  }
+  .queue {
+    max-width: none;
+    border-inline-end: 0;
+  }
+  .detail {
+    padding: 20px 0 0;
+  }
+  .correctGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

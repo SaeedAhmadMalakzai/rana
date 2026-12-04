@@ -1,0 +1,364 @@
+/* W17 · Organisation registry. Values from design/canvas/W17-Organisations.dc.html. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: -4px;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.crumbs {
+  font-size: 13px;
+  color: var(--slate);
+}
+.crumbs a {
+  /* Underlined: colour alone does not set a link apart from the grey text around it (WCAG 1.4.1). */
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.h1 {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.lead {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--graphite);
+  max-width: 720px;
+}
+.btn40 {
+  height: 40px;
+  font-size: 14px;
+}
+.inviteWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.inviteForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+  width: min(640px, 100%);
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+.sectionNote {
+  font-size: 13px;
+  color: var(--graphite);
+}
+.requests {
+  border-top: 1px solid var(--ink);
+}
+.request {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.request[aria-current='true'] {
+  /* A border on the start side, so the bar follows the reading direction (box-shadow is physical). */
+  border-inline-start: 3px solid var(--cobalt);
+  padding-inline-start: 9px;
+}
+.requestWho,
+.requestCheck {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.requestName {
+  font-size: 15px;
+  font-weight: 600;
+}
+.requestMeta {
+  font-size: 13px;
+  color: var(--graphite);
+}
+.requestCheck {
+  font-size: 13px;
+}
+.regOk {
+  color: var(--cobalt-dark);
+  font-weight: 500;
+}
+.regMissing {
+  color: var(--orange-text);
+  font-weight: 500;
+}
+.requestActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.claimFields {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: 420px;
+}
+.claimField {
+  font-size: 13px;
+  align-items: flex-start;
+}
+.rejectBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(320px, 100%);
+}
+.smallLabel {
+  font-size: 13px;
+  font-weight: 500;
+}
+.error {
+  font-size: 13px;
+  color: var(--alert-text);
+}
+.done {
+  font-size: 13px;
+  color: var(--cobalt-dark);
+}
+.done:empty {
+  display: none;
+}
+.emptyRow {
+  padding: 14px 0;
+  font-size: 14px;
+  color: var(--graphite);
+  border-bottom: 1px solid var(--rule);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  width: 240px;
+  color: var(--slate);
+}
+.search:focus-within {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 1px;
+}
+.search input {
+  border: 0;
+  outline: 0;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  width: 100%;
+  background: transparent;
+}
+.table {
+  width: 100%;
+  min-width: 1040px;
+  border-collapse: collapse;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.6fr) 130px 120px minmax(150px, 1.1fr) minmax(130px, 1fr) 100px 150px 36px;
+  gap: 12px;
+}
+.grid > th,
+.grid > td {
+  text-align: start;
+  font-weight: inherit;
+  padding: 0;
+}
+.thead {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--graphite);
+}
+.row {
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.emptyTr td {
+  display: block;
+  padding: 14px 0;
+  color: var(--graphite);
+}
+.nameCell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.orgLink {
+  color: var(--ink);
+  font-weight: 500;
+}
+.orgLink:hover {
+  color: var(--ink);
+}
+.inlineTag {
+  border-radius: 4px;
+}
+.small {
+  font-size: 13px;
+  color: var(--text-2);
+}
+.quality {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.qTrack {
+  flex: 1;
+  height: 6px;
+  background: var(--tag-grey);
+}
+.qBar {
+  display: block;
+  height: 6px;
+  background: var(--cobalt);
+}
+.qBarLow {
+  background: var(--missing);
+}
+.qGood {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cobalt-dark);
+}
+.qMid {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.qLow {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--orange-text);
+}
+.qNone {
+  font-size: 13px;
+  color: var(--slate);
+}
+.footnote {
+  font-size: 12px;
+  color: var(--slate);
+}
+/* W17 "Same organisation, different spellings" (W-24) */
+.dupText {
+  font-size: 14px;
+  color: var(--graphite);
+  max-width: 760px;
+}
+.dup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dupTable {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+.dupGrid {
+  display: grid;
+  grid-template-columns: 28px minmax(240px, 1.6fr) minmax(160px, 1fr) 80px;
+  gap: 12px;
+  align-items: center;
+}
+.dupGrid > th,
+.dupGrid > td {
+  text-align: start;
+  font-weight: inherit;
+  padding: 0;
+}
+.dupGrid > .dupNum {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.dupRadio {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.dupName {
+  font-weight: 500;
+  cursor: pointer;
+}
+.dupKeep {
+  font-size: 12px;
+  color: var(--cobalt-dark);
+}
+.dupFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dupButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 760px) {
+  .h1 {
+    font-size: 28px;
+  }
+  .inviteWrap {
+    align-items: stretch;
+  }
+  .inviteForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .search {
+    width: 100%;
+  }
+}

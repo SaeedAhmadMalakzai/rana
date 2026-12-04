@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in or join · ReliefLedger</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2747D1;text-decoration:none}a:hover{color:#1A2F99;text-decoration:underline}
+input,select{font:inherit}
+</style>
+</helmet>
+<div style="font-family: Geist, system-ui, sans-serif; color: #0F1217; background: #FFFFFF; min-height: 900px; display: flex; flex-direction: column;">
+  <header style="border-bottom: 1px solid #E4E6EA;">
+    <div style="max-width: 1360px; margin: 0 auto; padding: 0 40px; height: 64px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+      <a href="W01-Home.dc.html" style="display: flex; align-items: center; gap: 9px; color: #0F1217; text-decoration: none;">
+        <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="9" width="12" height="10" fill="#2747D1"></rect><rect x="14" y="9" width="5" height="10" fill="#9AAAF0"></rect><rect x="19.75" y="9.75" width="6.5" height="8.5" fill="none" stroke="#E8471C" stroke-width="1.5"></rect></svg>
+        <span style="font-size: 17px; font-weight: 600; letter-spacing: -0.015em;">ReliefLedger</span>
+      </a>
+      <a href="W01-Home.dc.html" style="font-size: 14px; color: #4B525C;">Back to the public site</a>
+    </div>
+  </header>
+
+  <main style="flex: 1; max-width: 1360px; width: 100%; margin: 0 auto; padding: 64px 40px 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 64px 96px;">
+
+    <section aria-labelledby="signin-h" style="flex: 1 1 380px; max-width: 460px; display: flex; flex-direction: column; gap: 28px;">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B727C; letter-spacing: 0.04em;">FOR ORGANISATIONS</span>
+        <h1 id="signin-h" style="margin: 0; font-size: 36px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em;">Sign in</h1>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4B525C;">Report distributions, promise items and see where the gaps are. The public site needs no account.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Work email
+          <input type="email" value="farida.noori@hkrc.example" style="height: 44px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px; color: #0F1217;">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Password
+          <input type="password" value="••••••••••••" style="height: 44px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px; color: #0F1217;">
+        </label>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
+          <label style="display: flex; align-items: center; gap: 8px; color: #3A414A;"><input type="checkbox" style="width: 16px; height: 16px;"> Keep me signed in on this computer</label>
+          <a href="W20-Account-Access.dc.html">Forgot password</a>
+        </div>
+        <a href="W20-Account-Access.dc.html" style="display: inline-flex; align-items: center; justify-content: center; height: 44px; border-radius: 6px; background: #0F1217; color: #FFFFFF; font-size: 15px; font-weight: 500; text-decoration: none;">Continue</a>
+      </div>
+
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #4B525C; border-top: 1px solid #E4E6EA; padding-top: 16px;">After your password we email a 6-digit code to the same address. Every sign-in uses both.</p>
+    </section>
+
+    <section aria-labelledby="join-h" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; border-left: 1px solid #E4E6EA; padding-left: 64px;">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <h2 id="join-h" style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em;">Your organisation is not on ReliefLedger yet?</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4B525C; max-width: 620px;">Ask to join. A cluster coordinator checks the registration within two working days. Until then you can draft entries, but nothing is published.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px;">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; grid-column: span 2;">Organisation name (as registered)
+          <input type="text" placeholder="e.g. Spin Ghar Community Foundation" style="height: 44px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px;">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Type
+          <select style="height: 44px; padding: 0 10px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px; background: #FFFFFF; color: #0F1217;">
+            <option>National NGO</option><option>International NGO</option><option>UN agency</option><option>Red Cross / Red Crescent</option><option>Government body</option><option>Private sector</option>
+          </select>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Registration number
+          <input type="text" placeholder="Ministry of Economy NGO number" style="height: 44px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px; font-family: 'Geist Mono', monospace;">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Network membership (optional)
+          <select style="height: 44px; padding: 0 10px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px; background: #FFFFFF; color: #0F1217;">
+            <option>ACBAR member</option><option>AWN member</option><option>None</option>
+          </select>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Clusters you work in
+          <select style="height: 44px; padding: 0 10px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px; background: #FFFFFF; color: #0F1217;">
+            <option>Shelter and NFI, Food security</option>
+          </select>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Your name
+          <input type="text" style="height: 44px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px;">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Your role
+          <select style="height: 44px; padding: 0 10px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px; background: #FFFFFF; color: #0F1217;">
+            <option>Data officer: reports and uploads</option><option>Field staff: phone app only</option><option>Manager: approves entries</option><option>Admin: manages users</option>
+          </select>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Work email
+          <input type="email" placeholder="name@organisation.org" style="height: 44px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px;">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Mobile number
+          <input type="tel" placeholder="+93" style="height: 44px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px;">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Choose a password
+          <input type="password" style="height: 44px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px;">
+          <span style="font-weight: 400; font-size: 12px; color: #6B727C;">At least 12 characters. A short sentence works well.</span>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500;">Provinces you work in
+          <select style="height: 44px; padding: 0 10px; border: 1px solid #D5D8DD; border-radius: 6px; font-size: 15px; background: #FFFFFF; color: #0F1217;">
+            <option>Kunar, Nangarhar, Laghman</option>
+          </select>
+        </label>
+      </div>
+
+      <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.5; color: #3A414A; max-width: 680px;">
+        <input type="checkbox" style="width: 16px; height: 16px; margin-top: 3px;">
+        <span>Everything we report (items, quantities, places, dates) will be public. We will never upload names, phone numbers, ID numbers or photos of faces of the people who receive aid.</span>
+      </label>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+        <a href="W20-Account-Access.dc.html#pending" style="display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 6px; background: #0F1217; color: #FFFFFF; font-size: 15px; font-weight: 500; text-decoration: none;">Send request to join</a>
+        <span style="font-size: 13px; color: #6B727C;">Already found in OCHA 3W lists: we pre-fill your sectors and provinces.</span>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const filled = ['4', '8', '1', '', '', ''];
+    const code = filled.map((v, i) => ({
+      v, label: 'Digit ' + (i + 1),
+      style: 'height:52px;text-align:center;font-size:22px;font-weight:600;font-family:"Geist Mono",monospace;border-radius:6px;color:#0F1217;' + (i === 3 ? 'border:2px solid #2747D1;' : 'border:1px solid #D5D8DD;'),
+    }));
+    return { code };
+  }
+}
+</script>
+</body>
+</html>

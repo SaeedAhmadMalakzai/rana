@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bulk upload · ReliefLedger</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2747D1;text-decoration:none}a:hover{color:#1A2F99;text-decoration:underline}
+input,select{font:inherit}
+</style>
+</helmet>
+<div style="font-family: Geist, system-ui, sans-serif; color: #0F1217; background: #FFFFFF; display: flex; flex-wrap: wrap; align-items: stretch; font-variant-numeric: tabular-nums; min-height: 1200px;">
+  <div style="flex: 1 1 248px; max-width: 248px; min-width: 248px;">
+    <dc-import name="WorkspaceNav" active="upload" mode="ngo" hint-size="248px,900px"></dc-import>
+  </div>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px; max-width: 1192px;">
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <div style="font-size: 13px; color: #6B727C;"><a href="W08-WorkspaceHome.dc.html" style="color: #4B525C;">Workspace</a> / Bulk upload</div>
+      <h1 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.03em;">Bulk upload</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4B525C; max-width: 760px;">Upload many distributions at once from your own spreadsheet. Nothing is published until every row passes the checks and you press Import.</p>
+    </div>
+
+    <ol aria-label="Steps" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #E4E6EA;">
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+        <li style="{{s.style}}"><span style="font-family: 'Geist Mono', monospace; font-size: 12px;">{{s.n}}</span><span style="font-size: 14px; font-weight: 500;">{{s.label}}</span></li>
+      </sc-for>
+    </ol>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch;">
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 10px;">
+        <h2 style="margin: 0; font-size: 18px; font-weight: 600;">1 · Use the template</h2>
+        <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #4B525C;">One row per place, date and item. Columns: village P-code, date, item code, quantity, households, people by sex and age, promise ID.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <a href="W06-OpenData.dc.html" style="display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; color: #0F1217; font-size: 13px; font-weight: 500;">Excel template (.xlsx)</a>
+          <a href="W06-OpenData.dc.html" style="display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; color: #0F1217; font-size: 13px; font-weight: 500;">CSV template</a>
+        </div>
+        <span style="font-size: 12px; color: #6B727C;">Also accepts the cluster 5W format and ActivityInfo exports.</span>
+      </div>
+      <label style="flex: 2 1 420px; display: flex; align-items: center; gap: 16px; padding: 20px; border: 1.5px solid #2747D1; border-radius: 8px; cursor: pointer;">
+        <input type="file" accept=".xlsx,.csv" style="position: absolute; opacity: 0; width: 1px; height: 1px;">
+        <span style="width: 44px; height: 52px; background: #DCE2FB; color: #1A2F99; display: inline-flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 11px; font-weight: 500;">XLSX</span>
+        <span style="display: flex; flex-direction: column; gap: 4px; flex: 1;">
+          <span style="font-size: 15px; font-weight: 600;">hkrc-distributions-week-37.xlsx</span>
+          <span style="font-size: 13px; color: #4B525C;">Uploaded 14:36 · sheet “Distributions” · 46 rows read · 3 columns matched by name</span>
+        </span>
+        <span style="font-size: 13px; color: #2747D1; font-weight: 500;">Replace file</span>
+      </label>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px;">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">3 · Check the rows</h2>
+        <div role="group" aria-label="Filter rows" style="display: flex; flex-wrap: wrap; gap: 6px;">
+          <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+            <button type="button" aria-pressed="{{f.on}}" style="{{f.style}}">{{f.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="overflow-x: auto; border-top: 1px solid #0F1217;">
+        <div style="min-width: 940px; font-size: 13px;">
+          <div style="display: grid; grid-template-columns: 50px 150px 90px 150px 90px minmax(260px, 1fr) 130px; background: #F5F6F8; font-size: 12px; font-weight: 600; color: #4B525C;">
+            <span style="padding: 10px;">Row</span><span style="padding: 10px;">Village P-code</span><span style="padding: 10px;">Date</span><span style="padding: 10px;">Item</span><span style="padding: 10px; text-align: right;">Qty</span><span style="padding: 10px;">Problem</span><span style="padding: 10px;">Fix</span>
+          </div>
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+            <div style="{{r.rowStyle}}">
+              <span style="padding: 10px; font-family: 'Geist Mono', monospace; color: #4B525C;">{{r.n}}</span>
+              <span style="{{r.codeStyle}}">{{r.code}}</span>
+              <span style="padding: 10px;">{{r.date}}</span>
+              <span style="padding: 10px; display: flex; align-items: center; gap: 8px;"><dc-import name="ItemIcon" kind="{{r.icon}}" size="18" color="#0F1217" hint-size="18px,18px"></dc-import>{{r.item}}</span>
+              <span style="{{r.qtyStyle}}">{{r.qty}}</span>
+              <span style="padding: 10px; line-height: 1.45; color: #0F1217;"><strong style="{{r.kindStyle}}">{{r.kind}}</strong> {{r.msg}}</span>
+              <span style="padding: 8px 10px;">
+                <sc-if value="{{r.hasFix}}" hint-placeholder-val="{{true}}"><button type="button" style="height: 30px; padding: 0 10px; border: 1px solid #D5D8DD; border-radius: 6px; background: #FFFFFF; font-size: 12px; font-weight: 500; color: #0F1217;">{{r.fix}}</button></sc-if>
+              </span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); gap: 32px; align-items: start; border-top: 1px solid #E4E6EA; padding-top: 16px;">
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <h3 style="margin: 0; font-size: 15px; font-weight: 600;">Editing row 14</h3>
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px;">
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; flex: 1 1 240px;">Village P-code
+              <input type="text" value="AF1514-0013" style="height: 40px; padding: 0 10px; border: 1px solid #2747D1; border-radius: 6px; font-size: 14px; font-family: 'Geist Mono', monospace;">
+            </label>
+            <span style="font-size: 13px; color: #1A2F99; padding-bottom: 10px;">Found: Wadir, Noorgal. You typed AF1514-013.</span>
+            <button type="button" style="height: 40px; padding: 0 14px; border: 0; border-radius: 6px; background: #0F1217; color: #FFFFFF; font-size: 13px; font-weight: 500;">Save row</button>
+          </div>
+        </div>
+        <dl style="margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; font-size: 14px;">
+          <dt style="padding: 6px 0; color: #4B525C;">Rows ready</dt><dd style="margin: 0; padding: 6px 0; text-align: right; font-weight: 600; color: #1A2F99;">41</dd>
+          <dt style="padding: 6px 0; color: #4B525C;">Need a fix</dt><dd style="margin: 0; padding: 6px 0; text-align: right; font-weight: 600; color: #B5320C;">3</dd>
+          <dt style="padding: 6px 0; color: #4B525C;">Check with another organisation</dt><dd style="margin: 0; padding: 6px 0; text-align: right; font-weight: 600;">2</dd>
+          <dt style="padding: 6px 0; border-top: 1px solid #E4E6EA; color: #0F1217;">Will add to the ledger</dt><dd style="margin: 0; padding: 6px 0; border-top: 1px solid #E4E6EA; text-align: right; font-weight: 600;">1,840 items, 612 households</dd>
+        </dl>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+        <button type="button" disabled style="height: 44px; padding: 0 18px; border: 0; border-radius: 6px; background: #C9CDD3; color: #3A414A; font-size: 15px; font-weight: 500;">Import 46 rows</button>
+        <button type="button" style="height: 44px; padding: 0 16px; border: 1px solid #D5D8DD; border-radius: 6px; background: #FFFFFF; color: #0F1217; font-size: 15px; font-weight: 500;">Import the 41 ready rows only</button>
+        <span style="font-size: 13px; color: #6B727C;">Fix the 3 rows in red first, or import the rest and fix them later.</span>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const steps = [['1', 'Template', 'done'], ['2', 'Upload', 'done'], ['3', 'Check rows', 'now'], ['4', 'Import', 'next']]
+      .map(([n, label, s]) => ({ n, label, style: 'display:flex;flex-direction:column;gap:2px;padding:12px 0 0;border-top:3px solid ' + (s === 'now' ? '#0F1217' : s === 'done' ? '#2747D1' : '#E4E6EA') + ';margin-top:-2px;color:' + (s === 'next' ? '#6B727C' : '#0F1217') + ';' }));
+    const pill = (on) => 'height:30px;padding:0 10px;border-radius:15px;font-size:12px;font-weight:500;' + (on ? 'border:1px solid #0F1217;background:#0F1217;color:#FFFFFF;' : 'border:1px solid #D5D8DD;background:#FFFFFF;color:#0F1217;');
+    const filters = [['Problems only (5)', true], ['All 46 rows', false], ['Ready (41)', false]].map(([label, on]) => ({ label, on: String(on), style: pill(on) }));
+    const base = 'display:grid;grid-template-columns:50px 150px 90px 150px 90px minmax(260px,1fr) 130px;align-items:center;border-bottom:1px solid #E4E6EA;';
+    const K = {
+      error: { kind: 'Error', kindStyle: 'font-weight:600;color:#B5320C;', bg: 'background:#FCE1D4;' },
+      warn: { kind: 'Check', kindStyle: 'font-weight:600;color:#0F1217;', bg: 'background:#F5F6F8;' },
+      ok: { kind: 'Ready', kindStyle: 'font-weight:600;color:#1A2F99;', bg: '' },
+    };
+    const R = [
+      [14, 'AF1514-013', '11 Sep', 'tent', 'Family tent', '60', 'error', 'Unknown village P-code. Closest match: AF1514-0013 Wadir.', 'Use Wadir', 'code'],
+      [22, 'AF1509-0104', '11 Sep', 'blanket', 'Blanket', '4,800', 'error', '4,800 is more than the 1,094 still missing in Mazar Kalay. Did you mean 480?', 'Change to 480', 'qty'],
+      [31, 'AF0612-0088', '31 Sep', 'food', 'Food basket', '90', 'error', 'Date does not exist (31 Sep).', 'Edit date', ''],
+      [9, 'AF1509-0021', '10 Sep', 'food', 'Food basket', '90', 'warn', 'Kunar Valley Development Org. reported 90 food baskets in Aridesh on the same day. Same families?', 'Flag for review', ''],
+      [37, 'AF1514-0012', '12 Sep', 'hygiene', 'Hygiene kit', '120', 'warn', 'Northlight Aid International delivered hygiene kits in Mazar Dara on 10 Sep.', 'Keep both', ''],
+      [1, 'AF1514-0012', '12 Sep', 'tent', 'Family tent', '120', 'ok', 'Linked to promise PL-25-000412.', '', ''],
+      [2, 'AF1514-0012', '12 Sep', 'blanket', 'Blanket', '480', 'ok', '', '', ''],
+    ];
+    const rows = R.map(([n, code, date, icon, item, qty, k, msg, fix, bad]) => ({
+      n, code, date, icon, item, qty, msg, fix, hasFix: !!fix, ...K[k],
+      rowStyle: base + K[k].bg,
+      codeStyle: 'padding:10px;font-family:"Geist Mono",monospace;' + (bad === 'code' ? 'color:#B5320C;text-decoration:underline wavy #C2380F;' : ''),
+      qtyStyle: 'padding:10px;text-align:right;font-weight:600;' + (bad === 'qty' ? 'color:#B5320C;' : ''),
+    }));
+    return { steps, filters, rows };
+  }
+}
+</script>
+</body>
+</html>

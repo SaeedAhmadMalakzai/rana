@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search · ReliefLedger</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:#2747D1;text-decoration:none}a:hover{color:#1A2F99;text-decoration:underline}input,select,textarea{font:inherit}</style>
+</helmet>
+<div style="font-family: Geist, system-ui, sans-serif; color: #0F1217; background: #FFFFFF; font-variant-numeric: tabular-nums; min-height: 900px;">
+<dc-import name="PublicHeader" active="emergencies" hint-size="100%,64px"></dc-import><main style="max-width: 1360px; margin: 0 auto; padding: 40px 40px 80px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px;">
+
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 900px;">
+  <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B727C; letter-spacing: 0.04em;">SEARCH</span>
+  <label style="display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; border: 1px solid #0F1217; border-radius: 6px; width: 100%; box-sizing: border-box;"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#0F1217" stroke-width="1.5"></circle><path d="m11 11 3.5 3.5" stroke="#0F1217" stroke-width="1.5"></path></svg><input aria-label="Search districts, villages and organisations" value="mazar" style="border: 0; outline: 0; font-size: 18px; flex: 1; color: #0F1217;"><span style="font-size: 12px; color: #6B727C;">Enter</span></label>
+  <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;"><a href="#" aria-pressed="true" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 16px; font-size: 13px; font-weight: 500; text-decoration: none; background: #0F1217; color: #FFFFFF; border-color: #0F1217;">All · 3</a><a href="#" aria-pressed="false" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 16px; font-size: 13px; font-weight: 500; text-decoration: none; background: #FFFFFF; color: #0F1217;">Places · 2</a><a href="#" aria-pressed="false" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 16px; font-size: 13px; font-weight: 500; text-decoration: none; background: #FFFFFF; color: #0F1217;">Emergencies · 1</a><a href="#" aria-pressed="false" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 16px; font-size: 13px; font-weight: 500; text-decoration: none; background: #FFFFFF; color: #0F1217;">Organisations · 0</a><span style="font-size: 13px; color: #6B727C; margin-left: 8px;">Names match in English, Dari and Pashto spellings (Mazar, Mezar, مزار)</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 64px;">
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 36px;">
+  <section aria-labelledby="pl-h" style="display: flex; flex-direction: column;">
+    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #0F1217; padding-bottom: 10px;"><h2 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em;"><span id="pl-h">Places</span></h2><span style="font-size: 13px; color: #4B525C;">2</span></div>
+    <a href="W03-District.dc.html" style="display: grid; grid-template-columns: 110px minmax(0, 1fr) 260px; gap: 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid #E4E6EA; color: #0F1217; text-decoration: none;">
+  <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B727C; letter-spacing: 0.04em;">VILLAGE</span>
+  <span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 17px; font-weight: 600;"><mark style="background: #FCE1D4; color: inherit; padding: 0 1px;">Mazar</mark> Dara</span><span style="font-size: 13px; color: #4B525C;">Noorgal, Kunar · AF1514-0012 · in the Kunar–Nangarhar earthquake</span><span style="width: 320px; padding-top: 4px;"><div role="img" aria-label="26% delivered, 18% promised, 56% missing" style="display: flex; height: 8px; width: 100%;"><span style="width: 26%; background: #2747D1;"></span><span style="width: 18%; background: repeating-linear-gradient(135deg,#2747D1 0 1.5px,#C9D2F7 1.5px 4px);"></span><span style="width: 56%; background: #E8471C;"></span></div></span></span>
+  <span style="font-size: 13px; text-align: right;"><span style="display: flex; flex-direction: column; gap: 6px;"><span><strong style="font-weight: 600;">540</strong> families · <span style="color: #B5320C; font-weight: 600;">300 tents missing</span></span></span></span>
+</a>
+    <a href="W26-Emergencies.dc.html" style="display: grid; grid-template-columns: 110px minmax(0, 1fr) 260px; gap: 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid #E4E6EA; color: #0F1217; text-decoration: none;">
+  <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B727C; letter-spacing: 0.04em;">DISTRICT</span>
+  <span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 17px; font-weight: 600;"><mark style="background: #FCE1D4; color: inherit; padding: 0 1px;">Mazar</mark>-e-Sharif</span><span style="font-size: 13px; color: #4B525C;">Balkh · AF2101 · provincial capital · no active emergency</span></span>
+  <span style="font-size: 13px; text-align: right;"><span style="color: #4B525C;">No emergency here</span></span>
+</a>
+  </section>
+  <section aria-labelledby="em-h" style="display: flex; flex-direction: column;">
+    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #0F1217; padding-bottom: 10px;"><h2 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em;"><span id="em-h">Emergencies</span></h2><span style="font-size: 13px; color: #4B525C;">1</span></div>
+    <a href="W02-Emergency.dc.html" style="display: grid; grid-template-columns: 110px minmax(0, 1fr) 260px; gap: 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid #E4E6EA; color: #0F1217; text-decoration: none;">
+  <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B727C; letter-spacing: 0.04em;">EMERGENCY</span>
+  <span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 17px; font-weight: 600;">Kunar–Nangarhar earthquake</span><span style="font-size: 13px; color: #4B525C;">Active · day 12 · includes the village <mark style="background: #FCE1D4; color: inherit; padding: 0 1px;">Mazar</mark> Dara</span></span>
+  <span style="font-size: 13px; text-align: right;"><span style="color: #B5320C; font-weight: 600;">3,833 families</span> without a tent</span>
+</a>
+  </section>
+  <section aria-labelledby="org-h" style="display: flex; flex-direction: column; gap: 10px;">
+    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid #0F1217; padding-bottom: 10px;"><h2 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em;"><span id="org-h">Organisations</span></h2><span style="font-size: 13px; color: #4B525C;">0</span></div>
+    <p style="margin: 0; font-size: 14px; color: #4B525C;">No organisation name matches "mazar". <a href="W27-Organisations.dc.html">Browse all organisations</a></p>
+  </section>
+</div>
+<aside style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px;">
+  <section style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px dashed #D5D8DD;">
+    <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B727C;">STATE · NOTHING FOUND</span>
+    <label style="display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px; border: 1px solid #0F1217; border-radius: 6px; width: 100%; box-sizing: border-box;"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="#0F1217" stroke-width="1.5"></circle><path d="m11 11 3.5 3.5" stroke="#0F1217" stroke-width="1.5"></path></svg><input aria-label="Search districts, villages and organisations" value="mazr dara gulistan" style="border: 0; outline: 0; font-size: 18px; flex: 1; color: #0F1217;"><span style="font-size: 12px; color: #6B727C;">Enter</span></label>
+    <h3 style="margin: 4px 0 0; font-size: 17px; font-weight: 600;">Nothing matches "mazr dara gulistan"</h3>
+    <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: #3A414A;"><li>Did you mean <a href="W18-Search.dc.html">Mazar Dara</a>?</li><li>Search one name at a time: a village, a district or an organisation.</li><li>Village names come from the OCHA gazetteer; some small places are not in it yet. <a href="W25-GapMap.dc.html">Find it on the map</a></li></ul>
+  </section>
+  <section style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px dashed #D5D8DD;">
+    <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B727C;">STATE · TYPING (HEADER DROPDOWN)</span>
+    <div style="border: 1px solid #D5D8DD; border-radius: 6px; box-shadow: 0 6px 18px rgba(15,18,23,0.10);">
+      <div style="padding: 10px 12px; border-bottom: 1px solid #E4E6EA; font-size: 14px;">maz<span style="border-left: 1px solid #0F1217; margin-left: 1px;"></span></div>
+      <a href="W03-District.dc.html" style="display: flex; justify-content: space-between; padding: 10px 12px; font-size: 14px; color: #0F1217; background: #F0F1F4;"><span><strong style="font-weight: 600;">Maz</strong>ar Dara</span><span style="font-size: 12px; color: #6B727C;">Village · Noorgal</span></a>
+      <a href="W18-Search.dc.html" style="display: flex; justify-content: space-between; padding: 10px 12px; font-size: 14px; color: #0F1217;"><span><strong style="font-weight: 600;">Maz</strong>ar-e-Sharif</span><span style="font-size: 12px; color: #6B727C;">District · Balkh</span></a>
+      <a href="W18-Search.dc.html" style="display: block; padding: 10px 12px; font-size: 13px; border-top: 1px solid #E4E6EA;">See all results for "maz"</a>
+    </div>
+    <span style="font-size: 12px; color: #6B727C;">Up and down arrows move, Enter opens, Escape closes. Results after 2 letters.</span>
+  </section>
+</aside>
+</div>
+</main><footer style="border-top: 1px solid #E4E6EA;"><div style="max-width: 1360px; margin: 0 auto; padding: 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #6B727C;"><span>Population, damage and funding figures: OCHA, IOM DTM, USGS, FTS. Deliveries and promises: reported by organisations.</span><span><a href="W06-OpenData.dc.html">Open data</a> · <a href="W06-OpenData.dc.html">Method</a></span></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

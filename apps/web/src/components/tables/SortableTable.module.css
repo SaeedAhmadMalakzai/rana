@@ -1,0 +1,158 @@
+/* Sortable district and village tables (22 Nov 2026): the ruled figure table of the context
+   pages, with sortable column heads, a filter row, and "show more". */
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--graphite);
+  min-width: 0;
+}
+.field input {
+  width: min(280px, 100%);
+}
+.field select {
+  max-width: 100%;
+}
+.clear {
+  align-self: flex-end;
+}
+.status {
+  margin: 0;
+  font-size: 13px;
+  color: var(--graphite);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.table th,
+.table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule);
+  text-align: start;
+  vertical-align: baseline;
+}
+.table th:first-child,
+.table td:first-child {
+  padding-inline-start: 0;
+}
+.table thead th {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--graphite);
+  border-bottom: 1px solid var(--ink);
+  vertical-align: bottom;
+}
+.table thead th.group {
+  border-bottom-color: var(--rule);
+  text-align: center;
+}
+.table tbody th {
+  font-weight: 500;
+}
+.table tbody th a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.table :global(.num) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.table tbody tr:hover {
+  background: var(--wash);
+}
+.sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--slate);
+}
+.note {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--slate);
+}
+.muted {
+  color: var(--slate);
+}
+.sorted {
+  font-weight: 600;
+  color: var(--ink);
+}
+.total {
+  font-weight: 600;
+}
+.empty {
+  padding: 20px 0;
+  color: var(--graphite);
+}
+
+/* Column heads: the whole label is the control. */
+.sort {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 4px;
+  min-height: 24px;
+  margin: -4px -6px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sortNum {
+  justify-content: flex-end;
+}
+.sort:hover {
+  background: var(--wash);
+  color: var(--ink);
+  text-decoration: none;
+}
+.arrow {
+  color: var(--chart-mid);
+  font-size: 11px;
+}
+.arrowOn {
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+.table thead th[aria-sort] {
+  color: var(--ink);
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .table tbody tr {
+    transition: background-color var(--motion-fast) var(--ease-out);
+  }
+  .sort {
+    transition: background-color var(--motion-fast) var(--ease-out);
+  }
+}

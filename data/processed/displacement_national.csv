@@ -1,0 +1,630 @@
+dataset,period,category,detail,people
+idmc,2009,new_conflict,,0
+idmc,2009,stock_conflict,,297000
+idmc,2010,new_conflict,,102000
+idmc,2010,stock_conflict,,352000
+idmc,2011,new_conflict,,186000
+idmc,2011,stock_conflict,,450000
+idmc,2012,new_conflict,,100400
+idmc,2012,stock_conflict,,492000
+idmc,2013,new_conflict,,124000
+idmc,2013,stock_conflict,,631000
+idmc,2014,new_conflict,,156193
+idmc,2014,stock_conflict,,805409
+idmc,2015,new_conflict,,335409
+idmc,2015,stock_conflict,,1174306
+idmc,2016,new_conflict,,652594
+idmc,2016,stock_conflict,,1200000
+idmc,2017,new_conflict,,473892
+idmc,2017,stock_conflict,,1286483
+idmc,2018,new_conflict,,371779
+idmc,2018,stock_conflict,,2597897
+idmc,2019,new_conflict,,460692
+idmc,2019,stock_conflict,,2993384
+idmc,2020,new_conflict,,404139
+idmc,2020,stock_conflict,,3546858
+idmc,2021,new_conflict,,723082
+idmc,2021,stock_conflict,,4314287
+idmc,2022,new_conflict,,32424
+idmc,2022,stock_conflict,,4513270
+idmc,2023,stock_conflict,,4186882
+idmc,2024,new_conflict,,3219
+idmc,2024,stock_conflict,,4186882
+idmc,2025,new_conflict,,168265
+idmc,2025,stock_conflict,,4355147
+idmc,2008,new_disaster,,3430
+idmc,2009,new_disaster,,28435
+idmc,2010,new_disaster,,71000
+idmc,2011,new_disaster,,3000
+idmc,2012,new_disaster,,29519
+idmc,2013,new_disaster,,15170
+idmc,2014,new_disaster,,13125
+idmc,2015,new_disaster,,70948
+idmc,2016,new_disaster,,7394
+idmc,2017,new_disaster,,26871
+idmc,2018,new_disaster,,435446
+idmc,2019,new_disaster,,116768
+idmc,2020,new_disaster,,48872
+idmc,2021,new_disaster,,25046
+idmc,2022,new_disaster,,220387
+idmc,2023,new_disaster,,418248
+idmc,2024,new_disaster,,1016707
+idmc,2025,new_disaster,,252815
+idmc,2008,new_disaster_by_hazard,Earthquake,3250
+idmc,2008,new_disaster_by_hazard,Flood,180
+idmc,2009,new_disaster_by_hazard,Earthquake,3250
+idmc,2009,new_disaster_by_hazard,Flood,25185
+idmc,2010,new_disaster_by_hazard,Earthquake,1000
+idmc,2010,new_disaster_by_hazard,Flood,70000
+idmc,2011,new_disaster_by_hazard,Flood,3000
+idmc,2012,new_disaster_by_hazard,Earthquake,5082
+idmc,2012,new_disaster_by_hazard,Extreme Temperature,3007
+idmc,2012,new_disaster_by_hazard,Flood,20646
+idmc,2012,new_disaster_by_hazard,Mass Movement,784
+idmc,2013,new_disaster_by_hazard,Flood,14779
+idmc,2013,new_disaster_by_hazard,Mass Movement,391
+idmc,2014,new_disaster_by_hazard,Flood,5775
+idmc,2014,new_disaster_by_hazard,Mass Movement,7350
+idmc,2015,new_disaster_by_hazard,Earthquake,54686
+idmc,2015,new_disaster_by_hazard,Flood,11926
+idmc,2015,new_disaster_by_hazard,Mass Movement,4336
+idmc,2016,new_disaster_by_hazard,Earthquake,1946
+idmc,2016,new_disaster_by_hazard,Flood,4816
+idmc,2016,new_disaster_by_hazard,Mass Movement,407
+idmc,2016,new_disaster_by_hazard,Storm,225
+idmc,2017,new_disaster_by_hazard,Extreme Temperature,1014
+idmc,2017,new_disaster_by_hazard,Flood,23652
+idmc,2017,new_disaster_by_hazard,Mass Movement,1850
+idmc,2017,new_disaster_by_hazard,Storm,355
+idmc,2018,new_disaster_by_hazard,Drought,371318
+idmc,2018,new_disaster_by_hazard,Earthquake,8365
+idmc,2018,new_disaster_by_hazard,Extreme Temperature,15
+idmc,2018,new_disaster_by_hazard,Flood,52132
+idmc,2018,new_disaster_by_hazard,Mass Movement,3580
+idmc,2018,new_disaster_by_hazard,Storm,36
+idmc,2019,new_disaster_by_hazard,Drought,4154
+idmc,2019,new_disaster_by_hazard,Extreme Temperature,448
+idmc,2019,new_disaster_by_hazard,Flood,111673
+idmc,2019,new_disaster_by_hazard,Mass Movement,478
+idmc,2019,new_disaster_by_hazard,Storm,15
+idmc,2020,new_disaster_by_hazard,Extreme Temperature,3380
+idmc,2020,new_disaster_by_hazard,Flood,41946
+idmc,2020,new_disaster_by_hazard,Mass Movement,3487
+idmc,2020,new_disaster_by_hazard,Storm,59
+idmc,2021,new_disaster_by_hazard,Drought,3062
+idmc,2021,new_disaster_by_hazard,Flood,21739
+idmc,2021,new_disaster_by_hazard,Mass Movement,207
+idmc,2021,new_disaster_by_hazard,Storm,38
+idmc,2022,new_disaster_by_hazard,Drought,16809
+idmc,2022,new_disaster_by_hazard,Earthquake,146545
+idmc,2022,new_disaster_by_hazard,Erosion,241
+idmc,2022,new_disaster_by_hazard,Flood,55100
+idmc,2022,new_disaster_by_hazard,Storm,1692
+idmc,2023,new_disaster_by_hazard,Drought,22959
+idmc,2023,new_disaster_by_hazard,Earthquake,381172
+idmc,2023,new_disaster_by_hazard,Flood,10389
+idmc,2023,new_disaster_by_hazard,Storm,3728
+idmc,2024,new_disaster_by_hazard,Extreme Temperature,2500
+idmc,2024,new_disaster_by_hazard,Flood,1011393
+idmc,2024,new_disaster_by_hazard,Mass Movement,2814
+idmc,2025,new_disaster_by_hazard,Mixed disasters,252815
+iom-fmc,2024-01,border_inflow,Islam Qala - Taybad,56042
+iom-fmc,2024-01,border_inflow,Spin Boldak – Chaman,8096
+iom-fmc,2024-01,border_inflow,Torkham – Bab-i-Pakistan,44408
+iom-fmc,2024-01,border_inflow,Zaranj – Milak,38559
+iom-fmc,2024-01,border_outflow,Islam Qala - Taybad,48253
+iom-fmc,2024-01,border_outflow,Spin Boldak – Chaman,7850
+iom-fmc,2024-01,border_outflow,Torkham – Bab-i-Pakistan,46686
+iom-fmc,2024-01,border_outflow,Zaranj – Milak,17873
+iom-fmc,2024-02,border_inflow,Ghulam Khan,1948
+iom-fmc,2024-02,border_inflow,Islam Qala - Taybad,88850
+iom-fmc,2024-02,border_inflow,Spin Boldak – Chaman,11697
+iom-fmc,2024-02,border_inflow,Torkham – Bab-i-Pakistan,65423
+iom-fmc,2024-02,border_inflow,Zaranj – Milak,12671
+iom-fmc,2024-02,border_outflow,Ghulam Khan,1918
+iom-fmc,2024-02,border_outflow,Islam Qala - Taybad,59389
+iom-fmc,2024-02,border_outflow,Spin Boldak – Chaman,10982
+iom-fmc,2024-02,border_outflow,Torkham – Bab-i-Pakistan,61410
+iom-fmc,2024-02,border_outflow,Zaranj – Milak,3884
+iom-fmc,2024-03,border_inflow,Ghulam Khan,5332
+iom-fmc,2024-03,border_inflow,Islam Qala - Taybad,93370
+iom-fmc,2024-03,border_inflow,Spin Boldak – Chaman,15422
+iom-fmc,2024-03,border_inflow,Torkham – Bab-i-Pakistan,64130
+iom-fmc,2024-03,border_inflow,Zaranj – Milak,61463
+iom-fmc,2024-03,border_outflow,Ghulam Khan,4302
+iom-fmc,2024-03,border_outflow,Islam Qala - Taybad,52993
+iom-fmc,2024-03,border_outflow,Spin Boldak – Chaman,12129
+iom-fmc,2024-03,border_outflow,Torkham – Bab-i-Pakistan,54418
+iom-fmc,2024-03,border_outflow,Zaranj – Milak,24832
+iom-fmc,2024-04,border_inflow,Ghulam Khan,14060
+iom-fmc,2024-04,border_inflow,Islam Qala - Taybad,91569
+iom-fmc,2024-04,border_inflow,Spin Boldak – Chaman,20413
+iom-fmc,2024-04,border_inflow,Torkham – Bab-i-Pakistan,60367
+iom-fmc,2024-04,border_inflow,Zaranj – Milak,61330
+iom-fmc,2024-04,border_outflow,Ghulam Khan,5563
+iom-fmc,2024-04,border_outflow,Islam Qala - Taybad,67143
+iom-fmc,2024-04,border_outflow,Spin Boldak – Chaman,13311
+iom-fmc,2024-04,border_outflow,Torkham – Bab-i-Pakistan,49724
+iom-fmc,2024-04,border_outflow,Zaranj – Milak,19248
+iom-fmc,2024-05,border_inflow,Abu Nasr Farahi,1157
+iom-fmc,2024-05,border_inflow,Angor ada,114
+iom-fmc,2024-05,border_inflow,Ghulam Khan,21815
+iom-fmc,2024-05,border_inflow,Islam Qala - Taybad,108513
+iom-fmc,2024-05,border_inflow,Spin Boldak – Chaman,29219
+iom-fmc,2024-05,border_inflow,Torkham – Bab-i-Pakistan,75144
+iom-fmc,2024-05,border_inflow,Zaranj – Milak,83735
+iom-fmc,2024-05,border_outflow,Abu Nasr Farahi,1556
+iom-fmc,2024-05,border_outflow,Angor ada,52
+iom-fmc,2024-05,border_outflow,Ghulam Khan,5177
+iom-fmc,2024-05,border_outflow,Islam Qala - Taybad,83987
+iom-fmc,2024-05,border_outflow,Spin Boldak – Chaman,18451
+iom-fmc,2024-05,border_outflow,Torkham – Bab-i-Pakistan,62127
+iom-fmc,2024-05,border_outflow,Zaranj – Milak,25167
+iom-fmc,2024-06,border_inflow,Abu Nasr Farahi,4777
+iom-fmc,2024-06,border_inflow,Angor ada,543
+iom-fmc,2024-06,border_inflow,Bahramcha,10673
+iom-fmc,2024-06,border_inflow,DAK,491
+iom-fmc,2024-06,border_inflow,Ghulam Khan,7715
+iom-fmc,2024-06,border_inflow,Islam Qala - Taybad,106839
+iom-fmc,2024-06,border_inflow,Pathan,525
+iom-fmc,2024-06,border_inflow,Spin Boldak – Chaman,23190
+iom-fmc,2024-06,border_inflow,Torkham – Bab-i-Pakistan,73322
+iom-fmc,2024-06,border_inflow,Zaranj – Milak,66788
+iom-fmc,2024-06,border_outflow,Abu Nasr Farahi,5779
+iom-fmc,2024-06,border_outflow,Angor ada,335
+iom-fmc,2024-06,border_outflow,Bahramcha,9859
+iom-fmc,2024-06,border_outflow,DAK,7845
+iom-fmc,2024-06,border_outflow,Ghulam Khan,4147
+iom-fmc,2024-06,border_outflow,Islam Qala - Taybad,55595
+iom-fmc,2024-06,border_outflow,Pathan,22
+iom-fmc,2024-06,border_outflow,Spin Boldak – Chaman,24131
+iom-fmc,2024-06,border_outflow,Torkham – Bab-i-Pakistan,56487
+iom-fmc,2024-06,border_outflow,Zaranj – Milak,19549
+iom-fmc,2024-07,border_inflow,Abu Nasr Farahi,4163
+iom-fmc,2024-07,border_inflow,Angor ada,370
+iom-fmc,2024-07,border_inflow,Bahramcha,17190
+iom-fmc,2024-07,border_inflow,DAK,1161
+iom-fmc,2024-07,border_inflow,Ghulam Khan,3494
+iom-fmc,2024-07,border_inflow,Islam Qala - Taybad,120272
+iom-fmc,2024-07,border_inflow,Nazar Posta,2725
+iom-fmc,2024-07,border_inflow,Pathan,590
+iom-fmc,2024-07,border_inflow,Spin Boldak – Chaman,31432
+iom-fmc,2024-07,border_inflow,Torkham – Bab-i-Pakistan,76081
+iom-fmc,2024-07,border_inflow,Zaranj – Milak,57517
+iom-fmc,2024-07,border_outflow,Abu Nasr Farahi,8697
+iom-fmc,2024-07,border_outflow,Angor ada,504
+iom-fmc,2024-07,border_outflow,Bahramcha,15395
+iom-fmc,2024-07,border_outflow,DAK,25856
+iom-fmc,2024-07,border_outflow,Ghulam Khan,3526
+iom-fmc,2024-07,border_outflow,Islam Qala - Taybad,92646
+iom-fmc,2024-07,border_outflow,Nazar Posta,2687
+iom-fmc,2024-07,border_outflow,Pathan,20
+iom-fmc,2024-07,border_outflow,Spin Boldak – Chaman,24940
+iom-fmc,2024-07,border_outflow,Torkham – Bab-i-Pakistan,60019
+iom-fmc,2024-07,border_outflow,Zaranj – Milak,25492
+iom-fmc,2024-08,border_inflow,Abu Nasr Farahi,2932
+iom-fmc,2024-08,border_inflow,Angor ada,682
+iom-fmc,2024-08,border_inflow,Bahramcha,12696
+iom-fmc,2024-08,border_inflow,DAK,1206
+iom-fmc,2024-08,border_inflow,Ghulam Khan,1909
+iom-fmc,2024-08,border_inflow,Islam Qala - Taybad,121444
+iom-fmc,2024-08,border_inflow,Nazar Posta,2647
+iom-fmc,2024-08,border_inflow,Pathan,743
+iom-fmc,2024-08,border_inflow,Spin Boldak – Chaman,28961
+iom-fmc,2024-08,border_inflow,Torkham – Bab-i-Pakistan,60896
+iom-fmc,2024-08,border_inflow,Zaranj – Milak,48692
+iom-fmc,2024-08,border_outflow,Abu Nasr Farahi,7798
+iom-fmc,2024-08,border_outflow,Angor ada,699
+iom-fmc,2024-08,border_outflow,Bahramcha,11150
+iom-fmc,2024-08,border_outflow,DAK,10732
+iom-fmc,2024-08,border_outflow,Ghulam Khan,2546
+iom-fmc,2024-08,border_outflow,Islam Qala - Taybad,142714
+iom-fmc,2024-08,border_outflow,Nazar Posta,3292
+iom-fmc,2024-08,border_outflow,Pathan,102
+iom-fmc,2024-08,border_outflow,Spin Boldak – Chaman,33244
+iom-fmc,2024-08,border_outflow,Torkham – Bab-i-Pakistan,57904
+iom-fmc,2024-08,border_outflow,Zaranj – Milak,21731
+iom-fmc,2024-09,border_inflow,Abu Nasr Farahi,4143
+iom-fmc,2024-09,border_inflow,Angor ada,1740
+iom-fmc,2024-09,border_inflow,Bahramcha,15328
+iom-fmc,2024-09,border_inflow,Ghulam Khan,1258
+iom-fmc,2024-09,border_inflow,Islam Qala - Taybad,180902
+iom-fmc,2024-09,border_inflow,Nazar Posta,4241
+iom-fmc,2024-09,border_inflow,Pathan,458
+iom-fmc,2024-09,border_inflow,Spin Boldak – Chaman,31485
+iom-fmc,2024-09,border_inflow,Torkham – Bab-i-Pakistan,65979
+iom-fmc,2024-09,border_inflow,Zaranj – Milak,70359
+iom-fmc,2024-09,border_outflow,Abu Nasr Farahi,6459
+iom-fmc,2024-09,border_outflow,Angor ada,2059
+iom-fmc,2024-09,border_outflow,Bahramcha,14749
+iom-fmc,2024-09,border_outflow,Ghulam Khan,1753
+iom-fmc,2024-09,border_outflow,Islam Qala - Taybad,74026
+iom-fmc,2024-09,border_outflow,Nazar Posta,5398
+iom-fmc,2024-09,border_outflow,Pathan,82
+iom-fmc,2024-09,border_outflow,Spin Boldak – Chaman,46937
+iom-fmc,2024-09,border_outflow,Torkham – Bab-i-Pakistan,61210
+iom-fmc,2024-09,border_outflow,Zaranj – Milak,22402
+iom-fmc,2024-10,border_inflow,Abu Nasr Farahi,4622
+iom-fmc,2024-10,border_inflow,Angor ada,2043
+iom-fmc,2024-10,border_inflow,Bahramcha,18533
+iom-fmc,2024-10,border_inflow,Ghulam Khan,1489
+iom-fmc,2024-10,border_inflow,Islam Qala - Taybad,147010
+iom-fmc,2024-10,border_inflow,Nazar Posta,7156
+iom-fmc,2024-10,border_inflow,Pathan,307
+iom-fmc,2024-10,border_inflow,Spin Boldak – Chaman,39432
+iom-fmc,2024-10,border_inflow,Torkham – Bab-i-Pakistan,62614
+iom-fmc,2024-10,border_inflow,Zaranj – Milak,68512
+iom-fmc,2024-10,border_outflow,Abu Nasr Farahi,6549
+iom-fmc,2024-10,border_outflow,Angor ada,2408
+iom-fmc,2024-10,border_outflow,Bahramcha,18675
+iom-fmc,2024-10,border_outflow,Ghulam Khan,1796
+iom-fmc,2024-10,border_outflow,Islam Qala - Taybad,80250
+iom-fmc,2024-10,border_outflow,Nazar Posta,7632
+iom-fmc,2024-10,border_outflow,Pathan,58
+iom-fmc,2024-10,border_outflow,Spin Boldak – Chaman,51112
+iom-fmc,2024-10,border_outflow,Torkham – Bab-i-Pakistan,57660
+iom-fmc,2024-10,border_outflow,Zaranj – Milak,24797
+iom-fmc,2024-11,border_inflow,Abu Nasr Farahi,4394
+iom-fmc,2024-11,border_inflow,Angor ada,1024
+iom-fmc,2024-11,border_inflow,Bahramcha,15156
+iom-fmc,2024-11,border_inflow,Ghulam Khan,1009
+iom-fmc,2024-11,border_inflow,Islam Qala - Taybad,134439
+iom-fmc,2024-11,border_inflow,Nazar Posta,7400
+iom-fmc,2024-11,border_inflow,Pathan,214
+iom-fmc,2024-11,border_inflow,Spin Boldak – Chaman,37759
+iom-fmc,2024-11,border_inflow,Torkham – Bab-i-Pakistan,62503
+iom-fmc,2024-11,border_inflow,Zaranj – Milak,56103
+iom-fmc,2024-11,border_outflow,Abu Nasr Farahi,4588
+iom-fmc,2024-11,border_outflow,Angor ada,2005
+iom-fmc,2024-11,border_outflow,Bahramcha,19199
+iom-fmc,2024-11,border_outflow,Ghulam Khan,1350
+iom-fmc,2024-11,border_outflow,Islam Qala - Taybad,74863
+iom-fmc,2024-11,border_outflow,Nazar Posta,7224
+iom-fmc,2024-11,border_outflow,Pathan,13
+iom-fmc,2024-11,border_outflow,Spin Boldak – Chaman,45417
+iom-fmc,2024-11,border_outflow,Torkham – Bab-i-Pakistan,56817
+iom-fmc,2024-11,border_outflow,Zaranj – Milak,22264
+iom-fmc,2024-12,border_inflow,Abu Nasr Farahi,4919
+iom-fmc,2024-12,border_inflow,Angor ada,751
+iom-fmc,2024-12,border_inflow,Bahramcha,15483
+iom-fmc,2024-12,border_inflow,Ghulam Khan,580
+iom-fmc,2024-12,border_inflow,Islam Qala - Taybad,133320
+iom-fmc,2024-12,border_inflow,Nazar Posta,7385
+iom-fmc,2024-12,border_inflow,Spin Boldak – Chaman,39822
+iom-fmc,2024-12,border_inflow,Torkham – Bab-i-Pakistan,60011
+iom-fmc,2024-12,border_inflow,Zaranj – Milak,49258
+iom-fmc,2024-12,border_outflow,Abu Nasr Farahi,4657
+iom-fmc,2024-12,border_outflow,Angor ada,1670
+iom-fmc,2024-12,border_outflow,Bahramcha,18869
+iom-fmc,2024-12,border_outflow,Ghulam Khan,1002
+iom-fmc,2024-12,border_outflow,Islam Qala - Taybad,98769
+iom-fmc,2024-12,border_outflow,Nazar Posta,7488
+iom-fmc,2024-12,border_outflow,Spin Boldak – Chaman,42482
+iom-fmc,2024-12,border_outflow,Torkham – Bab-i-Pakistan,56738
+iom-fmc,2024-12,border_outflow,Zaranj – Milak,24260
+iom-fmc,2025-01,border_inflow,Abu Nasr Farahi,5145
+iom-fmc,2025-01,border_inflow,Angor ada,1582
+iom-fmc,2025-01,border_inflow,Bahramcha,14430
+iom-fmc,2025-01,border_inflow,Ghulam Khan,1098
+iom-fmc,2025-01,border_inflow,Islam Qala - Taybad,134528
+iom-fmc,2025-01,border_inflow,Nazar Posta,8492
+iom-fmc,2025-01,border_inflow,Spin Boldak – Chaman,43921
+iom-fmc,2025-01,border_inflow,Torkham – Bab-i-Pakistan,64244
+iom-fmc,2025-01,border_inflow,Zaranj – Milak,42805
+iom-fmc,2025-01,border_outflow,Abu Nasr Farahi,5498
+iom-fmc,2025-01,border_outflow,Angor ada,2602
+iom-fmc,2025-01,border_outflow,Bahramcha,13680
+iom-fmc,2025-01,border_outflow,Ghulam Khan,1613
+iom-fmc,2025-01,border_outflow,Islam Qala - Taybad,108118
+iom-fmc,2025-01,border_outflow,Nazar Posta,9306
+iom-fmc,2025-01,border_outflow,Spin Boldak – Chaman,47292
+iom-fmc,2025-01,border_outflow,Torkham – Bab-i-Pakistan,60884
+iom-fmc,2025-01,border_outflow,Zaranj – Milak,23019
+iom-fmc,2025-02,border_inflow,Abu Nasr Farahi,4339
+iom-fmc,2025-02,border_inflow,Angor ada,1884
+iom-fmc,2025-02,border_inflow,Bahramcha,9645
+iom-fmc,2025-02,border_inflow,Ghulam Khan,1496
+iom-fmc,2025-02,border_inflow,Islam Qala - Taybad,126061
+iom-fmc,2025-02,border_inflow,Nazar Posta,9851
+iom-fmc,2025-02,border_inflow,Spin Boldak – Chaman,44908
+iom-fmc,2025-02,border_inflow,Torkham – Bab-i-Pakistan,48652
+iom-fmc,2025-02,border_inflow,Zaranj – Milak,41032
+iom-fmc,2025-02,border_outflow,Abu Nasr Farahi,5306
+iom-fmc,2025-02,border_outflow,Angor ada,2940
+iom-fmc,2025-02,border_outflow,Bahramcha,9493
+iom-fmc,2025-02,border_outflow,Ghulam Khan,1967
+iom-fmc,2025-02,border_outflow,Islam Qala - Taybad,58937
+iom-fmc,2025-02,border_outflow,Nazar Posta,10336
+iom-fmc,2025-02,border_outflow,Spin Boldak – Chaman,46971
+iom-fmc,2025-02,border_outflow,Torkham – Bab-i-Pakistan,43474
+iom-fmc,2025-02,border_outflow,Zaranj – Milak,20223
+iom-fmc,2025-03,border_inflow,Abu Nasr Farahi,5028
+iom-fmc,2025-03,border_inflow,Angor ada,2898
+iom-fmc,2025-03,border_inflow,Bahramcha,14743
+iom-fmc,2025-03,border_inflow,Ghulam Khan,5466
+iom-fmc,2025-03,border_inflow,Islam Qala - Taybad,138182
+iom-fmc,2025-03,border_inflow,Nazar Posta,11535
+iom-fmc,2025-03,border_inflow,Spin Boldak – Chaman,58228
+iom-fmc,2025-03,border_inflow,Torkham – Bab-i-Pakistan,22684
+iom-fmc,2025-03,border_inflow,Zaranj – Milak,49568
+iom-fmc,2025-03,border_outflow,Abu Nasr Farahi,3040
+iom-fmc,2025-03,border_outflow,Angor ada,2463
+iom-fmc,2025-03,border_outflow,Bahramcha,15537
+iom-fmc,2025-03,border_outflow,Ghulam Khan,1750
+iom-fmc,2025-03,border_outflow,Islam Qala - Taybad,49610
+iom-fmc,2025-03,border_outflow,Nazar Posta,12778
+iom-fmc,2025-03,border_outflow,Spin Boldak – Chaman,53025
+iom-fmc,2025-03,border_outflow,Torkham – Bab-i-Pakistan,17660
+iom-fmc,2025-03,border_outflow,Zaranj – Milak,18573
+iom-fmc,2025-04,border_inflow,Abu Nasr Farahi,3580
+iom-fmc,2025-04,border_inflow,Angor ada,3801
+iom-fmc,2025-04,border_inflow,Bahramcha,16147
+iom-fmc,2025-04,border_inflow,Ghulam Khan,7090
+iom-fmc,2025-04,border_inflow,Islam Qala - Taybad,142314
+iom-fmc,2025-04,border_inflow,Nazar Posta,17509
+iom-fmc,2025-04,border_inflow,Spin Boldak – Chaman,83619
+iom-fmc,2025-04,border_inflow,Torkham – Bab-i-Pakistan,159722
+iom-fmc,2025-04,border_inflow,Zaranj – Milak,54612
+iom-fmc,2025-04,border_outflow,Abu Nasr Farahi,4141
+iom-fmc,2025-04,border_outflow,Angor ada,4262
+iom-fmc,2025-04,border_outflow,Bahramcha,14084
+iom-fmc,2025-04,border_outflow,Ghulam Khan,2224
+iom-fmc,2025-04,border_outflow,Islam Qala - Taybad,67962
+iom-fmc,2025-04,border_outflow,Nazar Posta,20669
+iom-fmc,2025-04,border_outflow,Spin Boldak – Chaman,36837
+iom-fmc,2025-04,border_outflow,Torkham – Bab-i-Pakistan,68292
+iom-fmc,2025-04,border_outflow,Zaranj – Milak,21184
+iom-fmc,2025-05,border_inflow,Abu Nasr Farahi,4481
+iom-fmc,2025-05,border_inflow,Angor ada,4864
+iom-fmc,2025-05,border_inflow,Bahramcha,13671
+iom-fmc,2025-05,border_inflow,Ghulam Khan,7072
+iom-fmc,2025-05,border_inflow,Islam Qala - Taybad,186726
+iom-fmc,2025-05,border_inflow,Nazar Posta,5353
+iom-fmc,2025-05,border_inflow,Spin Boldak – Chaman,86628
+iom-fmc,2025-05,border_inflow,Torkham – Bab-i-Pakistan,99888
+iom-fmc,2025-05,border_inflow,Zaranj – Milak,76917
+iom-fmc,2025-05,border_outflow,Abu Nasr Farahi,4000
+iom-fmc,2025-05,border_outflow,Angor ada,3151
+iom-fmc,2025-05,border_outflow,Bahramcha,10943
+iom-fmc,2025-05,border_outflow,Ghulam Khan,2111
+iom-fmc,2025-05,border_outflow,Islam Qala - Taybad,58826
+iom-fmc,2025-05,border_outflow,Nazar Posta,4789
+iom-fmc,2025-05,border_outflow,Spin Boldak – Chaman,50173
+iom-fmc,2025-05,border_outflow,Torkham – Bab-i-Pakistan,66439
+iom-fmc,2025-05,border_outflow,Zaranj – Milak,19181
+iom-fmc,2025-06,border_inflow,Abu Nasr Farahi,3719
+iom-fmc,2025-06,border_inflow,Angor ada,4800
+iom-fmc,2025-06,border_inflow,Bahramcha,9594
+iom-fmc,2025-06,border_inflow,Ghulam Khan,2209
+iom-fmc,2025-06,border_inflow,Islam Qala - Taybad,383003
+iom-fmc,2025-06,border_inflow,Nazar Posta,516
+iom-fmc,2025-06,border_inflow,Spin Boldak – Chaman,53831
+iom-fmc,2025-06,border_inflow,Torkham – Bab-i-Pakistan,74081
+iom-fmc,2025-06,border_inflow,Zaranj – Milak,77876
+iom-fmc,2025-06,border_outflow,Abu Nasr Farahi,2263
+iom-fmc,2025-06,border_outflow,Angor ada,3088
+iom-fmc,2025-06,border_outflow,Bahramcha,8742
+iom-fmc,2025-06,border_outflow,Ghulam Khan,1856
+iom-fmc,2025-06,border_outflow,Islam Qala - Taybad,32143
+iom-fmc,2025-06,border_outflow,Nazar Posta,1117
+iom-fmc,2025-06,border_outflow,Spin Boldak – Chaman,38576
+iom-fmc,2025-06,border_outflow,Torkham – Bab-i-Pakistan,59172
+iom-fmc,2025-06,border_outflow,Zaranj – Milak,15614
+iom-fmc,2025-07,border_inflow,Abu Nasr Farahi,4104
+iom-fmc,2025-07,border_inflow,Angor ada,4667
+iom-fmc,2025-07,border_inflow,Bahramcha,13535
+iom-fmc,2025-07,border_inflow,Ghulam Khan,2483
+iom-fmc,2025-07,border_inflow,Islam Qala - Taybad,640482
+iom-fmc,2025-07,border_inflow,Spin Boldak – Chaman,64251
+iom-fmc,2025-07,border_inflow,Torkham – Bab-i-Pakistan,79243
+iom-fmc,2025-07,border_inflow,Zaranj – Milak,176363
+iom-fmc,2025-07,border_outflow,Abu Nasr Farahi,2337
+iom-fmc,2025-07,border_outflow,Angor ada,4313
+iom-fmc,2025-07,border_outflow,Bahramcha,11288
+iom-fmc,2025-07,border_outflow,Ghulam Khan,3282
+iom-fmc,2025-07,border_outflow,Islam Qala - Taybad,27427
+iom-fmc,2025-07,border_outflow,Spin Boldak – Chaman,56616
+iom-fmc,2025-07,border_outflow,Torkham – Bab-i-Pakistan,71248
+iom-fmc,2025-07,border_outflow,Zaranj – Milak,18212
+iom-fmc,2025-08,border_inflow,Abu Nasr Farahi,2264
+iom-fmc,2025-08,border_inflow,Angor ada,6596
+iom-fmc,2025-08,border_inflow,Bahramcha,11534
+iom-fmc,2025-08,border_inflow,Ghulam Khan,53
+iom-fmc,2025-08,border_inflow,Islam Qala - Taybad,191634
+iom-fmc,2025-08,border_inflow,Spin Boldak – Chaman,73264
+iom-fmc,2025-08,border_inflow,Torkham – Bab-i-Pakistan,163376
+iom-fmc,2025-08,border_inflow,Zaranj – Milak,53946
+iom-fmc,2025-08,border_outflow,Abu Nasr Farahi,2435
+iom-fmc,2025-08,border_outflow,Angor ada,6490
+iom-fmc,2025-08,border_outflow,Bahramcha,9926
+iom-fmc,2025-08,border_outflow,Ghulam Khan,71
+iom-fmc,2025-08,border_outflow,Islam Qala - Taybad,29978
+iom-fmc,2025-08,border_outflow,Spin Boldak – Chaman,51528
+iom-fmc,2025-08,border_outflow,Torkham – Bab-i-Pakistan,80161
+iom-fmc,2025-08,border_outflow,Zaranj – Milak,16200
+iom-fmc,2025-09,border_inflow,Abu Nasr Farahi,1827
+iom-fmc,2025-09,border_inflow,Angor ada,5225
+iom-fmc,2025-09,border_inflow,Bahramcha,19272
+iom-fmc,2025-09,border_inflow,Ghulam Khan,2228
+iom-fmc,2025-09,border_inflow,Islam Qala - Taybad,147721
+iom-fmc,2025-09,border_inflow,Spin Boldak – Chaman,98598
+iom-fmc,2025-09,border_inflow,Torkham – Bab-i-Pakistan,222383
+iom-fmc,2025-09,border_inflow,Zaranj – Milak,46087
+iom-fmc,2025-09,border_outflow,Abu Nasr Farahi,2521
+iom-fmc,2025-09,border_outflow,Angor ada,4398
+iom-fmc,2025-09,border_outflow,Bahramcha,6508
+iom-fmc,2025-09,border_outflow,Ghulam Khan,3085
+iom-fmc,2025-09,border_outflow,Islam Qala - Taybad,35242
+iom-fmc,2025-09,border_outflow,Spin Boldak – Chaman,52819
+iom-fmc,2025-09,border_outflow,Torkham – Bab-i-Pakistan,72821
+iom-fmc,2025-09,border_outflow,Zaranj – Milak,9734
+iom-fmc,2025-10,border_inflow,Abu Nasr Farahi,2414
+iom-fmc,2025-10,border_inflow,Angor ada,411
+iom-fmc,2025-10,border_inflow,Bahramcha,21091
+iom-fmc,2025-10,border_inflow,Ghulam Khan,2589
+iom-fmc,2025-10,border_inflow,Islam Qala - Taybad,91288
+iom-fmc,2025-10,border_inflow,Spin Boldak – Chaman,141792
+iom-fmc,2025-10,border_inflow,Torkham – Bab-i-Pakistan,41814
+iom-fmc,2025-10,border_inflow,Zaranj – Milak,53111
+iom-fmc,2025-10,border_outflow,Abu Nasr Farahi,2198
+iom-fmc,2025-10,border_outflow,Angor ada,68
+iom-fmc,2025-10,border_outflow,Bahramcha,4750
+iom-fmc,2025-10,border_outflow,Ghulam Khan,3735
+iom-fmc,2025-10,border_outflow,Islam Qala - Taybad,30490
+iom-fmc,2025-10,border_outflow,Spin Boldak – Chaman,21057
+iom-fmc,2025-10,border_outflow,Torkham – Bab-i-Pakistan,28715
+iom-fmc,2025-10,border_outflow,Zaranj – Milak,12799
+iom-fmc,2025-11,border_inflow,Abu Nasr Farahi,2927
+iom-fmc,2025-11,border_inflow,Bahramcha,30440
+iom-fmc,2025-11,border_inflow,Islam Qala - Taybad,86478
+iom-fmc,2025-11,border_inflow,Spin Boldak – Chaman,155826
+iom-fmc,2025-11,border_inflow,Torkham – Bab-i-Pakistan,104517
+iom-fmc,2025-11,border_inflow,Zaranj – Milak,62083
+iom-fmc,2025-11,border_outflow,Abu Nasr Farahi,2573
+iom-fmc,2025-11,border_outflow,Bahramcha,3932
+iom-fmc,2025-11,border_outflow,Islam Qala - Taybad,30903
+iom-fmc,2025-11,border_outflow,Torkham – Bab-i-Pakistan,2648
+iom-fmc,2025-11,border_outflow,Zaranj – Milak,17104
+iom-fmc,2025-12,border_inflow,Abu Nasr Farahi,3085
+iom-fmc,2025-12,border_inflow,Bahramcha,13493
+iom-fmc,2025-12,border_inflow,Islam Qala - Taybad,96733
+iom-fmc,2025-12,border_inflow,Spin Boldak – Chaman,38859
+iom-fmc,2025-12,border_inflow,Torkham – Bab-i-Pakistan,83279
+iom-fmc,2025-12,border_inflow,Zaranj – Milak,55091
+iom-fmc,2025-12,border_outflow,Abu Nasr Farahi,2784
+iom-fmc,2025-12,border_outflow,Bahramcha,4424
+iom-fmc,2025-12,border_outflow,Islam Qala - Taybad,35609
+iom-fmc,2025-12,border_outflow,Torkham – Bab-i-Pakistan,3471
+iom-fmc,2025-12,border_outflow,Zaranj – Milak,19660
+iom-fmc,2026-01,border_inflow,Abu Nasr Farahi,2725
+iom-fmc,2026-01,border_inflow,Bahramcha,14937
+iom-fmc,2026-01,border_inflow,Islam Qala - Taybad,73579
+iom-fmc,2026-01,border_inflow,Spin Boldak – Chaman,9859
+iom-fmc,2026-01,border_inflow,Torkham – Bab-i-Pakistan,82147
+iom-fmc,2026-01,border_inflow,Zaranj – Milak,33797
+iom-fmc,2026-01,border_outflow,Abu Nasr Farahi,2843
+iom-fmc,2026-01,border_outflow,Bahramcha,8008
+iom-fmc,2026-01,border_outflow,Islam Qala - Taybad,37895
+iom-fmc,2026-01,border_outflow,Torkham – Bab-i-Pakistan,4319
+iom-fmc,2026-01,border_outflow,Zaranj – Milak,21821
+iom-fmc,2026-02,border_inflow,Abu Nasr Farahi,2859
+iom-fmc,2026-02,border_inflow,Bahramcha,9961
+iom-fmc,2026-02,border_inflow,Islam Qala - Taybad,101781
+iom-fmc,2026-02,border_inflow,Spin Boldak – Chaman,14999
+iom-fmc,2026-02,border_inflow,Torkham – Bab-i-Pakistan,94641
+iom-fmc,2026-02,border_inflow,Zaranj – Milak,55404
+iom-fmc,2026-02,border_outflow,Abu Nasr Farahi,3051
+iom-fmc,2026-02,border_outflow,Bahramcha,7233
+iom-fmc,2026-02,border_outflow,Islam Qala - Taybad,37538
+iom-fmc,2026-02,border_outflow,Torkham – Bab-i-Pakistan,4766
+iom-fmc,2026-02,border_outflow,Zaranj – Milak,24226
+iom-fmc,2026-03,border_inflow,Abu Nasr Farahi,1947
+iom-fmc,2026-03,border_inflow,Angor ada,0
+iom-fmc,2026-03,border_inflow,Bahramcha,4821
+iom-fmc,2026-03,border_inflow,Islam Qala - Taybad,83236
+iom-fmc,2026-03,border_inflow,Spin Boldak – Chaman,13659
+iom-fmc,2026-03,border_inflow,Torkham – Bab-i-Pakistan,215
+iom-fmc,2026-03,border_inflow,Zaranj – Milak,35678
+iom-fmc,2026-03,border_outflow,Abu Nasr Farahi,2028
+iom-fmc,2026-03,border_outflow,Angor ada,0
+iom-fmc,2026-03,border_outflow,Bahramcha,3295
+iom-fmc,2026-03,border_outflow,Islam Qala - Taybad,29198
+iom-fmc,2026-03,border_outflow,Spin Boldak – Chaman,0
+iom-fmc,2026-03,border_outflow,Torkham – Bab-i-Pakistan,0
+iom-fmc,2026-03,border_outflow,Zaranj – Milak,16024
+iom-fmc,2026-04,border_inflow,Abu Nasr Farahi,2836
+iom-fmc,2026-04,border_inflow,Bahramcha,26327
+iom-fmc,2026-04,border_inflow,Islam Qala - Taybad,82656
+iom-fmc,2026-04,border_inflow,Spin Boldak – Chaman,21779
+iom-fmc,2026-04,border_inflow,Torkham – Bab-i-Pakistan,142348
+iom-fmc,2026-04,border_inflow,Zaranj – Milak,54849
+iom-fmc,2026-04,border_outflow,Abu Nasr Farahi,2800
+iom-fmc,2026-04,border_outflow,Bahramcha,7715
+iom-fmc,2026-04,border_outflow,Islam Qala - Taybad,34789
+iom-fmc,2026-04,border_outflow,Spin Boldak – Chaman,0
+iom-fmc,2026-04,border_outflow,Torkham – Bab-i-Pakistan,4445
+iom-fmc,2026-04,border_outflow,Zaranj – Milak,21831
+iom-fmc,2026-05,border_inflow,Abu Nasr Farahi,3025
+iom-fmc,2026-05,border_inflow,Bahramcha,14431
+iom-fmc,2026-05,border_inflow,Islam Qala - Taybad,81650
+iom-fmc,2026-05,border_inflow,Spin Boldak – Chaman,22042
+iom-fmc,2026-05,border_inflow,Torkham – Bab-i-Pakistan,124362
+iom-fmc,2026-05,border_inflow,Zaranj – Milak,62736
+iom-fmc,2026-05,border_outflow,Abu Nasr Farahi,2437
+iom-fmc,2026-05,border_outflow,Bahramcha,11849
+iom-fmc,2026-05,border_outflow,Islam Qala - Taybad,31417
+iom-fmc,2026-05,border_outflow,Spin Boldak – Chaman,1023
+iom-fmc,2026-05,border_outflow,Torkham – Bab-i-Pakistan,4481
+iom-fmc,2026-05,border_outflow,Zaranj – Milak,19676
+iom-fmc,2026-06,border_inflow,Abu Nasr Farahi,2493
+iom-fmc,2026-06,border_inflow,Bahramcha,13664
+iom-fmc,2026-06,border_inflow,Islam Qala - Taybad,63715
+iom-fmc,2026-06,border_inflow,Spin Boldak – Chaman,16763
+iom-fmc,2026-06,border_inflow,Torkham – Bab-i-Pakistan,91594
+iom-fmc,2026-06,border_inflow,Zaranj – Milak,39309
+iom-fmc,2026-06,border_outflow,Abu Nasr Farahi,3168
+iom-fmc,2026-06,border_outflow,Bahramcha,11249
+iom-fmc,2026-06,border_outflow,Islam Qala - Taybad,29736
+iom-fmc,2026-06,border_outflow,Spin Boldak – Chaman,4466
+iom-fmc,2026-06,border_outflow,Torkham – Bab-i-Pakistan,4725
+iom-fmc,2026-06,border_outflow,Zaranj – Milak,17058
+iom-fmc,2026-07,border_inflow,Abu Nasr Farahi,2423
+iom-fmc,2026-07,border_inflow,Bahramcha,14966
+iom-fmc,2026-07,border_inflow,Islam Qala - Taybad,66076
+iom-fmc,2026-07,border_inflow,Spin Boldak – Chaman,24309
+iom-fmc,2026-07,border_inflow,Torkham – Bab-i-Pakistan,98424
+iom-fmc,2026-07,border_inflow,Zaranj – Milak,41450
+iom-fmc,2026-07,border_outflow,Abu Nasr Farahi,3276
+iom-fmc,2026-07,border_outflow,Bahramcha,12027
+iom-fmc,2026-07,border_outflow,Islam Qala - Taybad,40803
+iom-fmc,2026-07,border_outflow,Spin Boldak – Chaman,8915
+iom-fmc,2026-07,border_outflow,Torkham – Bab-i-Pakistan,4247
+iom-fmc,2026-07,border_outflow,Zaranj – Milak,20052
+iom-fmc,2026-08,border_inflow,Abu Nasr Farahi,2933
+iom-fmc,2026-08,border_inflow,Bahramcha,15591
+iom-fmc,2026-08,border_inflow,Islam Qala - Taybad,81769
+iom-fmc,2026-08,border_inflow,Spin Boldak – Chaman,29660
+iom-fmc,2026-08,border_inflow,Torkham – Bab-i-Pakistan,52149
+iom-fmc,2026-08,border_inflow,Zaranj – Milak,41399
+iom-fmc,2026-08,border_outflow,Abu Nasr Farahi,3241
+iom-fmc,2026-08,border_outflow,Bahramcha,13812
+iom-fmc,2026-08,border_outflow,Islam Qala - Taybad,61078
+iom-fmc,2026-08,border_outflow,Spin Boldak – Chaman,13498
+iom-fmc,2026-08,border_outflow,Torkham – Bab-i-Pakistan,4572
+iom-fmc,2026-08,border_outflow,Zaranj – Milak,20893
+iom-fmc,2026-09,border_inflow,Abu Nasr Farahi,3136
+iom-fmc,2026-09,border_inflow,Bahramcha,14451
+iom-fmc,2026-09,border_inflow,Islam Qala - Taybad,83074
+iom-fmc,2026-09,border_inflow,Spin Boldak – Chaman,29457
+iom-fmc,2026-09,border_inflow,Torkham – Bab-i-Pakistan,23979
+iom-fmc,2026-09,border_inflow,Zaranj – Milak,57828
+iom-fmc,2026-09,border_outflow,Abu Nasr Farahi,3502
+iom-fmc,2026-09,border_outflow,Bahramcha,12960
+iom-fmc,2026-09,border_outflow,Islam Qala - Taybad,43019
+iom-fmc,2026-09,border_outflow,Spin Boldak – Chaman,7284
+iom-fmc,2026-09,border_outflow,Torkham – Bab-i-Pakistan,1613
+iom-fmc,2026-09,border_outflow,Zaranj – Milak,20426
+iom-fmc,2026-10,border_inflow,Abu Nasr Farahi,3041
+iom-fmc,2026-10,border_inflow,Bahramcha,14265
+iom-fmc,2026-10,border_inflow,Islam Qala - Taybad,87460
+iom-fmc,2026-10,border_inflow,Spin Boldak – Chaman,33267
+iom-fmc,2026-10,border_inflow,Torkham – Bab-i-Pakistan,13241
+iom-fmc,2026-10,border_inflow,Zaranj – Milak,61964
+iom-fmc,2026-10,border_outflow,Abu Nasr Farahi,3108
+iom-fmc,2026-10,border_outflow,Bahramcha,12688
+iom-fmc,2026-10,border_outflow,Islam Qala - Taybad,43863
+iom-fmc,2026-10,border_outflow,Spin Boldak – Chaman,8211
+iom-fmc,2026-10,border_outflow,Torkham – Bab-i-Pakistan,604
+iom-fmc,2026-10,border_outflow,Zaranj – Milak,20727
+iom-fmc,2026-11,border_inflow,Abu Nasr Farahi,807
+iom-fmc,2026-11,border_inflow,Bahramcha,3478
+iom-fmc,2026-11,border_inflow,Islam Qala - Taybad,18210
+iom-fmc,2026-11,border_inflow,Spin Boldak – Chaman,8188
+iom-fmc,2026-11,border_inflow,Torkham – Bab-i-Pakistan,3357
+iom-fmc,2026-11,border_inflow,Zaranj – Milak,12048
+iom-fmc,2026-11,border_outflow,Abu Nasr Farahi,868
+iom-fmc,2026-11,border_outflow,Bahramcha,3077
+iom-fmc,2026-11,border_outflow,Islam Qala - Taybad,12862
+iom-fmc,2026-11,border_outflow,Spin Boldak – Chaman,2714
+iom-fmc,2026-11,border_outflow,Torkham – Bab-i-Pakistan,141
+iom-fmc,2026-11,border_outflow,Zaranj – Milak,4821

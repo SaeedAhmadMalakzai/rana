@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Workspace home · ReliefLedger</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2747D1;text-decoration:none}a:hover{color:#1A2F99;text-decoration:underline}
+</style>
+</helmet>
+<div style="font-family: Geist, system-ui, sans-serif; color: #0F1217; background: #FFFFFF; display: flex; flex-wrap: wrap; align-items: stretch; font-variant-numeric: tabular-nums; min-height: 1200px;">
+  <div style="flex: 1 1 248px; max-width: 248px; min-width: 248px;">
+    <dc-import name="WorkspaceNav" active="home" mode="ngo" hint-size="248px,900px"></dc-import>
+  </div>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 32px 40px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px; max-width: 1192px;">
+
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 13px; color: #6B727C;">Friday 12 September 2025</span>
+        <h1 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.03em;">Good afternoon, Farida</h1>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <a href="W11-BulkUpload.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid #D5D8DD; border-radius: 6px; color: #0F1217; font-size: 14px; font-weight: 500;">Upload a sheet</a>
+        <a href="W09-Pledge.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid #D5D8DD; border-radius: 6px; color: #0F1217; font-size: 14px; font-weight: 500;">Promise items</a>
+        <a href="W10-ReportDistribution.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 6px; background: #0F1217; color: #FFFFFF; font-size: 14px; font-weight: 500;">Report a distribution</a>
+      </div>
+    </div>
+
+    <section aria-label="This week" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border-top: 1px solid #0F1217; border-bottom: 1px solid #E4E6EA;">
+      <sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+        <div style="padding: 16px 20px 16px 0; display: flex; flex-direction: column; gap: 4px;">
+          <span style="{{s.valueStyle}}">{{s.value}}</span>
+          <span style="font-size: 13px; color: #4B525C;">{{s.label}}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">Needs your attention</h2>
+        <span style="font-size: 13px; color: #4B525C;">4 items</span>
+      </div>
+      <ol style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #E4E6EA;">
+        <sc-for list="{{todo}}" as="t" hint-placeholder-count="4">
+          <li style="display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid #E4E6EA;">
+            <span style="{{t.dot}}" aria-hidden="true"></span>
+            <span style="display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-size: 14px; font-weight: 600;">{{t.title}}</span>
+              <span style="font-size: 13px; color: #4B525C; line-height: 1.5;">{{t.detail}}</span>
+            </span>
+            <a href="{{t.href}}" style="display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; color: #0F1217; font-size: 13px; font-weight: 500; white-space: nowrap;">{{t.action}}</a>
+          </li>
+        </sc-for>
+      </ol>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">Our open promises</h2>
+        <a href="W12-Ledger.dc.html" style="font-size: 13px;">All promises</a>
+      </div>
+      <div style="overflow-x: auto; border-top: 1px solid #0F1217;">
+        <div style="min-width: 760px; font-size: 14px;">
+          <div style="display: grid; grid-template-columns: minmax(200px, 1.4fr) minmax(150px, 1fr) 110px minmax(160px, 1.2fr) 120px; background: #F5F6F8; font-size: 12px; font-weight: 600; color: #4B525C;">
+            <span style="padding: 10px 12px;">Item</span><span style="padding: 10px 12px;">Where</span><span style="padding: 10px 12px; text-align: right;">Promised</span><span style="padding: 10px 12px;">Delivered so far</span><span style="padding: 10px 12px;">Due</span>
+          </div>
+          <sc-for list="{{promises}}" as="p" hint-placeholder-count="3">
+            <div style="display: grid; grid-template-columns: minmax(200px, 1.4fr) minmax(150px, 1fr) 110px minmax(160px, 1.2fr) 120px; align-items: center; border-bottom: 1px solid #E4E6EA;">
+              <span style="padding: 12px; display: flex; align-items: center; gap: 10px;"><dc-import name="ItemIcon" kind="{{p.icon}}" size="20" color="#0F1217" hint-size="20px,20px"></dc-import>{{p.item}}</span>
+              <span style="padding: 12px; color: #3A414A;">{{p.where}}</span>
+              <span style="padding: 12px; text-align: right; font-weight: 500;">{{p.qty}}</span>
+              <span style="padding: 12px; display: flex; align-items: center; gap: 10px;">
+                <span style="flex: 1; height: 8px; background: repeating-linear-gradient(135deg,#2747D1 0 1.5px,#C9D2F7 1.5px 4px); display: flex;"><span style="{{p.bar}}"></span></span>
+                <span style="font-size: 12px; color: #4B525C; width: 36px; text-align: right;">{{p.pct}}</span>
+              </span>
+              <span style="{{p.dueStyle}}">{{p.due}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 40px;">
+      <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px;">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">Gaps where we already work</h2>
+        <p style="margin: 0; font-size: 13px; color: #4B525C;">Noorgal and Chawkay, Kunar. Missing after all promises.</p>
+        <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #E4E6EA;">
+          <sc-for list="{{gaps}}" as="g" hint-placeholder-count="5">
+            <li style="display: grid; grid-template-columns: 24px minmax(0, 1fr) 80px 120px; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid #E4E6EA; font-size: 14px;">
+              <dc-import name="ItemIcon" kind="{{g.icon}}" size="20" color="#0F1217" hint-size="20px,20px"></dc-import>
+              <span><strong style="font-weight: 600;">{{g.item}}</strong> · {{g.place}}</span>
+              <span style="text-align: right; font-weight: 600; color: #B5320C;">{{g.gap}}</span>
+              <span style="display: flex; height: 8px; background: #E8471C;"><span style="{{g.d}}"></span><span style="{{g.p}}"></span></span>
+            </li>
+          </sc-for>
+        </ul>
+        <a href="W09-Pledge.dc.html" style="font-size: 14px; font-weight: 500;">Promise to cover one of these</a>
+      </div>
+
+      <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px;">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em;">Our active responses</h2>
+        <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #E4E6EA;">
+          <sc-for list="{{responses}}" as="r" hint-placeholder-count="2">
+            <li style="display: flex; flex-direction: column; gap: 6px; padding: 14px 0; border-bottom: 1px solid #E4E6EA;">
+              <span style="display: flex; justify-content: space-between; gap: 12px;"><a href="W02-Emergency.dc.html" style="font-size: 15px; font-weight: 600; color: #0F1217;">{{r.name}}</a><span style="font-size: 12px; color: #6B727C;">{{r.day}}</span></span>
+              <span style="font-size: 13px; color: #4B525C;">{{r.detail}}</span>
+            </li>
+          </sc-for>
+        </ul>
+        <h3 style="margin: 12px 0 0; font-size: 15px; font-weight: 600;">Feedback on our entries</h3>
+        <ul style="list-style: none; margin: 0; padding: 0;">
+          <sc-for list="{{feedback}}" as="f" hint-placeholder-count="3">
+            <li style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 8px 0; font-size: 13px; line-height: 1.5;">
+              <span style="{{f.tagStyle}}">{{f.tag}}</span>
+              <span style="color: #3A414A;">{{f.text}}</span>
+            </li>
+          </sc-for>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const fmt = (n) => n.toLocaleString('en-US');
+    const stats = [
+      { value: '2,940', label: 'Families reached this response' },
+      { value: '41', label: 'Ledger entries we submitted' },
+      { value: '3', label: 'Open promises (450 items)' },
+      { value: '1', label: 'Entry disputed', red: true },
+    ].map((s) => ({ ...s, valueStyle: 'font-size:28px;font-weight:600;letter-spacing:-0.02em;' + (s.red ? 'color:#B5320C;' : '') }));
+
+    const dot = (c) => 'width:8px;height:8px;border-radius:4px;background:' + c + ';';
+    const todo = [
+      { title: 'Disputed: 90 food baskets, Aridesh, Chawkay (10 Sep)', detail: 'Kunar Valley Development Org. reports the same 90 families on the same day. The cluster asks both of you to check the signed lists.', action: 'Open dispute', href: 'W12-Ledger.dc.html', dot: dot('#C2380F') },
+      { title: 'Promise due tomorrow: 200 family tents, Mazar Dara, Noorgal', detail: '120 delivered on 12 Sep. Report the other 80 or move the date.', action: 'Report delivery', href: 'W10-ReportDistribution.dc.html', dot: dot('#EE7246') },
+      { title: '3 entries waiting in the field outbox', detail: 'Sent from Hamid’s phone without signal on 11 Sep. They upload when the phone reconnects.', action: 'See entries', href: 'W12-Ledger.dc.html', dot: dot('#6B727C') },
+      { title: 'Add the signed list for 230 blankets, Chawkay', detail: 'With a scanned list this entry moves from level 1 to level 3.', action: 'Add evidence', href: 'W10-ReportDistribution.dc.html', dot: dot('#2747D1') },
+    ];
+
+    const due = (late) => 'padding:12px;font-size:13px;' + (late ? 'color:#B5320C;font-weight:600;' : 'color:#3A414A;');
+    const promises = [
+      { icon: 'tent', item: 'Family tents', where: 'Mazar Dara, Noorgal', qty: '200', done: 120, due: 'Tomorrow', late: true },
+      { icon: 'food', item: 'Food baskets, 1 month', where: 'Noorgal (4 villages)', qty: '150', done: 0, due: '18 Sep' },
+      { icon: 'blanket', item: 'Blankets', where: 'Chawkay', qty: '100', done: 40, due: '20 Sep' },
+    ].map((p) => {
+      const pct = Math.round(100 * p.done / parseInt(p.qty, 10));
+      return { ...p, pct: pct + '%', bar: 'width:' + pct + '%;background:#2747D1;', dueStyle: due(p.late) };
+    });
+
+    const g = (icon, item, place, need, del, pro) => {
+      const gap = need - del - pro;
+      return { icon, item, place, gap: fmt(gap), d: 'width:' + (100 * del / need).toFixed(1) + '%;background:#2747D1;', p: 'width:' + (100 * pro / need).toFixed(1) + '%;background:repeating-linear-gradient(135deg,#2747D1 0 1.5px,#C9D2F7 1.5px 4px);' };
+    };
+    const gaps = [
+      g('cash', 'Cash', 'Noorgal', 4551, 315, 79),
+      g('tent', 'Family tents', 'Noorgal', 4551, 1373, 171),
+      g('hygiene', 'Hygiene kits', 'Noorgal', 4551, 1859, 65),
+      g('kit', 'Shelter repair kits', 'Chawkay', 816, 377, 25),
+      g('tent', 'Family tents', 'Chawkay', 1047, 517, 111),
+    ];
+
+    const responses = [
+      { name: 'Kunar–Nangarhar earthquake', day: 'Day 12', detail: 'We report tents and food in Noorgal and Chawkay · 38 entries' },
+      { name: 'Eastern flash floods, August 2025', day: 'Day 27', detail: 'Food in Nangarhar · 3 entries · closing 30 Sep' },
+    ];
+    const tg = (bg, fg) => 'justify-self:start;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;font-size:12px;font-weight:500;background:' + bg + ';color:' + fg + ';';
+    const feedback = [
+      { tag: 'Verified L3', tagStyle: tg('#DCE2FB', '#1A2F99'), text: '120 family tents, Mazar Dara: signed list matches, checked by Shelter Cluster East.' },
+      { tag: 'Disputed', tagStyle: tg('#FCE1D4', '#8F2709'), text: '90 food baskets, Aridesh: possible double count with another organisation.' },
+      { tag: 'Question', tagStyle: tg('#F0F1F4', '#3A414A'), text: '650 blankets, Chawkay: is this 650 blankets or 650 families?' },
+    ];
+    return { stats, todo, promises, gaps, responses, feedback };
+  }
+}
+</script>
+</body>
+</html>

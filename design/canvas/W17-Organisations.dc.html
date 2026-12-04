@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Organisation registry · ReliefLedger</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2747D1;text-decoration:none}a:hover{color:#1A2F99;text-decoration:underline}
+</style>
+</helmet>
+<div style="font-family: Geist, system-ui, sans-serif; color: #0F1217; background: #FFFFFF; font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; min-height: 1200px;">
+  <div style="flex: 1 1 248px; max-width: 248px;">
+    <dc-import name="WorkspaceNav" active="orgs" mode="coord" hint-size="248px,900px"></dc-import>
+  </div>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 40px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px; max-width: 1192px;">
+
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 13px; color: #6B727C;">Coordination / Organisations</span>
+        <h1 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.025em;">Organisation registry</h1>
+        <p style="margin: 0; font-size: 14px; color: #4B525C; max-width: 720px; line-height: 1.55;">312 organisations. The list was seeded from ten years of OCHA “who does what where” reports; each one claims its own record when it joins.</p>
+      </div>
+      <button type="button" style="height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: #0F1217; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 500;">Invite an organisation</button>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 10px;">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600;">Waiting to join · 4</h2>
+        <span style="font-size: 13px; color: #4B525C;">Checked against the Ministry of Economy NGO register and ACBAR membership</span>
+      </div>
+      <div style="border-top: 1px solid #0F1217;">
+        <sc-for list="{{requests}}" as="r" hint-placeholder-count="4">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 14px 0; border-bottom: 1px solid #E4E6EA;">
+            <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 3px;">
+              <span style="font-size: 15px; font-weight: 600;">{{r.name}}</span>
+              <span style="font-size: 13px; color: #4B525C;">{{r.type}} · {{r.where}} · requested by {{r.person}}, {{r.when}}</span>
+            </div>
+            <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 3px; font-size: 13px;">
+              <span style="{{r.regStyle}}">{{r.reg}}</span>
+              <span style="color: #4B525C;">{{r.match}}</span>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" style="height: 36px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500; color: #0F1217;">Reject</button>
+              <button type="button" style="{{r.approveStyle}}">{{r.approve}}</button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600;">Same organisation, different spellings · 37 groups</h2>
+        <a href="#merge" style="font-size: 13px;">How matching works</a>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #4B525C; line-height: 1.55; max-width: 780px;">Old 3W reports spell names many ways. Merging joins their history under one record; the old spellings stay searchable.</p>
+      <div id="merge" style="border-top: 1px solid #0F1217;">
+        <div style="display: grid; grid-template-columns: 28px minmax(0, 1.6fr) minmax(0, 1fr) 90px; gap: 0 12px; background: #F5F6F8; font-size: 12px; font-weight: 600; color: #4B525C; padding: 9px 0;">
+          <span></span><span>Spelling found</span><span>Seen in</span><span style="text-align: right;">Rows</span>
+        </div>
+        <sc-for list="{{variants}}" as="v" hint-placeholder-count="4">
+          <label style="display: grid; grid-template-columns: 28px minmax(0, 1.6fr) minmax(0, 1fr) 90px; gap: 0 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #E4E6EA; cursor: pointer; font-size: 14px;">
+            <input type="radio" name="keep" checked="{{v.keep}}" aria-label="Keep {{v.name}} as the main name" style="width: 16px; height: 16px; accent-color: #2747D1;">
+            <span style="font-weight: 500;">{{v.name}}<span style="{{v.noteStyle}}">{{v.note}}</span></span>
+            <span style="font-size: 13px; color: #4B525C;">{{v.seen}}</span>
+            <span style="text-align: right; font-size: 13px;">{{v.rows}}</span>
+          </label>
+        </sc-for>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px;">
+          <span style="font-size: 13px; color: #4B525C;">Match: 94% name similarity, same provinces, same sectors. Group 1 of 37.</span>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" style="height: 36px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500; color: #0F1217;">Not the same</button>
+            <button type="button" style="height: 36px; padding: 0 12px; border: 0; border-radius: 6px; background: #0F1217; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500;">Merge 3 into one</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 600;">All organisations</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <label style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid #D5D8DD; border-radius: 6px; width: 240px; box-sizing: border-box; color: #6B727C;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM15.5 15.5 20 20"></path></svg>
+            <input type="search" placeholder="Search organisations" aria-label="Search organisations" style="border: 0; outline: 0; font: inherit; font-size: 14px; color: #0F1217; width: 100%; background: transparent;">
+          </label>
+          <select aria-label="Type" style="height: 36px; padding: 0 10px; border: 1px solid #D5D8DD; border-radius: 6px; font: inherit; font-size: 13px; background: #FFFFFF; color: #0F1217;"><option>All types</option><option>National NGO</option><option>International NGO</option><option>UN agency</option><option>Red Crescent</option></select>
+          <select aria-label="Status" style="height: 36px; padding: 0 10px; border: 1px solid #D5D8DD; border-radius: 6px; font: inherit; font-size: 13px; background: #FFFFFF; color: #0F1217;"><option>Members and seeded</option><option>Members only</option></select>
+        </div>
+      </div>
+      <div style="overflow-x: auto; border-top: 1px solid #0F1217;">
+        <div style="min-width: 960px; font-size: 13px;">
+          <div style="display: grid; grid-template-columns: minmax(220px, 1.6fr) 130px 120px minmax(150px, 1.1fr) minmax(130px, 1fr) 100px 150px; background: #F5F6F8; font-size: 12px; font-weight: 600; color: #4B525C;">
+            <span style="padding: 9px 10px;">Organisation</span><span style="padding: 9px 10px;">Registration</span><span style="padding: 9px 10px;">Type</span><span style="padding: 9px 10px;">Sectors</span><span style="padding: 9px 10px;">Provinces</span><span style="padding: 9px 10px;">Member since</span><span style="padding: 9px 10px;">Reporting quality</span>
+          </div>
+          <sc-for list="{{orgs}}" as="o" hint-placeholder-count="8">
+            <div style="display: grid; grid-template-columns: minmax(220px, 1.6fr) 130px 120px minmax(150px, 1.1fr) minmax(130px, 1fr) 100px 150px; align-items: center; border-bottom: 1px solid #E4E6EA;">
+              <span style="padding: 10px; font-weight: 500;"><a href="W04-Organisation.dc.html" style="color: #0F1217;">{{o.name}}</a></span>
+              <span style="padding: 10px; font-family: 'Geist Mono', monospace; font-size: 12px; color: #4B525C;">{{o.reg}}</span>
+              <span style="padding: 10px; color: #3A414A;">{{o.type}}</span>
+              <span style="padding: 10px; color: #3A414A;">{{o.sectors}}</span>
+              <span style="padding: 10px; color: #3A414A;">{{o.provinces}}</span>
+              <span style="padding: 10px; color: #4B525C;">{{o.since}}</span>
+              <span style="padding: 10px; display: flex; align-items: center; gap: 8px;">
+                <span style="display: inline-flex; width: 60px; height: 6px; background: #E4E6EA;" aria-hidden="true"><span style="{{o.barStyle}}"></span></span>
+                <span style="{{o.qStyle}}">{{o.quality}}</span>
+              </span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <span style="font-size: 12px; color: #6B727C;">Reporting quality = share of entries verified at level 2 or above in the last 90 days. Seeded = in old 3W reports, has not joined yet. Organisation names here are illustrative.</span>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const btn = 'height:36px;padding:0 12px;border-radius:6px;font:inherit;font-size:13px;font-weight:500;';
+    const dark = btn + 'border:0;background:#0F1217;color:#FFFFFF;';
+    const light = btn + 'border:1px solid #D5D8DD;background:#FFFFFF;color:#0F1217;';
+    const requests = [
+      { name: 'Asmar Women’s Development Network', type: 'National NGO', where: 'Kunar', person: 'R. Safi', when: '2 h ago', reg: 'Found in Ministry of Economy register', ok: true, match: 'Seen in 3W reports 2019–2024 as “Asmar Women Dev. Network”', approve: 'Approve and link history' },
+      { name: 'Eastern Mountain Relief', type: 'National NGO', where: 'Nangarhar, Laghman', person: 'A. Wardak', when: 'yesterday', reg: 'Registration number not found', ok: false, match: 'No 3W history. Ask for the licence scan.', approve: 'Ask for licence' },
+      { name: 'Alpine Relief Network', type: 'International NGO', where: 'Kunar', person: 'J. Holm', when: 'yesterday', reg: 'Found in ACBAR member list', ok: true, match: 'New to Afghanistan in 2025', approve: 'Approve' },
+      { name: 'Kunar Youth Volunteers', type: 'Community group', where: 'Kunar', person: 'S. Momand', when: '3 days ago', reg: 'Not a registered NGO', ok: false, match: 'Can report only through a member partner', approve: 'Link to a partner' },
+    ].map((r) => ({ ...r, regStyle: r.ok ? 'color:#1A2F99;font-weight:500;' : 'color:#B5320C;font-weight:500;', approveStyle: r.ok ? dark : light }));
+    const variants = [
+      { name: 'Hindu Kush Relief Committee', note: ' · claimed record, member', keep: true, seen: '3W 2021–2025, ReliefLedger', rows: '214' },
+      { name: 'Hindukush Relief Comittee (HKRC)', note: '', keep: false, seen: '3W 2016–2020', rows: '88' },
+      { name: 'H.K.R.C.', note: '', keep: false, seen: '3W Q2 2018, Q3 2018', rows: '12' },
+      { name: 'Hindu Kush Relief Commitee - Kunar office', note: '', keep: false, seen: '3W Q1 2022', rows: '6' },
+    ].map((v) => ({ ...v, noteStyle: 'font-weight:400;font-size:12px;color:#1A2F99;' }));
+    const q = (n) => n >= 75 ? 'font-size:13px;font-weight:500;color:#1A2F99;' : n >= 50 ? 'font-size:13px;font-weight:500;color:#0F1217;' : 'font-size:13px;font-weight:500;color:#B5320C;';
+    const orgs = [
+      ['Northlight Aid International', 'INGO-1187', 'International NGO', 'WASH, NFI', '9 provinces', 'Mar 2025', 82],
+      ['Hindu Kush Relief Committee', 'NGO-2231', 'National NGO', 'Shelter, Food', 'Kunar, Nuristan', 'Mar 2025', 91],
+      ['Kunar Valley Development Org.', 'NGO-1450', 'National NGO', 'Food, NFI', 'Kunar', 'Apr 2025', 77],
+      ['Pamir Health Trust', 'INGO-0962', 'International NGO', 'Health, WASH', '6 provinces', 'Mar 2025', 68],
+      ['Global Shelter Partners', 'INGO-1302', 'International NGO', 'Shelter', '12 provinces', 'May 2025', 95],
+      ['Spin Ghar Community Foundation', 'NGO-3018', 'National NGO', 'Shelter, Cash', 'Nangarhar', 'Aug 2025', 41],
+      ['Laghman Rural Support', 'NGO-2774', 'National NGO', 'Food, Livelihoods', 'Laghman', 'seeded', 0],
+      ['Eastern Water Alliance', 'NGO-1999', 'National NGO', 'WASH', 'Nangarhar, Kunar', 'seeded', 0],
+    ].map(([name, reg, type, sectors, provinces, since, n]) => ({
+      name, reg, type, sectors, provinces, since,
+      quality: since === 'seeded' ? 'not joined' : n + '%',
+      qStyle: since === 'seeded' ? 'font-size:13px;color:#6B727C;' : q(n),
+      barStyle: 'display:block;height:6px;width:' + n + '%;background:' + (n >= 50 ? '#2747D1' : '#E8471C') + ';',
+    }));
+    return { requests, variants, orgs };
+  }
+}
+</script>
+</body>
+</html>

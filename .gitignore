@@ -1,0 +1,39 @@
+# data: raw downloads are large and re-downloadable. The hand-written index and the item catalogue are kept.
+data/0*/*
+!data/0*/README.md
+!data/00_catalog/data_requirements.csv
+!data/00_catalog/download_manifest.csv
+!data/00_catalog/external_sources.csv
+!data/09_standards_and_items/item_catalogue_draft.csv
+raw_api/
+# secrets and local env
+.env
+.env.*
+!.env.example
+!.env.deploy.example
+# build output
+node_modules/
+.next/
+.next-public/
+dist/
+coverage/
+*.log
+.DS_Store
+.idea/
+# uploads stored by the API in dev
+apps/api/storage/
+# generated screenshots and test output
+apps/*/screenshots/
+test-results/
+playwright-report/
+__pycache__/
+*.tsbuildinfo
+# local database backups
+backups/
+*.dump
+# Next.js extra build folders (public preview, checks)
+.next-*/
+# private notes and the full work log (never published)
+private/
+# local Vercel links
+.vercel/

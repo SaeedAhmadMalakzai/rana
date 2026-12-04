@@ -1,0 +1,54 @@
+/* Direction B footer (3 Dec 2026): a flat wash field under a hairline, no boxes. */
+.footer {
+  margin-top: 72px;
+  border-top: 1px solid var(--rule);
+  background: var(--wash);
+}
+.inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 32px var(--page-pad) 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 64px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--graphite);
+}
+.about {
+  flex: 1 1 360px;
+  max-width: 560px;
+  display: grid;
+  gap: 10px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+}
+.links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(140px, auto));
+  gap: 8px 40px;
+  align-content: start;
+}
+/* Footer links stand beside grey text: underlined, because colour alone does not set them apart (WCAG 1.4.1). */
+.inner a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .inner {
+    padding: 28px 16px 36px;
+  }
+  .links {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 24px;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+}

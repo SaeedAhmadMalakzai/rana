@@ -1,0 +1,14 @@
+item_code,name_en,name_ps,name_fa,sector,unit,covers,duration,default_need_rule,standard_basis,status
+FOOD-BASKET-1M,Food basket (1 month),,,Food security,basket,household,per month,1 per affected household per month,Contents set by FSAC; Sphere 2100 kcal/person/day,draft - copy FSAC basket contents
+FOOD-RTE-3D,Ready-to-eat food (3 days),,,Food security,pack,household,one-off,1 per displaced household in first 72 h,,draft
+SHL-TENT-FAM,Family tent,,,Shelter,tent,household,one-off,1 per household with destroyed house,Sphere 3.5 m2 covered space per person,draft - copy ES-NFI tent spec
+SHL-ESK,Emergency shelter kit,,,Shelter,kit,household,one-off,1 per household with damaged house,,draft - copy ES-NFI kit contents
+NFI-BLANKET,Blanket,,,Shelter/NFI,blanket,person,one-off,set per season by cluster lead,,draft
+NFI-WINTER-KIT,Winter clothing kit,,,Shelter/NFI,kit,person,one-off (winter),1 per person in destroyed house Nov-Mar,,draft
+NFI-BOOTS,Winter boots,,,Shelter/NFI,pair,person,one-off (winter),1 per person in destroyed house Nov-Mar,,draft
+WINT-HEAT-1M,Heating fuel or stove (1 month),,,Winterization,household-month,household,per month,1 per affected household Nov-Mar,ES-NFI winterization package,draft
+WASH-HYG-KIT,Hygiene kit,,,WASH,kit,household,per month,1 per affected household per month,,draft - copy WASH cluster kit contents
+WASH-WATER,Safe water,,,WASH,litre per day,person,per day,15 litres per person per day,Sphere minimum,draft
+WASH-LATRINE,Latrine,,,WASH,latrine,20 people,one-off,1 per 20 people in camps,Sphere,draft
+HLTH-MHT-CONSULT,Mobile health team consultation,,,Health,consultation,person,service,tracked as service not a gap,,draft
+CASH-MPC,Multi-purpose cash,,,Cash,AFN (whole afghani),household,per month,value from CVWG minimum expenditure basket,CVWG MEB,draft - copy MEB value

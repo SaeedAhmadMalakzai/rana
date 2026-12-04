@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Verification queue · ReliefLedger</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2747D1;text-decoration:none}a:hover{color:#1A2F99;text-decoration:underline}
+</style>
+</helmet>
+<div style="font-family: Geist, system-ui, sans-serif; color: #0F1217; background: #FFFFFF; font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; min-height: 1200px;">
+  <div style="flex: 1 1 248px; max-width: 248px;">
+    <dc-import name="WorkspaceNav" active="verification" mode="coord" hint-size="248px,900px"></dc-import>
+  </div>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 40px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; max-width: 1192px;">
+
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 13px; color: #6B727C;">Kunar–Nangarhar earthquake / Verification</span>
+        <h1 style="margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.025em;">Verification queue</h1>
+        <p style="margin: 0; font-size: 14px; color: #4B525C; max-width: 700px; line-height: 1.55;">Entries show on the public page straight away as “self-reported”. Checking the evidence raises the level. A dispute stays visible with its reason until it is resolved.</p>
+      </div>
+      <div role="group" aria-label="Filter" style="display: flex; flex-wrap: wrap; gap: 6px;">
+        <button type="button" aria-pressed="true" style="height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #0F1217; background: #0F1217; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500;">Waiting · 23</button>
+        <button type="button" aria-pressed="false" style="height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #D5D8DD; background: #FFFFFF; color: #0F1217; font: inherit; font-size: 13px;">Flagged by checks · 6</button>
+        <button type="button" aria-pressed="false" style="height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #D5D8DD; background: #FFFFFF; color: #0F1217; font: inherit; font-size: 13px;">Disputed · 2</button>
+        <button type="button" aria-pressed="false" style="height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #D5D8DD; background: #FFFFFF; color: #0F1217; font: inherit; font-size: 13px;">Done today · 41</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid #0F1217; align-items: stretch;">
+      <ol aria-label="Entries waiting" style="flex: 1 1 340px; min-width: 0; max-width: 400px; margin: 0; padding: 0; list-style: none; border-right: 1px solid #E4E6EA;">
+        <sc-for list="{{queue}}" as="q" hint-placeholder-count="7">
+          <li style="{{q.rowStyle}}">
+            <a href="#detail" style="display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; color: #0F1217; text-decoration: none;">
+              <dc-import name="ItemIcon" kind="{{q.icon}}" size="20" color="#0F1217" hint-size="20px,20px"></dc-import>
+              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0;">
+                <span style="font-size: 14px; font-weight: 600;">{{q.what}}</span>
+                <span style="font-size: 13px; color: #3A414A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{q.org}} · {{q.where}}</span>
+                <span style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #6B727C;"><span>{{q.when}}</span><span style="{{q.flagStyle}}">{{q.flag}}</span></span>
+              </span>
+            </a>
+          </li>
+        </sc-for>
+      </ol>
+
+      <section id="detail" aria-label="Entry detail" style="flex: 999 1 460px; min-width: 0; padding: 22px 0 0 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px;">
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B727C;">ENTRY RL-25-000287 · DISTRIBUTION</span>
+          <h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">120 family tents delivered in Mazar Dara, Noorgal</h2>
+          <span style="font-size: 14px; color: #4B525C;">Hindu Kush Relief Committee · reported 12 Sep 2025, 13:52 from the Android app · 120 households · distribution date 12 Sep</span>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 13px; font-weight: 600;">Evidence</span>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;">
+            <sc-for list="{{evidence}}" as="e" hint-placeholder-count="4">
+              <figure style="margin: 0; display: flex; flex-direction: column; gap: 6px;">
+                <span style="display: flex; align-items: center; justify-content: center; height: 108px; background: #E4E6EA; color: #4B525C;">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5h4l1.5-2h6l1.5 2h4v11h-17zM12 10a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"></path></svg>
+                </span>
+                <figcaption style="font-size: 12px; color: #4B525C; line-height: 1.4;">{{e.label}}<span style="display: block; color: #6B727C;">{{e.meta}}</span></figcaption>
+              </figure>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <span style="font-size: 13px; font-weight: 600;">Automatic checks</span>
+          <ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #E4E6EA;">
+            <sc-for list="{{checks}}" as="c" hint-placeholder-count="5">
+              <li style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid #E4E6EA; align-items: start;">
+                <sc-if value="{{c.ok}}" hint-placeholder-val="{{true}}">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2747D1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Passed"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+                </sc-if>
+                <sc-if value="{{c.warn}}" hint-placeholder-val="{{false}}">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B5320C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Needs a look"><path d="M12 4.5 21 19.5H3zM12 10v4.5M12 17v.5"></path></svg>
+                </sc-if>
+                <span style="display: flex; flex-direction: column; gap: 2px;">
+                  <span style="font-size: 14px; font-weight: 500;">{{c.name}}</span>
+                  <span style="font-size: 13px; color: #4B525C; line-height: 1.5;">{{c.detail}}</span>
+                </span>
+              </li>
+            </sc-for>
+          </ul>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 28px; border-top: 1px solid #0F1217; padding-top: 18px;">
+          <fieldset style="flex: 1 1 260px; border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px;">
+            <legend style="font-size: 13px; font-weight: 600; padding: 0 0 8px;">Decision</legend>
+            <sc-for list="{{levels}}" as="l" hint-placeholder-count="4">
+              <label style="display: grid; grid-template-columns: 20px 36px minmax(0, 1fr); gap: 8px; align-items: center; font-size: 14px; cursor: pointer;">
+                <input type="radio" name="lvl" checked="{{l.on}}" style="width: 16px; height: 16px; accent-color: #2747D1;">
+                <span style="display: inline-flex; gap: 2px;" aria-hidden="true"><sc-for list="{{l.pips}}" as="p" hint-placeholder-count="4"><span style="{{p}}"></span></sc-for></span>
+                <span>{{l.name}}</span>
+              </label>
+            </sc-for>
+          </fieldset>
+          <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 10px;">
+            <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600;">Note to the organisation
+              <textarea rows="3" style="padding: 10px; border: 1px solid #D5D8DD; border-radius: 6px; font: inherit; font-size: 14px; color: #0F1217; resize: vertical;">Please confirm the 14 households also listed by Global Shelter Partners on 11 Sep received tents only once.</textarea>
+            </label>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <button type="button" style="height: 40px; padding: 0 14px; border: 1px solid #F7B394; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 500; color: #B5320C;">Dispute…</button>
+              <button type="button" style="height: 40px; padding: 0 14px; border: 1px solid #D5D8DD; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 500; color: #0F1217;">Ask for more</button>
+              <button type="button" style="height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: #0F1217; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 500;">Verify at level 3</button>
+            </div>
+            <span style="font-size: 12px; color: #6B727C;">Dispute reasons: count differs from list · wrong place · duplicate · evidence unclear · other.</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const flag = (kind) => kind === 'warn' ? 'color:#B5320C;font-weight:500;' : kind === 'ok' ? 'color:#1A2F99;' : 'color:#6B727C;';
+    const row = 'padding:14px 16px 14px 0;border-bottom:1px solid #E4E6EA;';
+    const queue = [
+      { icon: 'tent', what: '120 family tents', org: 'Hindu Kush Relief Committee', where: 'Mazar Dara, Noorgal', when: '12 Sep 13:52', flag: 'Possible duplicate', k: 'warn', sel: true },
+      { icon: 'hygiene', what: '400 hygiene kits', org: 'Northlight Aid International', where: 'Diwagal, Chawkay', when: '12 Sep 11:10', flag: 'All checks passed', k: 'ok' },
+      { icon: 'food', what: '650 food baskets', org: 'Kunar Valley Development Org.', where: 'Aridesh, Chawkay', when: '12 Sep 09:30', flag: 'No photos', k: 'warn' },
+      { icon: 'cash', what: 'Cash to 90 families', org: 'Spin Ghar Community Foundation', where: 'Dara-e-Nur', when: '11 Sep 15:40', flag: 'List has 74 names', k: 'warn' },
+      { icon: 'blanket', what: '1,200 blankets', org: 'Kunar Valley Development Org.', where: 'Narang', when: '11 Sep 12:02', flag: 'All checks passed', k: 'ok' },
+      { icon: 'kit', what: '60 shelter repair kits', org: 'Spin Ghar Community Foundation', where: 'Kuz Kunar', when: '11 Sep 10:45', flag: 'GPS 2.4 km outside village', k: 'warn' },
+      { icon: 'health', what: '310 consultations', org: 'Pamir Health Trust', where: 'Khas Kunar', when: '10 Sep 18:20', flag: 'Service, no gap check', k: 'none' },
+    ].map((q) => ({ ...q, flagStyle: flag(q.k), rowStyle: row + (q.sel ? 'background:#F5F6F8;box-shadow:inset 3px 0 0 #0F1217;padding-left:14px;' : 'padding-left:3px;') }));
+    const evidence = [
+      { label: 'Distribution site, wide', meta: '12 Sep 12:40 · faces blurred' },
+      { label: 'Tents being pitched', meta: '12 Sep 13:05 · faces blurred' },
+      { label: 'Signed list, page 1 of 3', meta: 'names hidden from public' },
+      { label: 'Waybill WB-HK-0912', meta: 'Jalalabad warehouse' },
+    ];
+    const checks = [
+      { ok: true, warn: false, name: 'Place matches', detail: 'All 3 photo GPS points inside Mazar Dara (OSM settlement outline), ±40 m.' },
+      { ok: true, warn: false, name: 'Photo dates match', detail: 'Photos taken 12 Sep 12:40–13:10, same day as the reported distribution.' },
+      { ok: true, warn: false, name: 'Fits the gap', detail: '120 of 3,007 tents still missing in Noorgal. Not over-supplied.' },
+      { ok: false, warn: true, name: 'Possible duplicate', detail: 'Global Shelter Partners reported 100 tents in Mazar Dara on 11 Sep. 14 household codes appear in both lists (codes are hashed; no names are compared or shown).' },
+      { ok: true, warn: false, name: 'Quantity matches list', detail: '120 households on the signed list, 120 tents on the waybill.' },
+    ];
+    const pip = (n) => [1, 2, 3, 4].map((i) => 'width:6px;height:11px;' + (i <= n ? 'background:#2747D1;' : 'background:#E4E6EA;'));
+    const levels = [
+      { n: 1, name: 'Self-reported (keep as is)' },
+      { n: 2, name: 'Photo + GPS checked' },
+      { n: 3, name: 'Signed list checked', on: true },
+      { n: 4, name: 'Third-party monitor confirmed' },
+    ].map((l) => ({ ...l, on: !!l.on, pips: pip(l.n) }));
+    return { queue, evidence, checks, levels };
+  }
+}
+</script>
+</body>
+</html>

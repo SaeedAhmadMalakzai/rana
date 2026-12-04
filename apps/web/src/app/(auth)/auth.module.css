@@ -1,0 +1,403 @@
+/* W07 Sign in or join, W20 Account access. Values from the boards. */
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.header {
+  border-bottom: 1px solid var(--rule);
+}
+.headerInner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+}
+.brand:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+.back {
+  font-size: 14px;
+  color: var(--graphite);
+}
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 64px var(--page-pad) 72px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 64px 96px;
+}
+.signIn {
+  flex: 1 1 380px;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.h1 {
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.lead {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--graphite);
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+}
+.keep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+}
+.after {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--graphite);
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+/* "Continue with Google" (2026-11-21): the outlined button in Google's neutral colours. */
+.google {
+  gap: 10px;
+  border-color: #747775;
+  color: #1f1f1f;
+}
+.google:hover {
+  color: #1f1f1f;
+}
+.google svg {
+  flex: none;
+}
+.google[aria-busy='true'] {
+  cursor: progress;
+}
+.or {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--slate);
+}
+.or::before,
+.or::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--rule);
+}
+/* On the join column: the button with its note, then the form. */
+.googleJoin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+.join {
+  flex: 999 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-inline-start: 1px solid var(--rule);
+  padding-inline-start: 64px;
+}
+/* The join form stays mounted (hidden) during the code step so its answers are kept. */
+.join [hidden] {
+  display: none;
+}
+/* The join code step keeps the W20 code panel's width inside the wider join column. */
+.joinCode {
+  max-width: 520px;
+}
+.h2 {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.joinLead {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--graphite);
+  max-width: 620px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+.span2 {
+  grid-column: span 2;
+}
+.mono {
+  font-family: var(--font-mono);
+}
+.consent {
+  max-width: 680px;
+}
+.submitRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.submitNote {
+  font-size: 13px;
+  color: var(--slate);
+}
+/* Multi-choice disclosure styled as a select (provinces, clusters). */
+.multi {
+  position: relative;
+}
+.multi > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 44px;
+  padding: 0 10px 0 12px;
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  background: var(--paper);
+  font-size: 15px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.multi > summary::-webkit-details-marker {
+  display: none;
+}
+.multi[data-invalid='true'] > summary {
+  border: 1.5px solid var(--m75);
+}
+.multiValue {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.multiPlaceholder {
+  color: var(--slate);
+}
+.multiPanel {
+  position: absolute;
+  z-index: 20;
+  inset-inline: 0;
+  top: calc(100% + 4px);
+  max-height: 260px;
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+}
+.multiPanel label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.multiPanel label:hover {
+  background: var(--wash);
+}
+
+/* W20 panels */
+.panel {
+  flex: 1;
+  width: 100%;
+  max-width: calc(520px + 2 * 56px);
+  margin: 0 auto;
+  padding: 48px 56px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.h1Panel {
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.code {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.digit {
+  width: 100%;
+  height: 56px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.digit:focus-visible {
+  outline: 0;
+  border: 2px solid var(--cobalt);
+}
+.digit[aria-invalid='true'] {
+  border: 1.5px solid var(--m75);
+}
+.trust {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+.trust input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--cobalt);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.resend {
+  font-size: 14px;
+  color: var(--graphite);
+}
+.alert {
+  margin: 0;
+  padding: 10px 0 10px 14px;
+  border-inline-start: 3px solid var(--m75);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--orange-text);
+}
+.status {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+.status svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.rules {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+.rules li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.ruleUnmet {
+  color: var(--slate);
+}
+.steps {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule);
+}
+.steps li {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+.stepN {
+  font-family: var(--font-mono);
+  color: var(--slate);
+}
+.stepNDone {
+  font-family: var(--font-mono);
+  color: var(--cobalt-dark);
+}
+.stepText {
+  flex: 1;
+}
+.devNote {
+  font-size: 13px;
+  color: var(--graphite);
+  border: 1px dashed var(--field);
+  padding: 8px 12px;
+}
+@media (max-width: 760px) {
+  .main {
+    padding-top: 32px;
+    gap: 48px;
+  }
+  .h1 {
+    font-size: 30px;
+  }
+  .join {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 32px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .span2 {
+    grid-column: auto;
+  }
+  .panel {
+    padding: 32px var(--page-pad) 56px;
+  }
+  .h1Panel {
+    font-size: 28px;
+  }
+}
